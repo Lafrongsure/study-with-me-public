@@ -20,7 +20,7 @@ function setMode(m,auto){segEnd(T.mode==='free');T.mode=m;T.dur=m==='free'?3600:
 function sync(){renderTimer();pushPresence();renderList()}
 function complete(){
   if(T.mode==='focus')segEnd(true);T.running=false;T.left=0;if($('#chimeOn').checked)chime();const auto=$('#autoNext').checked;
-  if(T.mode==='focus'){const k=dkey();stats[k]=stats[k]||{min:0,ses:0};stats[k].min+=Math.round(T.dur/60);stats[k].ses++;LS.set('stats',stats);cycle++;LS.set('cycle',cycle);renderStats();
+  if(T.mode==='focus'){const k=dkey();stats[k]=stats[k]||{min:0,ses:0};stats[k].min+=Math.round(T.dur/60);stats[k].ses++;LS.set('stats',stats);checkUnlocks(true);cycle++;LS.set('cycle',cycle);renderStats();
     toast(cycle%len.rounds===0?`ครบ ${len.rounds} รอบแล้ว เก่งมาก! พักยาวได้เลย`:'ครบรอบโฟกัสแล้ว พักหน่อยนะ');doAct('wave',true);autoAt=performance.now()+3000;setMode(cycle%len.rounds===0?'long':'short',auto)}
   else{toast('หมดเวลาพักแล้ว กลับมาโฟกัสกัน');if(me.act==='break')me.act='idle';setMode('focus',auto)}
 }

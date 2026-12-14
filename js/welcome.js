@@ -1,14 +1,15 @@
 /* welcome.js — หน้าแรก: เลือกตัวละคร แต่งตัว ตั้งชื่อ และเข้าห้อง */
 /* ---------- welcome ---------- */
-function renderPick(){$('#pick').innerHTML=Object.keys(ANIMALS).map(k=>`<button type="button" role="radio" aria-checked="${k===pickA}" tabindex="${k===pickA?0:-1}" data-a="${k}">${plush(k,'open',false,false,pickFit)}${ANIMALS[k]}</button>`).join('')}
+function renderPick(){$('#pick').innerHTML=Object.keys(ANIMALS).map(k=>isUnlocked(k)?`<button type="button" role="radio" aria-checked="${k===pickA}" tabindex="${k===pickA?0:-1}" data-a="${k}">${plush(k,'open',false,false,pickFit)}${ANIMALS[k]}</button>`:`<button type="button" class="locked" aria-disabled="true" tabindex="-1" data-lock="${k}" title="ปลดล็อกเมื่อโฟกัสสะสมครบ ${UNLOCK[k]} ชั่วโมง">${plush(k,'open',false,false,{})}<span>🔒 ${UNLOCK[k]} ชม.</span></button>`).join('');
+  let n=$('#unlockNote');if(!n){n=document.createElement('p');n.id='unlockNote';n.className='note unote';$('#pick').after(n)}const u=unlockLine();n.innerHTML=`<span class="ubar"><i style="width:${u.pct.toFixed(1)}%"></i></span>${esc(u.text)}`}
 let pickRand=true;
 function renderSpick(){$('#spick').innerHTML=`<button type="button" role="radio" aria-checked="${pickRand}" data-s="random"><i class="sw rnd">?</i><span>สุ่มให้เลย</span></button>`+Object.entries(SCENES).map(([k,v])=>`<button type="button" role="radio" aria-checked="${!pickRand&&k===pickBg}" data-s="${k}">${thumbs[k]?`<img src="${thumbs[k]}" alt="">`:`<i class="sw" style="--sky:${skyOf(v)}"></i>`}<span>${v.name}${v.cap?` · ${v.cap} ที่`:''}</span></button>`).join('')}
 function renderStage(pop){const b=$('#bigPlush');b.innerHTML=plush(pickA,'wave',SCENES[pickBg].bubble,false,pickFit);if(pop){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   const n=$('#nickIn').value.trim();$('#bigName').innerHTML=esc(n||'ชื่อของคุณ')+`<small>${ANIMALS[pickA]}</small>`}
 function renderPrev(){const S=SCENES[pickBg];const sp=document.querySelector('.stagep');sp.style.setProperty('--sky',skyOf(S));applyLook(sp,S.look);$('#pbokeh').innerHTML=bokeh(14);if(renderer){moveTo($('#pvHost'));if(curScene!==pickBg)buildScene(pickBg)}}
 function chooseA(a){pickA=a;renderPick();renderWardrobe();renderStage(true);$('#pick').querySelector(`[data-a="${a}"]`).focus()}
-$('#pick').onclick=e=>{const b=e.target.closest('[data-a]');if(b)chooseA(b.dataset.a)};
-$('#pick').onkeydown=e=>{const ks=Object.keys(ANIMALS),i=ks.indexOf(pickA);let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=ks[(i+1)%ks.length];else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=ks[(i-1+ks.length)%ks.length];else return;e.preventDefault();chooseA(n)};
+$('#pick').onclick=e=>{const l=e.target.closest('[data-lock]');if(l){const k=l.dataset.lock;toast(`${ANIMALS[k]}จะมาเมื่อโฟกัสสะสมครบ ${UNLOCK[k]} ชั่วโมง (ตอนนี้ ${fmtH(focusMinutes())})`);return}const b=e.target.closest('[data-a]');if(b)chooseA(b.dataset.a)};
+$('#pick').onkeydown=e=>{const ks=Object.keys(ANIMALS).filter(isUnlocked),i=ks.indexOf(pickA);let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=ks[(i+1)%ks.length];else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=ks[(i-1+ks.length)%ks.length];else return;e.preventDefault();chooseA(n)};
 $('#spick').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='random'){pickRand=true;pickBg=pick(SKEYS.filter(k=>k!==pickBg))}else{pickRand=false;pickBg=b.dataset.s}renderSpick();renderPrev();renderStage(true)};
 $('#nickIn').oninput=()=>renderStage(false);
 function setRmode(m,code){rmode=m;document.querySelectorAll('#rmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===m));

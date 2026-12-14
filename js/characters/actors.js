@@ -13,11 +13,11 @@ function actor(id){let a=A.get(id);if(a)return a;
   const el=document.createElement('div');el.className='lbl';el.innerHTML='<u></u><i></i><b></b>';$('#labels').appendChild(el);
   a={g,sp,hl,sh,el,key:'',cur:null,tg:{x:0,y:0,z:0},d:{}};if(actorG)actorG.add(g);A.set(id,a);return a}
 function setActor(id,d){const a=actor(id);a.d=d;let tx=d.x,ty=0,tz=d.z;a.top=false;if(d.seat>=0&&seats[d.seat]&&!d.walking){const st=seats[d.seat];[tx,ty,tz]=st;if(st[3])a.top=true;else tz+=.3}a.tg={x:tx,y:ty,z:tz};if(!a.cur||d.me)a.cur={x:tx,y:ty,z:tz};
-  const st=stOf(d.act,d.walking),bub=!!SCENES[bg].bubble,k=d.animal+'|'+st+'|'+bub+'|'+JSON.stringify(d.fit||{});if(a.key!==k&&renderer){a.sp.material.map=plushTex(d.animal,st,bub,d.fit);a.sp.material.needsUpdate=true;a.key=k}
+  const st=stOf(d.act,d.walking),bub=!!SCENES[curScene||bg].bubble,k=d.animal+'|'+st+'|'+bub+'|'+JSON.stringify(d.fit||{});if(a.key!==k&&renderer){a.sp.material.map=plushTex(d.animal,st,bub,d.fit);a.sp.material.needsUpdate=true;a.key=k}
   a.el.classList.toggle('me',!!d.me);const b=a.el.querySelector('b'),i=a.el.querySelector('i');if(b.textContent!==d.name)b.textContent=d.name;const tm=d.time||'';if(i.textContent!==tm)i.textContent=tm;const u=a.el.querySelector('u'),sy=d.say||'';if(u.textContent!==sy)u.textContent=sy}
 function dropActor(id){const a=A.get(id);if(!a)return;a.g.parent&&a.g.parent.remove(a.g);a.el.remove();A.delete(id)}
 function actorEl(id){const a=A.get(id==='me'||id===myPeer?'me':id);return a?a.el:null}
-function stepActors(dt,t){if(!renderer||!host)return;const S=2.0*(SCENES[bg].bubble?1.12:1);
+function stepActors(dt,t){if(!renderer||!host)return;const S=2.0*(SCENES[curScene||bg].bubble?1.12:1);
   for(const [id,a] of A){const d=a.d;if(!a.cur)continue;const k=Math.min(1,dt*9);if(!d.me){a.cur.x+=(a.tg.x-a.cur.x)*k;a.cur.y+=(a.tg.y-a.cur.y)*k;a.cur.z+=(a.tg.z-a.cur.z)*k}
     const walk=d.walking,bob=walk?Math.abs(Math.sin(t*11+a.cur.x))*.14:d.act==='wave'?Math.abs(Math.sin(t*7))*.18:d.act==='dance'?Math.abs(Math.sin(t*6))*.25:d.act==='love'?Math.abs(Math.sin(t*3))*.1:d.act==='stretch'?Math.abs(Math.sin(t*1.5))*.08:FOCUS_ACTS.has(d.act)?Math.sin(t*2)*.03:0;
     a.g.position.set(a.cur.x,a.cur.y,a.cur.z);const behind=d.seat>=0&&!walk&&!a.top;a.sp.material.depthTest=behind;a.sp.renderOrder=behind?0:10;a.hl.material.depthTest=behind;a.hl.renderOrder=behind?0:9;const lift=(a.top&&!walk)?1.1:behind?0:.55;if(lift){const v=camera.position.clone().sub(a.g.position).normalize().multiplyScalar(lift);a.g.position.add(v)}a.sp.position.y=bob;a.sp.scale.set(S*(d.face<0?-1:1),S*1.015,1);

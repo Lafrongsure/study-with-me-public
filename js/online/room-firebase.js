@@ -109,7 +109,7 @@
   } };
 
   /* ---------- optional Google sign-in + sync ---------- */
-  const KEYS = ['nick', 'animal', 'fit', 'len', 'goal', 'tasks', 'log', 'stats', 'cycle', 'autoPose', 'fest', 'tod', 'fx', 'music', 'anaRange'];
+  const KEYS = ['nick', 'animal', 'fit', 'len', 'goal', 'tasks', 'log', 'stats', 'cycle', 'autoPose', 'fest', 'tod', 'fx', 'lounge', 'unlockSeen', 'music', 'anaRange'];
   const lsGet = k => { try { const v = localStorage.getItem('swm.' + k); return v == null ? undefined : JSON.parse(v); } catch (e) { return undefined; } };
   const lsSet = (k, v) => { try { localStorage.setItem('swm.' + k, JSON.stringify(v)); } catch (e) {} };
   let pending = {}, syncT = null;

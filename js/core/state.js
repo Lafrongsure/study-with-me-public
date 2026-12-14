@@ -1,3 +1,4 @@
+let loungeOpen=false; /* เปิดหน้าห้องพักอยู่หรือไม่ */
 /* core/state.js — สถานะหลักของแอป: ชื่อ ตัวละคร ชุด ฉาก ตัวจับเวลา งาน และข้อมูลห้อง */
 /* ---------- state ---------- */
 let len=Object.assign({focus:25,short:5,long:15,rounds:4},LS.get('len',{}));

@@ -9,12 +9,13 @@ function frame(now){
   autoTick(now);
   if(me.act==='play'&&me.tx==null&&now>wanderAt){[me.tx,me.tz]=freeNear(...inB(-6+Math.random()*12,-3+Math.random()*7));wanderAt=Infinity}
   if(moved!==me.walking){me.walking=moved;pushPresence()}else if(moved&&now-lastPush>110)pushPresence();
-  if(renderer&&host&&scene3&&(!$('#app').hidden||!$('#welcome').hidden)){
+  if(renderer&&host&&scene3&&(!$('#app').hidden||!$('#welcome').hidden||loungeOpen)){
     if(!$('#app').hidden){setActor('me',{say:sayOf(myMsgs),me:true,name:nick||'ฉัน',animal,fit:festFit(fit),x:me.x,z:me.z,seat:me.seat,act:me.act,face:me.face,walking:me.walking,time:T.running&&isFoc(T.mode)?(T.mode==='free'?fmtT(myClock()):fmt(T.left)):''});
       const keep=new Set(['me']);if(R)for(const p of peers){if(p.kind!=='viewer'||p.sameTab)continue;const pr=p.presence||{};if(pr.bg&&pr.bg!==bg)continue;keep.add(p.peer);
         setActor(p.peer,{say:sayOf(pr.msgs),name:pname(p),fit:festFit(pr.fit),animal:ANIMALS[pr.animal]?pr.animal:'chick',x:clamp(+pr.wx||0,-7,7),z:clamp(+pr.wz||3,-4,5),seat:Number.isInteger(pr.seat)?pr.seat:-1,act:ACTS[pr.act]?pr.act:'idle',face:pr.face<0?-1:1,walking:!!pr.walking,time:pr.running&&isFoc(pr.mode)?(pr.mode==='free'?fmtT(peerClock(pr)):fmt(premain(pr))):''})}
       for(const id of [...A.keys()])if(!keep.has(id))dropActor(id);stepActors(dt,t3);$('#labels').hidden=false}
+    else if(loungeOpen){loungeTick(dt,t3);stepActors(dt,t3);$('#labels').hidden=false}
     for(const f of anim)f(t3,dt);renderer.render(scene3,camera)}
-  if(!$('#app').hidden)fxTick(dt,t3);
+  if(!$('#app').hidden||loungeOpen)fxTick(dt,t3);
   requestAnimationFrame(frame);
 }

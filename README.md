@@ -11,16 +11,18 @@ study-with-me-public/
 │   ├── stage.css           ← ฉาก 3D ป้ายชื่อ ฟองคำพูด แถบท่าทางและฉาก
 │   ├── effects.css         ← ท้องฟ้า แสง ประกาย ของบินผ่าน ธีมช่วงเวลา
 │   ├── panels.css          ← แชท ตัวจับเวลา เพื่อน งาน เสียง หน้าสถิติ
-│   └── welcome.css         ← หน้าเลือกตัวละครและเข้าห้อง
+│   ├── welcome.css         ← หน้าเลือกตัวละครและเข้าห้อง
+│   └── lounge.css          ← ห้องพักของสัตว์ และหน้าต่างฉลองปลดล็อก
 ├── js/
 │   ├── core/               ← utils.js (ตัวช่วยทั่วไป), state.js (สถานะหลักของแอป)
 │   ├── characters/         ← wardrobe.js, plush.js, actors.js, actions.js
 │   ├── scene/              ← time-of-day.js, helpers.js, scenes.js, collision.js, engine.js, loop.js
 │   ├── festivals/          ← calendar.js, menu.js, decorations.js, mascots.js, christmas.js, flyers.js
-│   ├── features/           ← timer.js, tasks.js, analytics.js, music.js, chat.js
+│   ├── features/           ← timer.js, tasks.js, analytics.js, collection.js (ปลดล็อกสัตว์), music.js, chat.js
 │   ├── online/             ← friends.js, room.js, room-firebase.js, firebase-config.js
 │   ├── effects.js          ← เอฟเฟกต์ท้องฟ้า ประกาย หิ่งห้อย ไฟประดับ
 │   ├── welcome.js          ← หน้าแรก: เลือกตัวละคร แต่งตัว ตั้งชื่อ เข้าห้อง
+│   ├── lounge.js           ← ห้องพักของสัตว์ (ฉาก 3D และสัตว์เดินเล่นเอง)
 │   └── main.js             ← จุดเริ่มต้น เริ่มทุกระบบตามลำดับ
 ├── tools/build_single.py   ← รวมทุกไฟล์กลับเป็นไฟล์เดียว (สำหรับ claude.ai)
 └── database.rules.json     ← กฎความปลอดภัยของฐานข้อมูล (ไปวางใน Firebase Console)
@@ -39,6 +41,11 @@ study-with-me-public/
 python3 tools/build_single.py
 ```
 จะได้ `dist/claude-single.html` ที่ห้องออนไลน์ใช้ระบบของ claude.ai (โฟลเดอร์ `dist/` ไม่ถูกส่งขึ้น GitHub)
+
+## สะสมสัตว์และห้องพัก
+- เริ่มต้นมีสัตว์ให้เลือก 8 ตัว อีก 8 ตัวปลดล็อกตามเวลาโฟกัสสะสม: แฮมสเตอร์ 3 ชม. · กบ 8 · โคอาล่า 15 · กวาง 25 · นาก 40 · แอกโซลอเติล 55 · แพนด้าแดง 75 · ยูนิคอร์น 100 ชม.
+- นับจากเวลาที่จับโฟกัสจริง ทั้งแบบนับถอยหลังและแบบจับเวลา พอครบจะมีหน้าต่างฉลองเด้งขึ้นมา
+- ปุ่ม **🏡 ห้องพัก** ด้านบน: เลือกสัตว์ที่ปลดล็อกแล้วมาอยู่ในห้องได้สูงสุด 10 ตัว สัตว์จะเดินเล่น นั่ง นอน และทักกันเอง แตะที่ตัวเพื่อลูบหัวได้
 
 ## ระบบทำงานยังไง
 - **ไม่ต้องล็อกอินก็ใช้ได้**: ระบบจะล็อกอินแบบไม่ระบุตัวตน (Anonymous) ให้เองอยู่เบื้องหลัง ชื่อ ชุด และสถิติจะจำไว้ในเครื่องนั้น

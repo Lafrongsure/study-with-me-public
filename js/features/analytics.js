@@ -12,7 +12,7 @@ let LOG=LS.get('log',[]),segStart=0,anaRange=LS.get('anaRange',30),goal=LS.get('
 function segBegin(){if(isFoc(T.mode)&&T.running&&!segStart)segStart=Date.now()}
 function segEnd(done){if(!segStart)return;const e=Date.now(),m=(e-segStart)/60000;
   if(m>=.2){LOG.push({s:segStart,e,m:+m.toFixed(2),t:current().slice(0,40),sc:bg,len:T.mode==='free'?0:Math.round(T.dur/60),done:!!done});if(LOG.length>4000)LOG=LOG.slice(-4000);LS.set('log',LOG)}
-  segStart=0;renderStats();renderAna()}
+  segStart=0;renderStats();renderAna();checkUnlocks(true)}
 addEventListener('pagehide',()=>segEnd(false));
 const DAY=864e5,sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const fmtM=m=>{if(m>0&&m<.5)return'ไม่ถึง 1 นาที';m=Math.round(m);if(m<60)return m+' นาที';const h=Math.floor(m/60),r=m%60;return h+' ชม.'+(r?' '+r+' น.':'')};
