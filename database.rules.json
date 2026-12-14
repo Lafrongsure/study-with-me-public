@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".validate": "$code.matches(/^[a-z0-9-]{1,40}$/)",
+        "peers": {
+          ".read": "auth != null",
+          "$pid": {
+            ".write": "auth != null && (data.exists() ? data.child('uid').val() === auth.uid : (newData.child('uid').val() === auth.uid && data.parent().numChildren() < 20))",
+            ".validate": "newData.hasChildren(['uid','p','t'])",
+            "uid": { ".validate": "newData.val() === auth.uid" },
+            "p": { ".validate": "newData.isString() && newData.val().length < 4000" },
+            "t": { ".validate": "newData.val() <= now + 60000" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'",
+        "d": { "$k": { ".validate": "newData.isString() && newData.val().length < 400000" } },
+        "u": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
