@@ -1,0 +1,34 @@
+/* base.css — สี ฟอนต์ ปุ่ม การ์ด หัวเว็บ และโหมดมืด/สว่าง */
+/* VOICE: tender, cozy, playful — a little toy world for studying with friends
+   IDEA: a dollhouse stage: pick a set (classroom, sea, sakura, rainy corner) and walk your plush animal around it
+   PICTURE: the live stage itself, characters sitting at desks, napping, wandering; timer and friends beside
+   COLOUR and TYPE: peach dusk / cocoa night shell, each set brings its own colours; Mali (rounded hand) + Anuphan
+   LAYOUT: stage leads with its action bar; timer + friends column; tasks, sounds, today below; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f8e4d3,#1f1613);--card:light-dark(#fff6ee,#2c201c);--ink:light-dark(#3b241e,#f7e7db);--mute:light-dark(#87665a,#bb9d8f);--rose:light-dark(#bf5a3f,#ee8f6f);--honey:#f2b54a;--line:light-dark(#edcfba,#45322c);--soft:light-dark(#f6d8c4,#382822)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:Mali,Anuphan,cursive;font-weight:600;margin:0;line-height:1.15}
+.band{padding:clamp(16px,3vw,36px) max(4vw,14px)}
+.wrap{max-width:1280px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--rose)}.btn.pri{background:var(--rose);border-color:var(--rose);color:#fff8f2}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn[aria-pressed=true]{border-color:var(--rose);background:light-dark(#fde9dc,#47302a);color:var(--rose)}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+input[type=text]{min-height:44px;font-size:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;width:100%}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(90,40,20,.35)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+.top h1{font-size:clamp(26px,3.6vw,38px)}.top h1 span{color:var(--rose)}
+.top p{margin:2px 0 0;color:var(--mute)}
+.roombar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.festc select{border:0;background:transparent;font:inherit;font-weight:600;color:inherit;cursor:pointer;max-width:12em}.festc.on{background:light-dark(#fde2d8,#4a2e26);color:var(--rose)}
+.cap.full{background:light-dark(#fde2d8,#5a2e24);color:var(--rose)}
+.festban{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;padding:5px 26px;font:700 clamp(13px,1.6vw,18px)/1.2 Mali,cursive;border:2.5px solid #4a3328;border-radius:12px;box-shadow:0 4px 0 rgba(74,51,40,.25);pointer-events:none;white-space:nowrap;animation:sway2 4s ease-in-out infinite alternate}.festban[hidden]{display:none}@keyframes sway2{from{transform:translateX(-50%) rotate(-1.2deg)}to{transform:translateX(-50%) rotate(1.2deg)}}
+@media(max-width:600px){.festban{top:40px}}
+.capb{position:absolute;right:12px;top:10px;z-index:6;background:rgba(255,250,244,.9);color:#3b241e;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;pointer-events:none;box-shadow:0 2px 6px rgba(60,25,10,.15)}.capb.full{background:#bf5a3f;color:#fff8f2}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}.dot.on{background:#6fbf73;box-shadow:0 0 0 4px rgba(111,191,115,.25)}
+#meBtn{padding-left:6px}#meIcon svg{width:34px;height:34px;display:block}

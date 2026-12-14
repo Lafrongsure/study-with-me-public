@@ -1,0 +1,51 @@
+/* welcome.css — หน้าเลือกตัวละคร แต่งตัว และเข้าห้อง */
+.welcome{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:clamp(14px,4vw,44px);background:radial-gradient(70% 60% at 30% 35%,light-dark(#fbd2b6,#3a2620),transparent 70%),var(--bg)}
+.welcome[hidden]{display:none}
+.wcard{width:min(1060px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,25,10,.5)}
+@media(max-width:800px){.wcard{grid-template-columns:minmax(0,1fr)}}
+.stagep{position:relative;min-height:380px;overflow:hidden}
+.stagep{background:var(--sky,#f7e3cf)}
+.stagep .bokeh{z-index:1}.stagep #bigPlush,.stagep .ptag{z-index:2}
+@media(max-width:800px){.stagep{min-height:290px}}
+.stagep .spot{position:absolute;left:50%;top:62%;width:min(320px,80%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.7),rgba(255,190,90,.2) 50%,transparent 70%)}
+#bigPlush{position:absolute;left:50%;bottom:16%;width:min(220px,52%);transform:translateX(-50%)}
+#bigPlush svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 8px rgba(60,25,10,.3))}
+#bigPlush.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.7) translateY(14px)}to{transform:none}}
+.ptag{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:#fff8f1;color:#3b241e;border-radius:12px;padding:3px 16px;font:600 18px Mali,cursive;box-shadow:0 3px 0 rgba(60,25,10,.18);max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptag small{font:500 13px Anuphan,sans-serif;color:#87665a;margin-left:6px}
+.wform{padding:clamp(20px,3.4vw,38px);display:grid;gap:16px;align-content:start}
+.wform h1{font-size:clamp(30px,4.4vw,44px)}.wform h1 span{color:var(--rose)}
+.wform>p{margin:-8px 0 0;color:var(--mute)}
+.wform fieldset,.wform label{border:0;padding:0;margin:0;display:grid;gap:8px;font-weight:600}
+.wform legend{padding:0;margin-bottom:8px}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff8f2;font-size:13px;margin-right:8px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pick button{border:2px solid transparent;background:var(--soft);border-radius:18px;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;font-size:13px;font-weight:500;min-height:44px}
+.pick button svg{width:min(56px,100%);height:auto}
+.pick button[aria-checked=true]{border-color:var(--rose);background:light-dark(#fde9dc,#47302a)}
+.spick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:520px){.spick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.spick button{border:2px solid transparent;border-radius:16px;padding:0;overflow:hidden;cursor:pointer;background:var(--soft);display:grid;font-size:13px;font-weight:500}
+.spick button .rnd{display:grid!important;place-items:center;font:700 34px Mali,cursive;color:#fff8f2;--sky:linear-gradient(135deg,#f4a3c0,#f2b54a 50%,#7fb39a)}
+.spick button img,.spick button .sw{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:var(--sky)}
+.spick button span{padding:4px 2px}
+.spick button[aria-checked=true]{border-color:var(--rose)}
+.rmode{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.wform legend .lnk{min-height:28px;font-size:14px;margin-left:8px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.items button{border:2px solid transparent;background:var(--soft);border-radius:14px;padding:4px 2px 5px;cursor:pointer;display:grid;justify-items:center;font-size:12px;font-weight:500;line-height:1.25;min-height:44px}
+.items button svg{width:50px;height:auto}
+.items button[aria-pressed=true]{border-color:var(--rose);background:light-dark(#fde9dc,#47302a)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatches[hidden]{display:none}
+.swatches button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(74,51,40,.35);cursor:pointer;padding:0}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--rose)}
+.rmode button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:500;color:var(--mute)}
+.rmode button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.coderow{display:flex;gap:8px;align-items:center}
+.wform .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.btn.go{min-height:52px;padding:0 28px;font-size:17px}
+.lnk{background:none;border:0;color:var(--rose);cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;font-weight:500;white-space:nowrap;flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;transition:.3s;z-index:30;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.heart{position:fixed;z-index:25;pointer-events:none;animation:up 2.4s ease-out forwards}
+@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-35vh) scale(1.3);opacity:0}}

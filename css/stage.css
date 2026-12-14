@@ -1,0 +1,56 @@
+/* stage.css — ฉาก 3D ป้ายชื่อ ฟองคำพูด แถบท่าทางและฉาก */
+.main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media(max-width:940px){.main{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{display:grid;gap:12px}
+.stage{position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:var(--soft);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 18px 40px -26px rgba(60,20,5,.6)}
+.stage{background:var(--sky,linear-gradient(#f7e3cf,#efcdb3))}
+.cv{position:absolute;inset:0}
+.cv canvas{width:100%!important;height:100%!important;display:block}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;will-change:transform}
+.lbl b{background:rgba(255,250,244,.94);color:#3b241e;border-radius:9px;padding:1px 8px;font-size:clamp(10px,1.1vw,13px);font-weight:600;box-shadow:0 2px 6px rgba(60,25,10,.18);max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.lbl.me b{background:var(--rose);color:#fff8f2}
+.lbl i{font-style:normal;background:#fffaf3;color:#bf5a3f;border-radius:9px;padding:0 7px;font-size:clamp(9px,1vw,12px);font-weight:600;box-shadow:0 2px 6px rgba(60,25,10,.15)}
+.lbl i:empty{display:none}
+.lbl u{text-decoration:none;background:#fffaf3;color:#3b241e;border:2px solid #4a3328;border-radius:14px;padding:3px 10px;font-size:clamp(11px,1.15vw,14px);font-weight:500;max-width:200px;white-space:normal;text-align:center;line-height:1.35;position:relative;margin-bottom:6px;box-shadow:0 3px 8px rgba(60,25,10,.18);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.lbl u::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fffaf3;border-right:2px solid #4a3328;border-bottom:2px solid #4a3328;transform:translateX(-50%) rotate(45deg)}
+.lbl u:empty{display:none}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);z-index:6}
+.nogl[hidden]{display:none}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .55 0'/></filter><rect width='180' height='180' filter='url(%23p)'/></svg>")}
+.haze{position:absolute;inset:0;pointer-events:none;opacity:.4;background:radial-gradient(55% 60% at var(--gx,75%) 8%,var(--glow,rgba(255,236,200,.55)),transparent 72%),linear-gradient(transparent 50%,var(--fog,rgba(255,240,230,.35)));transition:background 1s}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:inherit;box-shadow:inset 0 0 70px 6px light-dark(rgba(255,226,206,.5),rgba(20,8,4,.5))}
+.bokeh{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--bk,#fff6e0) 0,transparent 68%);animation:floaty var(--d,10s) ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes floaty{from{transform:translate(0,0);opacity:var(--o1,.25)}to{transform:translate(var(--tx,20px),var(--ty,-30px));opacity:var(--o2,.7)}}
+.ac{position:absolute;width:10.5%;transform:translate(-50%,-100%) scale(var(--s,1));transform-origin:50% 100%;transition:left .16s linear,top .16s linear}
+.ac.me{transition:none}
+.ac .body{position:relative;transition:transform .3s}
+.ac .body svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 3px rgba(40,15,5,.28))}
+.ac.flip .body{transform:scaleX(-1)}
+.ac.walk .body svg{animation:waddle .32s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-6%)}}
+.ac.sleep .body{transform:rotate(-16deg) translateY(6%)}
+.ac.sleep.flip .body{transform:scaleX(-1) rotate(-16deg) translateY(6%)}
+.ac.wave .body svg{animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-10%)}}
+.ac .halo{position:absolute;left:-25%;right:-25%;top:5%;bottom:-5%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.8),rgba(255,190,90,.22) 50%,transparent 70%);opacity:0;transition:opacity 1s}
+.ac.on .halo{opacity:1}
+.ac .tag{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);background:rgba(255,250,244,.94);color:#3b241e;border-radius:8px;padding:0 7px;font-size:clamp(9px,1.1vw,13px);font-weight:600;white-space:nowrap;max-width:200%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(60,25,10,.18)}
+.ac.me .tag{background:var(--rose);color:#fff8f2}
+.ac .bub{position:absolute;left:50%;bottom:102%;transform:translateX(-50%);background:#fffaf3;color:#3b241e;border-radius:10px;padding:1px 8px;font-size:clamp(9px,1vw,12px);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ac .bub:empty{display:none}
+.hint{position:absolute;z-index:6;left:12px;top:10px;background:rgba(255,250,244,.85);color:#5a3a30;border-radius:999px;padding:2px 12px;font-size:13px;pointer-events:none;transition:opacity .6s}
+.mark{position:absolute;width:18px;height:8px;border-radius:50%;border:2px solid rgba(255,255,255,.9);transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .3s}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar2 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar2 .lbl2{font-size:13px;color:var(--mute);margin-right:2px}
+/* scene fx */
+.drop{stroke:rgba(255,255,255,.6);stroke-width:2;stroke-linecap:round;animation:fall 1s linear infinite}
+@keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(-30px,420px)}}
+.bubl{fill:rgba(255,255,255,.25);stroke:rgba(255,255,255,.75);stroke-width:1.5;animation:rise 6s linear infinite}
+.petal{animation:drift 9s linear infinite}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.fish{animation:swim 22s linear infinite}
+@keyframes swim{from{transform:translateX(-120px)}to{transform:translateX(1120px)}}

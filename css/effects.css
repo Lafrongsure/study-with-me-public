@@ -1,0 +1,60 @@
+/* effects.css — ท้องฟ้า แสง ประกาย ของบินผ่าน และธีมช่วงเวลา */
+/* ---------- ambient sky & light effects ---------- */
+.skyfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.skyfx .sun{position:absolute;border-radius:50%;animation:sunb 9s ease-in-out infinite}
+@keyframes sunb{50%{transform:scale(1.06)}}
+.skyfx .sun.morning{left:9%;top:9%;width:110px;height:110px;background:radial-gradient(#fffaf0 0,#ffe2b8 34%,rgba(255,190,160,.55) 52%,rgba(255,190,160,0) 72%)}
+.skyfx .sun.day{right:7%;top:3%;width:96px;height:96px;background:radial-gradient(#fff 0,#fff6c8 38%,rgba(255,240,180,.5) 55%,rgba(255,240,180,0) 72%)}
+.skyfx .sun.day::before{content:"";position:absolute;inset:-70px;border-radius:50%;background:repeating-conic-gradient(rgba(255,250,215,.32) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 60s linear infinite}
+.skyfx .sun.evening{right:5%;top:22%;width:170px;height:170px;background:radial-gradient(#fff3c8 0,#ffbd6e 26%,rgba(255,120,80,.6) 46%,rgba(255,110,90,0) 70%)}
+.skyfx .sun.evening::after{content:"";position:absolute;left:-480px;right:-60px;top:46%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,130,.55),transparent)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.skyfx .moon{position:absolute;left:8%;top:7%;width:64px;height:64px;border-radius:50%;box-shadow:inset -15px 7px 0 0 #fff4d2;filter:drop-shadow(0 0 14px rgba(255,240,200,.75)) drop-shadow(0 0 40px rgba(190,200,255,.45));animation:sunb 7s ease-in-out infinite}
+.skyfx .star{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fffbea;box-shadow:0 0 6px 1px rgba(255,250,220,.8);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.skyfx .star.big::before,.skyfx .star.big::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:linear-gradient(90deg,transparent,#fffbea,transparent);transform:translate(-50%,-50%)}
+.skyfx .star.big::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.skyfx .shoot{position:absolute;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fffbe6);transform:rotate(-24deg);opacity:0;animation:shoot 1.2s ease-out forwards}
+.skyfx .shoot::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(255,250,220,.9)}
+@keyframes shoot{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:-340px 150px}}
+.skyfx .cloud{position:absolute;left:0;width:var(--w);height:calc(var(--w)*.42);opacity:var(--o,.85);animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
+.skyfx .cloud::before{content:"";position:absolute;inset:0;background:radial-gradient(30% 62% at 26% 66%,var(--cl) 98%,transparent),radial-gradient(28% 70% at 50% 46%,var(--cl) 98%,transparent),radial-gradient(26% 56% at 74% 64%,var(--cl) 98%,transparent),radial-gradient(48% 30% at 50% 82%,var(--cl) 98%,transparent);filter:blur(1px)}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.skyfx .birds{position:absolute;left:0;animation:fly var(--d) linear infinite;animation-delay:var(--dl)}
+.skyfx .birds svg{display:block;overflow:visible}
+.skyfx .birds path{animation:flap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(-.5)}}
+@keyframes fly{from{transform:translate(-12vw,40px)}to{transform:translate(112vw,-30px)}}
+.rays{position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:screen;opacity:0;transition:opacity 2s}
+[data-tod=morning] .rays{opacity:.75;background:repeating-conic-gradient(from 95deg at 6% -8%,rgba(255,236,200,0) 0deg,rgba(255,232,196,.33) 3deg,rgba(255,236,200,0) 7deg,rgba(255,236,200,0) 11deg);-webkit-mask:linear-gradient(160deg,#000 10%,transparent 75%);mask:linear-gradient(160deg,#000 10%,transparent 75%);animation:rsway 14s ease-in-out infinite}
+[data-tod=evening] .rays{opacity:.8;background:repeating-conic-gradient(from 190deg at 96% 20%,rgba(255,190,120,0) 0deg,rgba(255,180,110,.36) 3deg,rgba(255,190,120,0) 7deg,rgba(255,190,120,0) 12deg);-webkit-mask:linear-gradient(240deg,#000 10%,transparent 80%);mask:linear-gradient(240deg,#000 10%,transparent 80%);animation:rsway 16s ease-in-out infinite}
+@keyframes rsway{50%{opacity:.45;filter:blur(1px)}}
+.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sweep{position:absolute;inset:0;pointer-events:none;z-index:6;background:linear-gradient(105deg,transparent 30%,rgba(255,248,225,.85) 50%,transparent 70%);background-size:250% 100%;animation:sweep 1.6s ease-out forwards}
+@keyframes sweep{from{background-position:120% 0;opacity:1}to{background-position:-30% 0;opacity:0}}
+.stage[data-tod]{transition:box-shadow 2s}
+.stage[data-tod=evening]{box-shadow:0 18px 50px -20px rgba(240,110,60,.65),0 0 0 3px rgba(255,190,120,.35)}
+.stage[data-tod=night]{box-shadow:0 18px 50px -18px rgba(80,90,200,.6),0 0 0 3px rgba(190,190,255,.22)}
+.stage[data-tod=morning]{box-shadow:0 18px 46px -22px rgba(240,140,140,.55),0 0 0 3px rgba(255,210,200,.4)}
+.stage[data-tod=day]{box-shadow:0 18px 46px -24px rgba(200,150,60,.5),0 0 0 3px rgba(255,240,200,.5)}
+.fxbtn[aria-pressed=false]{opacity:.55}
+@media (prefers-reduced-motion:reduce){.skyfx .shoot,.skyfx .birds,.sleigh{display:none}}
+.sleigh{position:absolute;z-index:3;pointer-events:none;right:0;top:10%;animation:sleigh 13s linear forwards;filter:drop-shadow(0 0 6px rgba(255,240,210,.7))}
+.sleigh .rn{fill:#ff4a3a;filter:drop-shadow(0 0 4px #ff4a3a)}
+.sleigh .trail{position:absolute;left:100%;top:58%;width:220px;height:3px;background:linear-gradient(90deg,rgba(255,245,210,.9),transparent);border-radius:3px}
+@keyframes sleigh{0%{transform:translate(18vw,40px) rotate(-6deg);opacity:0}6%{opacity:1}50%{transform:translate(-45vw,-10px) rotate(-3deg)}94%{opacity:1}100%{transform:translate(-110vw,30px) rotate(4deg);opacity:0}}
+.sleigh.riser{right:auto;top:auto;bottom:-70px;animation:rise var(--d,12s) ease-in forwards;filter:drop-shadow(0 0 10px rgba(255,190,110,.9))}
+@keyframes rise{0%{transform:translate(0,0) rotate(-4deg);opacity:0}8%{opacity:1}50%{transform:translate(14px,-260px) rotate(4deg)}90%{opacity:.9}100%{transform:translate(-8px,-560px) rotate(-3deg);opacity:0}}
+.sleigh.flyer{filter:drop-shadow(0 2px 6px rgba(60,30,20,.25))}
+.sleigh .wing{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center bottom}
+.sleigh .dr circle{animation:wig .6s ease-in-out infinite alternate}
+.sleigh .dr circle:nth-child(2n){animation-delay:-.3s}
+@keyframes wig{to{transform:translateY(-6px)}}
+.fest-lbl b{border:0}
+.santa-lbl b{background:#d94a45!important;color:#fff8f2!important}
+.tod{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 2s,background 2s}
+[data-tod=morning] .tod{opacity:.55;background:linear-gradient(100deg,rgba(255,190,170,.9),rgba(255,236,200,.3) 60%,transparent)}
+[data-tod=evening] .tod{opacity:.7;background:linear-gradient(260deg,rgba(255,130,70,.95),rgba(255,180,110,.45) 55%,rgba(150,80,120,.25))}
+[data-tod=day] .tod{opacity:.25;background:radial-gradient(70% 60% at 30% 0,rgba(255,255,240,.9),transparent 70%)}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-640px)}}
+@keyframes drift{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(-160px,680px) rotate(540deg)}}
