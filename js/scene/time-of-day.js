@@ -13,4 +13,4 @@ let lastTod=null;
 function todCheck(manual){const p=curTod();if(p===lastTod)return;const first=lastTod===null;lastTod=p;todUI();fxSet(p);if(!first)fxSweep();if(!first&&renderer){const c=curScene;curScene=null;buildScene(c||bg);if(!$('#welcome').hidden)renderPrev()}if(!first&&!manual&&todPref==='auto'&&!$('#app').hidden)toast(TOD[p].ic+' '+TOD[p].hello)}
 $('#todSel').onchange=e=>{todPref=e.target.value;LS.set('tod',todPref);todCheck(true);todUI()};
 setInterval(()=>todCheck(false),60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)todCheck(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof fxSet==='function')todCheck(false)});

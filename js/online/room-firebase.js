@@ -84,8 +84,8 @@
       }
     };
     return { api, start: async () => {
-      await meRef.onDisconnect().remove();
       await meRef.set({ uid, p: '{}', t: firebase.database.ServerValue.TIMESTAMP });
+      await meRef.onDisconnect().remove();
       peersRef.on('value', onVal);
       connRef.on('value', onConn);
     } };

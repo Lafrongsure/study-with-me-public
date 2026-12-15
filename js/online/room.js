@@ -1,4 +1,5 @@
 /* online/room.js — เข้าห้อง ส่งสถานะ และลิงก์ชวนเพื่อน */
+const pendJoin=new Map(); /* เพื่อนที่เพิ่งเข้าห้องแต่ยังไม่ส่งชื่อมา */
 function onPeers(ch){
   peers=ch.peers;const mp=peers.find(p=>p.sameTab);if(mp)myPeer=mp.peer;
   for(const p of [...ch.joined,...ch.updated]){if(p.sameTab)continue;const pr=p.presence||{};
@@ -6,7 +7,9 @@ function onPeers(ch){
     const c=pr.cheer;if(!c||typeof c.t!=='number')continue;const prev=seenCheer[p.peer];seenCheer[p.peer]=c.t;
     if(prev!==undefined&&c.t>prev&&c.to===myPeer&&Date.now()-c.t<30000){hearts(actorEl('me'));toast(pname(p)+' ส่งหัวใจให้คุณ')}}
   for(const p of [...ch.joined,...ch.updated])if(!p.sameTab&&p.kind==='viewer')readMsgs(p);
-  for(const p of ch.joined)if(!p.sameTab&&p.kind==='viewer'&&Date.now()-roomAt>3000){addChat({sys:1,t:Date.now(),x:pname(p)+' เข้ามาในห้อง'})}
+  for(const p of ch.joined)if(!p.sameTab&&p.kind==='viewer'&&Date.now()-roomAt>3000){if(p.presence&&p.presence.nick)addChat({sys:1,t:Date.now(),x:pname(p)+' เข้ามาในห้อง'});else pendJoin.set(p.peer,Date.now())}
+  for(const p of ch.updated||[])if(pendJoin.has(p.peer)&&p.presence&&p.presence.nick){pendJoin.delete(p.peer);addChat({sys:1,t:Date.now(),x:pname(p)+' เข้ามาในห้อง'})} /* ชื่อเพื่อนมาถึงทีหลังนิดหน่อย รอชื่อก่อนค่อยประกาศ */
+  for(const p of ch.left||[])pendJoin.delete(p.peer);
   for(const p of ch.left)if(!p.sameTab&&p.kind==='viewer'&&Date.now()-roomAt>3000)addChat({sys:1,t:Date.now(),x:pname(p)+' ออกจากห้องแล้ว'});
   for(const p of ch.joined)if(seenCheer[p.peer]===undefined)seenCheer[p.peer]=0;
   renderList();
