@@ -165,7 +165,103 @@
       if (changed) location.reload();
     } catch (e) { if (e && e.code !== 'auth/popup-closed-by-user') alert('ล็อกอินไม่สำเร็จ: ' + (e.message || e)); }
   }
-  async function logout() { push(); await auth.signOut(); }
+  async function logout() { push(); await auth.signOut(); try { await auth.signInAnonymously() } catch (e) { } }
+
+  /* ---------- friends: friend code, requests, friend list, online status, invites, cheers ---------- */
+  if (ready) (function () {
+    const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const rcode = n => Array.from({ length: n }, () => ALPH[Math.random() * ALPH.length | 0]).join('');
+    let me = null, myCode = '', myInv = '', list = {}, info = {}, offs = [], subs = new Set(), lastStatus = '', lastProf = '';
+    const emit = () => subs.forEach(f => { try { f() } catch (e) { console.error(e) } });
+    const now = () => firebase.database.ServerValue.TIMESTAMP;
+    const R_ = path => db.ref(path);
+    function stopAll() { offs.forEach(f => { try { f() } catch (e) { } }); offs = []; list = {}; info = {}; }
+    function watch(ref, ev, cb) { ref.on(ev, cb); offs.push(() => ref.off(ev, cb)); }
+    function watchFriend(fid) {
+      if (info[fid]) return; info[fid] = { p: null, st: null };
+      watch(R_('profiles/' + fid), 'value', s => { info[fid] && (info[fid].p = s.val()); emit() });
+      watch(R_('status/' + fid), 'value', s => { info[fid] && (info[fid].st = s.val()); emit() });
+    }
+    async function ensureProfile(prof) {
+      const ref = R_('profiles/' + me.uid); const cur = (await ref.once('value')).val() || {};
+      const pv = R_('priv/' + me.uid + '/inv');
+      myCode = cur.code || ''; myInv = (await pv.once('value')).val() || '';
+      if (!myCode) {
+        for (let i = 0; i < 8 && !myCode; i++) {
+          const c = rcode(6);
+          try { await R_('codes/' + c).set(me.uid); myCode = c } catch (e) { /* taken: try another */ }
+        }
+      }
+      if (!myInv) { myInv = rcode(10); await pv.set(myInv) }
+      await ref.set({ nick: (prof.nick || cur.nick || 'เพื่อน').slice(0, 24), animal: (prof.animal || cur.animal || 'chick').slice(0, 16), code: myCode, t: now() });
+    }
+    async function start(user) {
+      stopAll(); me = user; if (!user) { emit(); return }
+      try { await ensureProfile(window.FRIENDS._prof || {}) } catch (e) { console.warn('profile', e) }
+      watch(R_('friends/' + me.uid), 'value', s => {
+        list = s.val() || {}; for (const fid of Object.keys(list)) watchFriend(fid);
+        for (const fid of Object.keys(info)) if (!list[fid]) delete info[fid];
+        emit();
+      });
+      watch(R_('inv/' + me.uid), 'child_added', s => { const v = s.val() || {}; R_('inv/' + me.uid + '/' + s.key).remove(); if (Date.now() - (v.t || 0) < 10 * 60000) FRIENDS.onInvite && FRIENDS.onInvite(s.key, v.room) });
+      watch(R_('cheer/' + me.uid), 'child_added', s => { const v = s.val() || {}; R_('cheer/' + me.uid + '/' + s.key).remove(); if (Date.now() - (v.t || 0) < 10 * 60000) FRIENDS.onCheer && FRIENDS.onCheer(s.key, v.e) });
+      const st = R_('status/' + me.uid); st.onDisconnect().update({ on: false, focus: false, t: now() });
+      lastStatus = ''; lastProf = ''; emit();
+    }
+    const nameOf = fid => (info[fid] && info[fid].p && info[fid].p.nick) || 'เพื่อน';
+    async function request(fid) {
+      if (!me || !fid || fid === me.uid) throw { code: 'self', message: 'แอดตัวเองไม่ได้นะ' };
+      const cur = list[fid] && list[fid].s;
+      if (cur === 'ok') throw { code: 'already', message: 'เป็นเพื่อนกันอยู่แล้ว' };
+      if (cur === 'in') return accept(fid);
+      await R_('friends/' + fid + '/' + me.uid).set({ s: 'in', t: now() }).catch(e => { if (cur !== 'out') throw e });
+      await R_('friends/' + me.uid + '/' + fid).set({ s: 'out', t: now() });
+      return 'sent';
+    }
+    async function accept(fid) {
+      await R_('friends/' + me.uid + '/' + fid).set({ s: 'ok', t: now() });
+      await R_('friends/' + fid + '/' + me.uid).set({ s: 'ok', t: now() });
+      return 'ok';
+    }
+    async function remove(fid) {
+      await R_('friends/' + me.uid + '/' + fid).remove();
+      try { await R_('friends/' + fid + '/' + me.uid).remove() } catch (e) { }
+    }
+    async function uidOfCode(code) {
+      code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length !== 6) throw { code: 'bad', message: 'รหัสเพื่อนต้องมี 6 ตัว' };
+      const uid = (await R_('codes/' + code).once('value')).val();
+      if (!uid) throw { code: 'notfound', message: 'ไม่เจอรหัสเพื่อนนี้ ลองเช็กอีกที' };
+      return uid;
+    }
+    async function addByLink(code, key) {
+      const fid = await uidOfCode(code);
+      if (fid === me.uid) throw { code: 'self', message: 'นี่คือลิงก์ของคุณเอง ส่งให้เพื่อนกดนะ' };
+      if (list[fid] && list[fid].s === 'ok') return { fid, state: 'already' };
+      await R_('friends/' + fid + '/' + me.uid).set({ s: 'ok', k: key, t: now() });
+      await R_('friends/' + me.uid + '/' + fid).set({ s: 'ok', t: now() });
+      return { fid, state: 'ok' };
+    }
+    window.FRIENDS = {
+      _prof: {},
+      ready: () => !!me && !!myCode,
+      me: () => me && me.uid,
+      code: () => myCode,
+      link: () => myCode && myInv ? location.origin + location.pathname + '?f=' + myCode + '&k=' + myInv : '',
+      list: () => Object.entries(list).map(([fid, v]) => ({ fid, s: v.s, t: v.t, p: info[fid] && info[fid].p, st: info[fid] && info[fid].st })),
+      isFriend: fid => !!(list[fid] && list[fid].s === 'ok'),
+      stateOf: fid => (list[fid] && list[fid].s) || '',
+      nameOf, request, accept, remove, addByLink,
+      requestCode: async code => request(await uidOfCode(code)),
+      invite: (fid, room) => R_('inv/' + fid + '/' + me.uid).set({ room: String(room).slice(0, 40), t: now() }),
+      cheer: (fid, e) => R_('cheer/' + fid + '/' + me.uid).set({ e: String(e || '💕').slice(0, 8), t: now() }),
+      setProfile(prof) { this._prof = prof; if (!me || !myCode) return; const v = { nick: (prof.nick || 'เพื่อน').slice(0, 24), animal: (prof.animal || 'chick').slice(0, 16) }, k = JSON.stringify(v); if (k === lastProf) return; lastProf = k; R_('profiles/' + me.uid).update(v).catch(() => { lastProf = '' }) },
+      setStatus(st) { if (!me) return; const v = { on: true, room: String(st.room || '').slice(0, 40), focus: !!st.focus, wk: Math.max(0, Math.round(st.wk || 0)) }; const k = JSON.stringify(v); if (k === lastStatus) return; lastStatus = k; R_('status/' + me.uid).set({ ...v, t: now() }).catch(() => { lastStatus = '' }) },
+      subscribe(f) { subs.add(f); return () => subs.delete(f) }
+    };
+    auth.onAuthStateChanged(u => { if ((u && u.uid) !== (me && me.uid)) start(u) });
+  })();
+
   if (ready) document.addEventListener('DOMContentLoaded', authUI);
   else document.addEventListener('DOMContentLoaded', () => {
     const n = document.createElement('div'); n.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;background:#fff1c9;color:#3b241e;padding:8px 14px;border-radius:12px;font:14px sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15)';

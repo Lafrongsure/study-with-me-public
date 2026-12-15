@@ -1,0 +1,28 @@
+/* social.css — ระบบเพื่อน */
+.frbtn{position:relative}.frbtn[hidden]{display:none}
+.frbadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--rose);color:#fff8f2;font-size:12px;font-weight:700;display:grid;place-items:center}
+.frbadge[hidden]{display:none}
+.frdlg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(40,20,12,.45);backdrop-filter:blur(3px)}
+.frdlg[hidden]{display:none}
+.frcard{width:min(480px,100%);max-height:min(86dvh,760px);overflow:auto;background:var(--card);border-radius:28px;padding:20px 20px 16px;box-shadow:0 30px 60px -20px rgba(60,20,5,.55);animation:upop .35s cubic-bezier(.2,1.4,.4,1)}
+.frhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.frhead h2{margin:0;font-size:26px}.frhead h2 span{color:var(--rose)}
+.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{border-color:var(--line)}
+.frme{margin:12px 0;padding:14px;border-radius:20px;background:var(--soft);display:grid;gap:8px}
+.frme small{display:block}.frcode{font-size:30px;letter-spacing:.08em;color:var(--rose)}
+.frme .note{margin:0}
+.fracts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fradd{display:flex;gap:8px;margin-bottom:6px}.fradd input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}.fradd .btn{flex:none}
+.frlist h3{font-size:15px;margin:16px 0 6px;display:flex;align-items:center;gap:6px}
+.pill{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.frrow{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;align-items:center;padding:8px;border-radius:18px}
+.frrow+.frrow{border-top:1px solid var(--line)}
+.frrow .fracts{grid-column:2;justify-content:flex-start}
+.frav{width:48px;height:48px;display:block}.frav svg{width:100%;height:100%}
+.frrow:not(.on) .frav{filter:grayscale(.55);opacity:.75}
+.frtx b{display:flex;align-items:center;gap:6px}.frtx small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.frtx .dot{display:inline-block}.frrow.on .dot{background:#6fbf73;box-shadow:0 0 0 4px rgba(111,191,115,.25)}
+.frtx .wk{color:var(--ink)}
+.frinv{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:75;width:min(380px,calc(100% - 24px));background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 20px 40px -14px rgba(60,20,5,.55);border:1.5px solid var(--rose);animation:upop .35s cubic-bezier(.2,1.4,.4,1)}
+.frinv[hidden]{display:none}.frinv p{margin:0 0 8px}.frinv .fracts{justify-content:flex-end}
+@media(min-width:520px){.frrow{grid-template-columns:48px 1fr auto}.frrow .fracts{grid-column:auto;justify-content:flex-end}}

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/panels.css">
 <link rel="stylesheet" href="css/welcome.css">
 <link rel="stylesheet" href="css/lounge.css">
+<link rel="stylesheet" href="css/social.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -34,6 +35,7 @@
       <label class="chip festc todc" id="todChip"><span id="todIc" aria-hidden="true">☀️</span> <select id="todSel" aria-label="ช่วงเวลาในฉาก"></select></label><button type="button" class="chip festc fxbtn" id="fxBtn" aria-pressed="true" title="เอฟเฟกต์ท้องฟ้าและแสง">✨ เอฟเฟกต์</button><label class="chip festc" id="festChip">ธีม <select id="festSel" aria-label="ธีมเทศกาล"></select></label>
       <span class="chip cap" id="capChip" title="คนในห้อง / ที่นั่งในฉากนี้"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.1 4 1.7 4.5 4.3"/></svg><span id="capTxt">1/–</span></span>
       <button class="btn" id="lgBtn" title="ห้องพักของสัตว์ที่สะสมไว้">🏡 ห้องพัก</button>
+      <button class="btn frbtn" id="frBtn" hidden title="รายชื่อเพื่อน">👥 เพื่อน<span class="frbadge" id="frBadge" hidden></span></button>
       <button class="btn pri" id="invite">ชวนเพื่อน</button>
       <button class="btn" id="meBtn" aria-label="เปลี่ยนตัวละครหรือห้อง"><span id="meIcon"></span>ตัวฉัน &amp; ห้อง</button>
     </div>
@@ -197,10 +199,23 @@
         <span class="note" id="codeHint" style="font-weight:400"></span>
       </fieldset>
       <fieldset id="sceneStep"><legend><span class="step">5</span>เลือกฉากของห้อง</legend><div class="spick" id="spick" role="radiogroup" aria-label="ฉาก"></div></fieldset>
-      <div class="acts"><button type="button" class="lnk" id="backBtn" hidden>กลับเข้าห้องเดิม</button><span></span><button class="btn pri go" type="submit">เข้าห้องเลย</button></div>
+      <div class="acts"><button type="button" class="btn frbtn" id="frBtnW" hidden>👥 เพื่อน<span class="frbadge" id="frBadgeW" hidden></span></button><button type="button" class="lnk" id="backBtn" hidden>กลับเข้าห้องเดิม</button><span></span><button class="btn pri go" type="submit">เข้าห้องเลย</button></div>
     </form>
   </div>
 </section>
+<div class="frdlg" id="frDlg" hidden role="dialog" aria-modal="true" aria-labelledby="frT">
+  <div class="frcard">
+    <div class="frhead"><h2 id="frT">เพื่อน<span>ของฉัน</span></h2><button class="btn sm ghost" id="frClose" aria-label="ปิด">✕</button></div>
+    <div class="frme">
+      <div><small class="note">รหัสเพื่อนของฉัน</small><b class="frcode hand" id="frCode">…</b></div>
+      <div class="fracts"><button class="btn sm" id="frCopyCode">คัดลอกรหัส</button><button class="btn sm pri" id="frCopyLink">คัดลอกลิงก์เพิ่มเพื่อน</button></div>
+      <p class="note">ส่งลิงก์ให้เพื่อนกด = เป็นเพื่อนกันทันที · หรือให้เพื่อนพิมพ์รหัสด้านล่าง</p>
+    </div>
+    <form class="fradd" id="frAddForm"><input type="text" id="frAddIn" maxlength="8" placeholder="ใส่รหัสเพื่อน เช่น ABC-123" autocapitalize="characters" spellcheck="false" aria-label="รหัสเพื่อน"><button class="btn pri" type="submit">แอดเพื่อน</button></form>
+    <div class="frlist" id="frList"></div>
+  </div>
+</div>
+<div class="frinv" id="frInv" hidden role="alert"><p>💌 <b></b> ชวนคุณเข้าห้อง <span class="hand"></span></p><div class="fracts"><button class="btn sm" id="frInvNo">ไว้ก่อน</button><button class="btn sm pri" id="frInvGo">เข้าเลย</button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -236,6 +251,7 @@
 <script src="js/features/chat.js"></script>
 <script src="js/online/friends.js"></script>
 <script src="js/online/room.js"></script>
+<script src="js/online/social.js"></script>
 <script src="js/welcome.js"></script>
 <script src="js/lounge.js"></script>
 <script src="js/main.js"></script>

@@ -18,7 +18,7 @@ function renderList(){
   else if(list.length<2)h+='<div class="empty">ยังไม่มีเพื่อนในฉาก<br>กด “ชวนเพื่อน” แล้วส่งโค้ดห้องไปได้เลย</div>';
   $('#friends').innerHTML=h;$('#meIcon').innerHTML=plush(animal,'open',false,false,festFit(fit));
   const miss=others.filter(x=>x.by&&!names[x.by]&&!asked.has(x.by)).map(x=>x.by);
-  if(userNs&&miss.length){miss.forEach(i=>asked.add(i));userNs.profiles(miss).then(ps=>{for(const i of miss)if(ps&&ps[i]&&ps[i].name)names[i]=ps[i].name;renderList()}).catch(()=>{})}
+  if(userNs&&typeof userNs.profiles==="function"&&miss.length){miss.forEach(i=>asked.add(i));userNs.profiles(miss).then(ps=>{for(const i of miss)if(ps&&ps[i]&&ps[i].name)names[i]=ps[i].name;renderList()}).catch(()=>{})}
 }
 function tickFriends(){document.querySelectorAll('[data-t]').forEach(el=>{if(el.dataset.t==='me'){el.textContent=T.mode==='free'?fmtT(myClock()):fmt(T.left);return}const p=peers.find(x=>x.peer===el.dataset.t);if(p){const pr=p.presence||{};el.textContent=pr.mode==='free'?fmtT(peerClock(pr)):fmt(premain(pr))}})}
 $('#friends').onclick=e=>{
