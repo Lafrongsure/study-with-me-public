@@ -4,6 +4,8 @@
 .wcard{width:min(1060px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(70,25,10,.5)}
 @media(max-width:800px){.wcard{grid-template-columns:minmax(0,1fr)}}
 .stagep{position:relative;min-height:380px;overflow:hidden}
+/* จอกว้าง: กรอบภาพตัวอย่างสูงเท่าหน้าจอและเลื่อนตามเวลาเลื่อนหน้า (ไม่ยืดตามคอลัมน์ฟอร์ม) */
+@media(min-width:801px){.wcard{overflow:clip}.stagep{position:sticky;top:0;align-self:start;height:min(100vh,880px);height:min(100dvh,880px)}}
 .stagep{background:var(--sky,#f7e3cf)}
 .stagep .bokeh{z-index:1}.stagep #bigPlush,.stagep .ptag{z-index:2}
 @media(max-width:800px){.stagep{min-height:290px}}

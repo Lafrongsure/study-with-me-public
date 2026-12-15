@@ -20,7 +20,10 @@ function init3(){
 function moveTo(h){if(!renderer)return;host=h;h.appendChild(renderer.domElement);fitCam()}
 function fitCam(){if(!renderer||!host)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const a=w/h;camera.aspect=a;
   const base=30*Math.PI/180,hf=2*Math.atan(Math.tan(base/2)*1.6);camera.fov=(a<1.6?2*Math.atan(Math.tan(hf/2)/a):base)*180/Math.PI;
-  const pv=host.id==='pvHost';camera.position.set(pv?-1.5:0,pv?9.5:10.6,pv?12.5:14.2);camera.lookAt(pv?-1.5:0,pv?1.2:.5,pv?1:.7);camera.updateProjectionMatrix()}
+  const pv=host.id==='pvHost';
+  if(pv&&a<1.05){ /* ภาพตัวอย่างหน้าแรกแบบแนวตั้ง: ซูมเข้าใกล้พื้น ให้ตุ๊กตายืนอยู่บนพื้นห้อง ไม่ลอยใต้ขอบ */
+    camera.fov=44;camera.position.set(-.6,8.4,11.6);camera.lookAt(-.6,0,.2);camera.updateProjectionMatrix();return}
+  camera.position.set(pv?-1.5:0,pv?9.5:10.6,pv?12.5:14.2);camera.lookAt(pv?-1.5:0,pv?1.2:.5,pv?1:.7);camera.updateProjectionMatrix()}
 function buildScene(id){
   if(!renderer)return;curScene=id;const S=SCENES[id],dk=sceneDk();
   scene3=new THREE.Scene();W=new THREE.Group();scene3.add(W);anim=[];seats=[];lights(S,dk);S.build(dk);
