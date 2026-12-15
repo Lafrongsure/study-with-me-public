@@ -84,5 +84,5 @@ $('#csvBtn').onclick=()=>{const rows=[['start','end','minutes','task','scene','r
   (navigator.clipboard?navigator.clipboard.writeText(rows.map(r=>r.join(',')).join('\n')):Promise.reject()).then(()=>toast('คัดลอกข้อมูลเป็น CSV แล้ว วางใน Excel หรือ Google Sheets ได้เลย'),()=>toast('คัดลอกไม่สำเร็จ'))};
 $('#toAna').onclick=()=>$('#ana').scrollIntoView({behavior:'smooth'});
 ['#dailySvg','#heatSvg','#calSvg','#byTask','#bySc','#byLen'].forEach(id=>hoverTips($(id)));
-const anaRO=new ResizeObserver(()=>{if(!$('#anaBody').hidden){const D=anaData();drawDaily(D);drawHeat(D);drawCal(D)}});
+let anaT=0;const anaRO=new ResizeObserver(()=>{clearTimeout(anaT);anaT=setTimeout(()=>{if(!$('#anaBody').hidden){const D=anaData();drawDaily(D);drawHeat(D);drawCal(D)}},120)}); /* รอให้ย่อขยายเสร็จก่อนค่อยวาดกราฟใหม่ */
 ['#dailySvg','#heatSvg','#calSvg'].forEach(id=>anaRO.observe($(id)));

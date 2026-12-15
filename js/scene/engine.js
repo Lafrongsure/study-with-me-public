@@ -15,15 +15,21 @@ function init3(){
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.NoToneMapping;
   camera=new THREE.PerspectiveCamera(30,1.6,.1,200);ray=new THREE.Raycaster();floorPl=new THREE.Plane(new THREE.Vector3(0,1,0),0);
-  new ResizeObserver(()=>fitCam()).observe($('#cvHost'));new ResizeObserver(()=>fitCam()).observe($('#pvHost'));
+  /* ย่อขยายหน้าต่าง: รวมการปรับขนาดเหลือเฟรมละครั้ง ระหว่างลากใช้ความละเอียดต่ำลงชั่วคราว แล้ววาดทันทีไม่ให้จอกะพริบ */
+  const ro=new ResizeObserver(scheduleFit);ro.observe($('#cvHost'));ro.observe($('#pvHost'));
 }
 function moveTo(h){if(!renderer)return;host=h;h.appendChild(renderer.domElement);fitCam()}
-function fitCam(){if(!renderer||!host)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const a=w/h;camera.aspect=a;
+let fitRaf=0,fitDone=0,fitBusy=false,lastSz='';const DPR=()=>Math.min(devicePixelRatio||1,2);
+function scheduleFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;
+  if(lastSz&&!fitBusy){fitBusy=true;renderer&&renderer.setPixelRatio(Math.min(DPR(),1.25))}fitCam();
+  clearTimeout(fitDone);fitDone=setTimeout(()=>{fitBusy=false;if(renderer){renderer.setPixelRatio(DPR());lastSz='';fitCam()}},180)})}
+function fitCam(){if(!renderer||!host)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+  const sz=host.id+w+'x'+h+'@'+renderer.getPixelRatio();const same=sz===lastSz;lastSz=sz;if(!same)renderer.setSize(w,h,false);const a=w/h;camera.aspect=a;
   const base=30*Math.PI/180,hf=2*Math.atan(Math.tan(base/2)*1.6);camera.fov=(a<1.6?2*Math.atan(Math.tan(hf/2)/a):base)*180/Math.PI;
   const pv=host.id==='pvHost';
   if(pv&&a<1.05){ /* ภาพตัวอย่างหน้าแรกแบบแนวตั้ง: ซูมเข้าใกล้พื้น ให้ตุ๊กตายืนอยู่บนพื้นห้อง ไม่ลอยใต้ขอบ */
-    camera.fov=44;camera.position.set(-.6,8.4,11.6);camera.lookAt(-.6,0,.2);camera.updateProjectionMatrix();return}
-  camera.position.set(pv?-1.5:0,pv?9.5:10.6,pv?12.5:14.2);camera.lookAt(pv?-1.5:0,pv?1.2:.5,pv?1:.7);camera.updateProjectionMatrix()}
+    camera.fov=44;camera.position.set(-.6,8.4,11.6);camera.lookAt(-.6,0,.2);camera.updateProjectionMatrix();if(scene3)try{renderer.render(scene3,camera)}catch(e){}return}
+  camera.position.set(pv?-1.5:0,pv?9.5:10.6,pv?12.5:14.2);camera.lookAt(pv?-1.5:0,pv?1.2:.5,pv?1:.7);camera.updateProjectionMatrix();if(scene3&&host.offsetParent!==null)try{renderer.render(scene3,camera)}catch(e){}}
 function buildScene(id){
   if(!renderer)return;curScene=id;const S=SCENES[id],dk=sceneDk();
   scene3=new THREE.Scene();W=new THREE.Group();scene3.add(W);anim=[];seats=[];lights(S,dk);S.build(dk);
