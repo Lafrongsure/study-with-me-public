@@ -25,7 +25,7 @@ function room(o){
   B(14.6,.14,.4,o.base,0,4.8,-4.6);B(.4,.14,9.8,o.base,-7.45,4.8,.3);
   if(o.wain){B(14.6,1.4,.06,o.wain,0,0,-4.43);B(.06,1.4,9.8,o.wain,-7.28,0,.3);B(14.6,.08,.12,o.base,0,1.4,-4.42);B(.12,.08,9.8,o.base,-7.27,1.4,.3)}
 }
-function island(c,edge,rx,rz){const g=new THREE.CylinderGeometry(1,1,1,28);const top=new THREE.Mesh(g,mat(c));top.scale.set(rx,.12,rz);top.position.set(0,-.06,.4);top.receiveShadow=true;W.add(top);outline(top);
+function island(c,edge,rx,rz){W.userData.isl=[rx,rz,.4]; /* จำรูปวงรีของเกาะ ไว้กันตัวละครเดินตกขอบ */const g=new THREE.CylinderGeometry(1,1,1,28);const top=new THREE.Mesh(g,mat(c));top.scale.set(rx,.12,rz);top.position.set(0,-.06,.4);top.receiveShadow=true;W.add(top);outline(top);
   const e=new THREE.Mesh(g,mat(edge));e.scale.set(rx*.97,.9,rz*.97);e.position.set(0,-.57,.4);W.add(e);const e2=new THREE.Mesh(new THREE.CylinderGeometry(.97,.55,1,28),mat(edge));e2.scale.set(rx,1.4,rz);e2.position.set(0,-1.7,.4);W.add(e2);outline(e2)}
 function glass(c){if(!glassC.has(c))glassC.set(c,new THREE.MeshBasicMaterial({color:lin(c)}));return glassC.get(c)}
 function winL(z,y,w,h,dark,fc){const sky=dark?0x2b3a78:0xd8f1ff;B(.05,h,w,0,-7.27,y,z,{m:glass(sky),cs:false});
