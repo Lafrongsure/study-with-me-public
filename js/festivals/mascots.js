@@ -79,13 +79,13 @@ const MASCOT={
 };
 let festLbls=[];
 function mascot(o){const g=new THREE.Group();g.userData.nb=true;W.add(g);const body=new THREE.Group();g.add(body);const parts=o.build(body)||{};g.scale.setScalar(o.scale||.95);
-  let [x,z]=freeNear(...inB(-2+Math.random()*4,1.5+Math.random()*2));g.position.set(x,0,z);let tx=null,tz=null,wait=1.5,say=0,sayT=3+Math.random()*3,face=0;
+  let [x,z]=seenSpot(0,2.5,6);g.position.set(x,0,z);let tx=null,tz=null,wait=1.5,say=0,sayT=3+Math.random()*3,face=0;
   const el=document.createElement('div');el.className='lbl fest-lbl';el.innerHTML='<b></b><u></u>';el.querySelector('b').textContent=o.name;el.querySelector('b').style.cssText=`background:${o.col}!important;color:#fff8f2!important`;$('#labels').appendChild(el);festLbls.push(el);const uu=el.querySelector('u');
   let spray=null;if(o.spray&&parts.tip){const n=40;spray=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.045,0),new THREE.MeshBasicMaterial({color:lin(0x8fd8ff),transparent:true,opacity:.85}),n);spray.userData.nb=true;spray.frustumCulled=false;W.add(spray);spray.P=[...Array(n)].map(()=>({age:9}))}
   const dd=new THREE.Object3D(),wp=new THREE.Vector3();
   const clear=(ax,az,bx,bz)=>{for(let i=1;i<=8;i++){const t=i/8;if(blocked(ax+(bx-ax)*t,az+(bz-az)*t))return false}return true};
   anim.push((t,dt)=>{if(!g.parent)return;let moving=false;
-    if(tx==null){wait-=dt;if(parts.arm)parts.arm.rotation.z=Math.sin(t*6)*.5+.4;if(wait<=0){for(let k=0;k<14;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
+    if(tx==null){wait-=dt;if(parts.arm)parts.arm.rotation.z=Math.sin(t*6)*.5+.4;if(wait<=0){for(let k=0;k<40;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)&&canSee(nx,nz)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
     else{moving=true;if(parts.arm)parts.arm.rotation.z=.3+Math.sin(t*8)*.3;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,(o.hop?1.3:1)*dt);x+=ux/d*st;z+=uz/d*st;face=Math.atan2(ux,uz);if(d<.05){tx=null;wait=3+Math.random()*4;face=0}}
     body.position.y=o.float?.35+Math.sin(t*2)*.12:moving?(o.hop?Math.abs(Math.sin(t*7))*.28:Math.abs(Math.sin(t*9))*.06):0;
     if(o.shake){body.rotation.z=Math.sin(t*(moving?10:4))*.12;if(parts.tail)parts.tail.rotation.y=Math.sin(t*5)*.25}

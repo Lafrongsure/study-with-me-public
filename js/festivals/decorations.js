@@ -1,4 +1,12 @@
 /* festivals/decorations.js — ของตกแต่งเทศกาล: ของชิ้นใหญ่กลางฉากและของวางรอบๆ */
+/* กล้องมองเห็นจุดนี้ไหม (ไม่โดนผนัง ชั้นหนังสือ หรือเฟอร์นิเจอร์บัง) — ใช้เลือกที่เดินของตัวละคร 3D */
+const _seeRay=new THREE.Raycaster(),_seeV=new THREE.Vector3();
+function canSee(x,z){if(!camera||!W)return true;W.updateMatrixWorld(true);camera.updateMatrixWorld();
+  const ok=o=>{if(!o.isMesh||o.isInstancedMesh||o.isSprite)return false;for(let q=o;q;q=q.parent)if(q.userData&&q.userData.nb)return false;return true};
+  for(const h of [.55,1.15,1.7]){_seeV.set(x,h,z);const d=_seeV.distanceTo(camera.position);_seeRay.set(camera.position,_seeV.clone().sub(camera.position).normalize());_seeRay.camera=camera;_seeRay.far=d-.35;
+    let hits=[];try{hits=_seeRay.intersectObjects(W.children,true)}catch(e){return true}if(hits.some(i=>ok(i.object)))return false}
+  return true}
+function seenSpot(cx,cz,spread){for(let k=0;k<40;k++){const [x,z]=freeNear(...inB(cx+(Math.random()-.5)*spread,cz+(Math.random()-.5)*spread*.6));if(canSee(x,z))return[x,z]}return freeNear(...inB(cx,cz))}
 function festFit(f){const id=curFest();f=cleanFit(f);if(!id||f.h!=='none'||!FEST[id].hat)return f;return{...f,h:FEST[id].hat,hc:FEST[id].hc}}
 function bannerTex(txt,bg,fg){const c=document.createElement('canvas');c.width=1024;c.height=220;const g=c.getContext('2d');g.fillStyle=bg;g.beginPath();g.roundRect?g.roundRect(8,8,1008,204,40):g.rect(8,8,1008,204);g.fill();g.lineWidth=10;g.strokeStyle='#4a3328';g.stroke();g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='700 92px Mali, Anuphan, sans-serif';g.fillText(txt,512,116,940);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
 function festBanner(F,S){const m=new THREE.Mesh(new THREE.PlaneGeometry(5,1.08),new THREE.MeshBasicMaterial({map:bannerTex(F.hi,F.ban[0],F.ban[1]),transparent:true}));
