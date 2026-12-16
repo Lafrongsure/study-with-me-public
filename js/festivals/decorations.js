@@ -43,7 +43,7 @@ function festDeco(S,dk){festLbls.forEach(e=>e.remove());festLbls=[];if(santaLbl)
 }
 /* ---------- every festival: centerpiece + pile + walking mascot + sky flyer ---------- */
 function bigSpot(){computeObstacles();const C1=[[-4.6,-1.5],[4.6,-1.5],[-5.2,.6],[5.2,.6],[-3.4,-2.4],[3.4,-2.4],[0,-2.6],[-4.4,1.8],[4.4,1.8],[-4,2.7],[4,2.7],[-2.8,3.4],[2.8,3.4],[-5.4,2.8],[5.4,2.8]];
-  let tp=xmasSpot(C1,1.35),sc=1;if(!tp){tp=xmasSpot(C1,1.05,.6);sc=.88}if(!tp){tp=xmasSpot(C1.concat([[-5.8,-2.6],[5.8,-2.6],[-6,4],[6,4]]),.8,.5);sc=.75}
+  let tp=xmasSpot(C1,1.2),sc=1;if(!tp){tp=xmasSpot(C1,1);sc=.85}if(!tp){tp=xmasSpot(C1,.85);sc=.72}if(!tp){const b=bestSpot(1.2);if(b){tp=b[0];sc=b[1]}}
   return[tp||(spots(1)[0]||[-5.5,-2.4]),sc]}
 function grp(x,z,sc=1,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(sc);g.rotation.y=ry;W.add(g);return g}
 function blockAt(x,z,r){W.userData.block=(W.userData.block||[]).concat([[x-r,x+r,z-r*.9,z+r*1.1]])}

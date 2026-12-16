@@ -5,7 +5,13 @@ function santaTime(n=new Date()){if(xmasManual())return true;if(n.getMonth()!==1
 function giftCount(n=new Date()){if(xmasManual()||n.getMonth()!==11||n.getDate()>=24)return 10;return Math.max(3,Math.min(10,3+Math.floor(n.getDate()*7/23)))}
 function starShape(r){const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?sh.lineTo(x,y):sh.moveTo(x,y)}return sh}
 function glowAt(p,x,y,z,col,sc,op){if(!glowTex)glowTex=new THREE.CanvasTexture(SPR.white);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:lin(col),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:op}));sp.position.set(x,y,z);sp.scale.setScalar(sc);p.add(sp);return sp}
-function xmasSpot(cands,r,k=.8){for(const [x,z] of cands){let ok=!blocked(x,z)&&!seats.some(s=>Math.hypot(s[0]-x,s[2]-z)<r);for(let i=0;i<8&&ok;i++){const a=i/8*Math.PI*2;if(blocked(x+Math.cos(a)*r*k,z+Math.sin(a)*r*k))ok=false}if(ok)return[x,z]}return null}
+/* หาที่ว่างสำหรับของชิ้นใหญ่ (ต้นคริสต์มาส ฯลฯ): ไม่ทับเฟอร์นิเจอร์และไม่บังที่นั่ง */
+function clearance(x,z,max=2.2){if(blocked(x,z))return 0;for(let r=.2;r<=max;r+=.15){for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(blocked(x+Math.cos(a)*r,z+Math.sin(a)*r))return r}}return max}
+function seatGap(x,z){let m=9;for(const s of seats)m=Math.min(m,Math.hypot(s[0]-x,s[2]-z));return m}
+// ของสูงที่อยู่ด้านหน้า (ใกล้กล้อง) จะบังของข้างหลัง → ถ้าด้านหลังมีเฟอร์นิเจอร์หรือที่นั่ง ไม่วางตรงนั้น
+function hides(x,z){if(z<1)return false;for(const dz of [1,1.6,2.2,2.8])for(const dx of [-.9,0,.9]){const px=x+dx,pz=z-dz;if(blocked(px,pz)||seats.some(s=>Math.hypot(s[0]-px,s[2]-pz)<.5))return true}return false}
+function xmasSpot(cands,r,k=1){for(const [x,z] of cands){if(seatGap(x,z)<r||hides(x,z))continue;if(clearance(x,z,r*k+.05)>=r*k)return[x,z]}return null}
+function bestSpot(need=1.35){let best=null,bc=0;const isl=W.userData.isl;for(let x=-6;x<=6;x+=.5)for(let z=-3;z<=4.5;z+=.5){if(isl&&Math.hypot(x/(isl[0]-1.3),(z-isl[2])/(isl[1]-1.2))>1)continue;if(hides(x,z))continue;const c=Math.min(clearance(x,z),seatGap(x,z)-.3),sc=Math.min(c,need)-(Math.abs(x)<3.2?.35:0);if(sc>bc){bc=sc;best=[x,z,c]}}return best?[[best[0],best[1]],Math.max(.6,Math.min(1,best[2]/need))]:null}
 function gift(p,x,z,s,c,rc,ry,y=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
   B(s,s*.85,s,c,0,0,0,{p:g});B(s*1.06,s*.16,s*1.06,c,0,s*.74,0,{p:g});B(s*.16,s*.88,s*1.08,rc,0,0,0,{p:g,noOL:true});B(s*1.08,s*.88,s*.16,rc,0,0,0,{p:g,noOL:true});
   Ic(s*.16,rc,-s*.12,s*.98,0,{p:g,sy:.7,noOL:true});Ic(s*.16,rc,s*.12,s*.98,0,{p:g,sy:.7,noOL:true});return g}
@@ -61,10 +67,10 @@ function santa(S){const g=new THREE.Group();g.userData.nb=true;W.add(g);
 function xmasDeco(S,dk){
   if(santaLbl){santaLbl.remove();santaLbl=null}
   const C1=[[-4.6,-1.5],[4.6,-1.5],[-5.2,.6],[5.2,.6],[-3.4,-2.4],[3.4,-2.4],[0,-2.6],[-4.4,1.8],[4.4,1.8],[-4,2.7],[4,2.7],[-2.8,3.4],[2.8,3.4],[-5.4,2.8],[5.4,2.8]];
-  let tp=xmasSpot(C1,1.35),sc=1;if(!tp){tp=xmasSpot(C1,1.05,.6);sc=.88}if(!tp){tp=xmasSpot(C1.concat([[-5.8,-2.6],[5.8,-2.6],[-6,4],[6,4]]),.8,.5);sc=.75}
+  let tp=xmasSpot(C1,1.2),sc=1;if(!tp){tp=xmasSpot(C1,1);sc=.85}if(!tp){tp=xmasSpot(C1,.85);sc=.72}if(!tp){const b=bestSpot(1.2);if(b){tp=b[0];sc=b[1]}}
   const T=tp||(spots(1)[0]||[-5.5,-2.4]);xmasTree(T[0],T[1],sc);
   const n=giftCount(),GC=[[0xe8505a,0xffd65a],[0x3a7a54,0xfffaf3],[0x6f9bd1,0xfffaf3],[0xffd65a,0xe8505a],[0xf4a3c0,0xfffaf3],[0xb58bd1,0xffd65a],[0xfffaf3,0xe8505a]];
-  for(let i=0;i<n;i++){const a=Math.PI*(.15+.7*(i/(Math.max(1,n-1))))+(i%2?.12:-.05),r=(1.35+(i%3)*.32)*sc,s=(.34+((i*5)%4)*.07)*sc;const [c,rc]=GC[i%GC.length];gift(W,T[0]+Math.cos(a)*r,T[1]+Math.sin(a)*r*.9,s,c,rc,i*.7)}
+  for(let i=0;i<n;i++){const a=Math.PI*(.15+.7*(i/(Math.max(1,n-1))))+(i%2?.12:-.05),r=(1.35+(i%3)*.32)*sc,s=(.34+((i*5)%4)*.07)*sc;const [c,rc]=GC[i%GC.length],gx=T[0]+Math.cos(a)*r,gz=T[1]+Math.sin(a)*r*.9;if(blocked(gx,gz)||seatGap(gx,gz)<.7)continue;gift(W,gx,gz,s,c,rc,i*.7)}
   if(n>=6)gift(W,T[0]+Math.cos(Math.PI*.5)*1.5*sc,T[1]+1.35*sc,.24*sc,0x6f9bd1,0xffd65a,.4,.39*sc);
   const sp=spots(3).filter(([x,z])=>Math.hypot(x-T[0],z-T[1])>3);
   if(sp[0]){if(S.out&&!S.bubble)snowman(sp[0][0],sp[0][1]);else{gift(W,sp[0][0]-.25,sp[0][1],.45,0xe8505a,0xffd65a,.3);gift(W,sp[0][0]+.3,sp[0][1]+.1,.35,0x3a7a54,0xfffaf3,-.4);candyCane(sp[0][0]+.05,sp[0][1]-.45,.6)}}
