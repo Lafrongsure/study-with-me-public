@@ -19,15 +19,15 @@ function setRmode(m,code){rmode=m;document.querySelectorAll('#rmode button').for
 $('#rmode').onclick=e=>{const b=e.target.closest('[data-r]');if(b){setRmode(b.dataset.r);if(b.dataset.r==='join')$('#codeIn').focus()}};
 function renderWardrobe(){
   $('#slotTabs').innerHTML=Object.entries(SLOTS).map(([s,n])=>`<button type="button" data-slot="${s}" aria-pressed="${s===slot}">${n}</button>`).join('');
-  $('#items').innerHTML=Object.entries(OUT[slot]).map(([v,n])=>`<button type="button" data-item="${v}" aria-pressed="${pickFit[slot]===v}">${plush(pickA,'open',false,false,{...pickFit,[slot]:v})}<span>${n}</span></button>`).join('');
+  $('#items').innerHTML=Object.entries(OUT[slot]).map(([v,n])=>{const lk=itemLocked(slot,v);return `<button type="button" data-item="${v}" aria-pressed="${pickFit[slot]===v}"${lk?` class="locked" title="ทำเป้าหมายร่วมกันในห้องสำเร็จ ${REWARDS[slot+'.'+v]} ครั้งเพื่อปลดล็อก"`:''}>${plush(pickA,'open',false,false,{...pickFit,[slot]:v})}<span>${lk?'🔒 ':''}${n}</span></button>`}).join('');
   $('#swatches').innerHTML=PAL.map((c,i)=>`<button type="button" data-c="${i}" aria-label="สีที่ ${i+1}" aria-pressed="${pickFit[slot+'c']===i}" style="background:${c}"></button>`).join('');
   $('#swatches').hidden=pickFit[slot]==='none';
 }
 const fitChanged=()=>{renderWardrobe();renderPick();renderStage(true)};
 $('#slotTabs').onclick=e=>{const b=e.target.closest('[data-slot]');if(b){slot=b.dataset.slot;renderWardrobe()}};
-$('#items').onclick=e=>{const b=e.target.closest('[data-item]');if(b){pickFit[slot]=b.dataset.item;fitChanged()}};
+$('#items').onclick=e=>{const b=e.target.closest('[data-item]');if(!b)return;if(itemLocked(slot,b.dataset.item)){toast(`ของรางวัลนี้ได้เมื่อทำเป้าหมายร่วมกันในห้องสำเร็จ ${REWARDS[slot+'.'+b.dataset.item]} ครั้ง (ตอนนี้ ${goalsDone()} ครั้ง)`);return}pickFit[slot]=b.dataset.item;fitChanged()};
 $('#swatches').onclick=e=>{const b=e.target.closest('[data-c]');if(b){pickFit[slot+'c']=+b.dataset.c;fitChanged()}};
-$('#randFit').onclick=()=>{for(const s of 'hfnb'){const ks=Object.keys(OUT[s]);pickFit[s]=Math.random()<.3?'none':ks[1+Math.random()*(ks.length-1)|0];pickFit[s+'c']=Math.random()*PAL.length|0}fitChanged()};
+$('#randFit').onclick=()=>{for(const s of 'hfnb'){const ks=Object.keys(OUT[s]).filter(v=>!itemLocked(s,v));pickFit[s]=Math.random()<.3?'none':ks[1+Math.random()*(ks.length-1)|0];pickFit[s+'c']=Math.random()*PAL.length|0}fitChanged()};
 function openJoin(){
   pickA=animal;pickRand=true;pickBg=pick(SKEYS);pickFit=cleanFit(fit);renderPick();renderWardrobe();renderSpick();renderPrev();
   $('#nickIn').value=nick||$('#nickIn').value;renderStage(false);

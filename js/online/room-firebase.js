@@ -180,7 +180,7 @@
     function watchFriend(fid) {
       if (info[fid]) return; info[fid] = { p: null, st: null };
       watch(R_('profiles/' + fid), 'value', s => { info[fid] && (info[fid].p = s.val()); emit() });
-      watch(R_('status/' + fid), 'value', s => { info[fid] && (info[fid].st = s.val()); emit() });
+      watch(R_('status/' + fid), 'value', s => { if (!info[fid]) return; const prev = info[fid].st, v = s.val(); info[fid].st = v; if (prev && !prev.focus && v && v.on && v.focus && list[fid] && list[fid].s === 'ok' && FRIENDS.onFriendFocus) { try { FRIENDS.onFriendFocus(fid, v) } catch (e) { } } emit() });
     }
     async function ensureProfile(prof) {
       const ref = R_('profiles/' + me.uid); const cur = (await ref.once('value')).val() || {};

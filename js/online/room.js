@@ -12,10 +12,11 @@ function onPeers(ch){
   for(const p of ch.left||[])pendJoin.delete(p.peer);
   for(const p of ch.left)if(!p.sameTab&&p.kind==='viewer'&&Date.now()-roomAt>3000)addChat({sys:1,t:Date.now(),x:pname(p)+' ออกจากห้องแล้ว'});
   for(const p of ch.joined)if(seenCheer[p.peer]===undefined)seenCheer[p.peer]=0;
+  if(typeof onTogether==='function')onTogether(ch);
   renderList();
 }
 function pushPresence(){if(!R)return;lastPush=performance.now();
-  R.presence({msgs:myMsgs,nick:nick||'',animal,fit,mode:T.mode,running:T.running,endsAt:T.running?T.endsAt:0,st:T.mode==='free'&&T.running?T.st:0,el:Math.round(T.mode==='free'?myClock():0),left:T.left,dur:T.dur,task:current().slice(0,60),wx:+me.x.toFixed(3),wz:+me.z.toFixed(3),seat:me.seat,act:me.act,face:me.face,walking:me.walking,bg,bgT}).catch(()=>{})}
+  R.presence({msgs:myMsgs,nick:nick||'',animal,fit,mode:T.mode,running:T.running,endsAt:T.running?T.endsAt:0,st:T.mode==='free'&&T.running?T.st:0,el:Math.round(T.mode==='free'?myClock():0),left:T.left,dur:T.dur,task:current().slice(0,60),wx:+me.x.toFixed(3),wz:+me.z.toFixed(3),seat:me.seat,act:me.act,face:me.face,walking:me.walking,bg,bgT,...(typeof togetherPresence==='function'?togetherPresence():{})}).catch(()=>{})}
 function setConn(t,on){$('#conn').textContent=t;$('#dot').classList.toggle('on',!!on)}
 const clean=c=>String(c||'').toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^-+/,'').slice(0,40);
 function rand(){const a=['cozy','honey','rainy','plush','cocoa','sleepy','moon','tea'],b=['desk','library','corner','nook','room'];return a[Math.random()*a.length|0]+'-'+b[Math.random()*b.length|0]+'-'+(100+Math.random()*900|0)}

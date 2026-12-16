@@ -18,6 +18,7 @@ def read(path):
 
 
 html = read('index.html')
+html = re.sub(r'<!--pwa-->.*?<!--/pwa-->\n?', '', html, flags=re.S)  # PWA ใช้ได้เฉพาะบนเว็บ
 
 # CSS: <link rel="stylesheet" href="css/x.css"> → one <style>
 css_files = re.findall(r'<link rel="stylesheet" href="(css/[^"]+)">', html)

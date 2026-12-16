@@ -26,3 +26,13 @@
 .frinv{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:75;width:min(380px,calc(100% - 24px));background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 20px 40px -14px rgba(60,20,5,.55);border:1.5px solid var(--rose);animation:upop .35s cubic-bezier(.2,1.4,.4,1)}
 .frinv[hidden]{display:none}.frinv p{margin:0 0 8px}.frinv .fracts{justify-content:flex-end}
 @media(min-width:520px){.frrow{grid-template-columns:48px 1fr auto}.frrow .fracts{grid-column:auto;justify-content:flex-end}}
+.frrank{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.frrank li{display:grid;grid-template-columns:28px 40px 1fr auto;align-items:center;gap:8px;padding:4px 8px;border-radius:14px}
+.frrank li.me{background:var(--soft)}
+.frrank .frav{width:40px;height:40px}.frrank li .frav{filter:none;opacity:1}
+.rkn{text-align:center;font-weight:700;color:var(--mute)}
+.rkb{display:grid;gap:3px;min-width:0}.rkb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkb em{font-style:normal;font-size:12px;color:var(--rose)}
+.rkbar{height:8px;border-radius:999px;background:var(--soft)}.frrank li.me .rkbar{background:var(--card)}
+.rkbar i{display:block;height:100%;border-radius:999px;background:var(--honey)}
+.rkv{font-size:13px;font-weight:600;white-space:nowrap}
+.frnt{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}

@@ -32,6 +32,11 @@ function renderFriends() {
   let h = '';
   if (inc.length) h += `<h3>คำขอเป็นเพื่อน <span class="pill">${inc.length}</span></h3>` + inc.map(f => `<div class="frrow">${av(f)}<div class="frtx"><b>${nm(f)}</b><small>อยากเป็นเพื่อนกับคุณ</small></div><div class="fracts"><button class="btn sm pri" data-fa="${f.fid}">รับเป็นเพื่อน</button><button class="btn sm" data-fx="${f.fid}">ไม่รับ</button></div></div>`).join('');
   const inRoom = !$('#app').hidden && R && roomCode;
+  if (ok.length) {
+    const me = { fid: '', p: { nick: nick || 'ฉัน', animal }, st: { wk: weekMinutes() }, me: true };
+    const rk = [me, ...ok].sort((a, b) => ((b.st || {}).wk || 0) - ((a.st || {}).wk || 0)).slice(0, 10), top = Math.max(1, ...rk.map(f => (f.st || {}).wk || 0));
+    h += `<h3>🏆 อันดับโฟกัส 7 วันล่าสุด</h3><ol class="frrank">` + rk.map((f, i) => { const w = (f.st || {}).wk || 0; return `<li class="${f.me ? 'me' : ''}"><span class="rkn">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${av(f)}<span class="rkb"><b>${nm(f)}${f.me ? ' <em>คุณ</em>' : ''}</b><span class="rkbar"><i style="width:${(w / top * 100).toFixed(1)}%"></i></span></span><span class="rkv">${hrsTxt(w)}</span></li>` }).join('') + `</ol>`;
+  }
   h += `<h3>เพื่อนของฉัน <span class="pill">${ok.length}</span></h3>`;
   if (!ok.length) h += `<p class="note">ยังไม่มีเพื่อน ส่งรหัสหรือลิงก์ด้านบนให้เพื่อน หรือกด “+ แอดเพื่อน” ที่ชื่อคนในห้อง</p>`;
   const sorted = ok.map(f => ({ f, s: friendStatus(f) })).sort((a, b) => (b.s.on - a.s.on) || ((b.f.st || {}).wk || 0) - ((a.f.st || {}).wk || 0));
@@ -40,6 +45,7 @@ function renderFriends() {
     ${inRoom && s.on && s.room !== roomCode ? `<button class="btn sm" data-fi="${f.fid}">ชวนเข้าห้อง</button>` : ''}
     <button class="btn sm" data-fc="${f.fid}" title="ส่งกำลังใจ">💕</button><button class="btn sm ghost" data-fr="${f.fid}" title="ลบเพื่อน" aria-label="ลบเพื่อน">✕</button></div></div>`).join('');
   if (out.length) h += `<h3>รอเพื่อนตอบรับ</h3>` + out.map(f => `<div class="frrow">${av(f)}<div class="frtx"><b>${nm(f)}</b><small>ส่งคำขอแล้ว</small></div><div class="fracts"><button class="btn sm ghost" data-fx="${f.fid}">ยกเลิก</button></div></div>`).join('');
+  h += `<label class="frnt"><input type="checkbox" id="frNotify" ${LS.get('frNotify', true) ? 'checked' : ''}> แจ้งเตือนเมื่อเพื่อนเริ่มโฟกัส</label>`;
   $('#frList').innerHTML = h;
 }
 function openFriends() { if (!FR()) { toast('ระบบเพื่อนยังเชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'); return } syncMine(); $('#frDlg').hidden = false; renderFriends(); $('#frAddIn').focus() }
@@ -76,7 +82,7 @@ $('#frList').onclick = async e => {
 // ---------- ปุ่ม "+ แอดเพื่อน" ที่คนในห้อง ----------
 const _renderList = renderList;
 renderList = function () {
-  try { _renderList() } finally { addFriendBtns() }
+  try { _renderList() } finally { addFriendBtns(); syncMine() }
 };
 function addFriendBtnsFresh() { document.querySelectorAll('#friends [data-addf]').forEach(b => b.remove()); addFriendBtns() }
 function addFriendBtns() {
@@ -97,12 +103,25 @@ $('#friends').addEventListener('click', async e => {
 let invT = 0;
 function showInvite(fid, room) {
   const F = FR(); if (!F || !room || (room === roomCode && R)) return;
-  const box = $('#frInv'); box.querySelector('b').textContent = F.nameOf(fid); box.querySelector('span').textContent = room; box.dataset.room = room; box.hidden = false; try { chime && chime() } catch (e) { }
+  const box = $('#frInv'); box.querySelector('p').innerHTML = `💌 <b>${esc(F.nameOf(fid))}</b> ชวนคุณเข้าห้อง <span class="hand">${esc(room)}</span>`; $('#frInvGo').hidden = false; $('#frInvGo').textContent = 'เข้าเลย';
+  if (typeof notifyMe === 'function') notifyMe(`${F.nameOf(fid)} ชวนคุณเข้าห้อง`, `ห้อง ${room}`, '#' + room); box.dataset.room = room; box.hidden = false; try { chime && chime() } catch (e) { }
   clearTimeout(invT); invT = setTimeout(() => { box.hidden = true }, 30000);
 }
 $('#frInvGo').onclick = () => { const r = $('#frInv').dataset.room; $('#frInv').hidden = true; if (r) goRoom(r) };
 $('#frInvNo').onclick = () => { $('#frInv').hidden = true };
 
+$('#frList').addEventListener('change', e => { if (e.target.id === 'frNotify') { LS.set('frNotify', e.target.checked); if (e.target.checked && typeof askNotify === 'function') askNotify() } });
+const lastFocusPing = {};
+function onFriendFocus(fid, st) {
+  if (!LS.get('frNotify', true)) return; const F = FR(); if (!F) return;
+  if (Date.now() - (lastFocusPing[fid] || 0) < 15 * 60000) return; lastFocusPing[fid] = Date.now();
+  const inMine = R && roomCode && st.room === roomCode, name = F.nameOf(fid);
+  if (inMine) return; // อยู่ห้องเดียวกันอยู่แล้ว เห็นกันในฉาก
+  const box = $('#frInv'); box.querySelector('p').innerHTML = `📖 <b>${esc(name)}</b> เริ่มโฟกัสแล้ว${st.room ? ` ที่ห้อง <span class="hand">${esc(st.room)}</span> ไปอ่านด้วยกันไหม` : ''}`;
+  box.dataset.room = st.room || ''; $('#frInvGo').hidden = !st.room; $('#frInvGo').textContent = 'ไปอ่านด้วย'; $('#frInvNo').textContent = 'ไว้ก่อน'; box.hidden = false;
+  clearTimeout(invT); invT = setTimeout(() => { box.hidden = true }, 20000);
+  if (typeof notifyMe === 'function') notifyMe(`${name} เริ่มโฟกัสแล้ว`, st.room ? `กำลังอ่านที่ห้อง ${st.room} ไปอ่านด้วยกันไหม` : 'ไปอ่านหนังสือด้วยกันไหม', st.room ? '#' + st.room : '');
+}
 // ---------- ลิงก์เพิ่มเพื่อน (?f=รหัส&k=กุญแจ) ----------
 let pendingLink = (() => { const q = new URLSearchParams(location.search); const f = q.get('f'), k = q.get('k'); return f && k ? { f, k } : null })();
 async function useLink() {
@@ -115,7 +134,7 @@ async function useLink() {
 // ---------- เริ่มทำงานเมื่อ Firebase พร้อม ----------
 function socialInit() {
   if (!window.FRIENDS) return; $('#frBtn').hidden = false; $('#frBtnW').hidden = false;
-  window.FRIENDS.onInvite = showInvite;
+  window.FRIENDS.onInvite = showInvite; window.FRIENDS.onFriendFocus = onFriendFocus;
   window.FRIENDS.onCheer = (fid, e) => { toast(`${e || '💕'} ${FR() ? FR().nameOf(fid) : 'เพื่อน'} ส่งกำลังใจให้คุณ`); const el = actorEl && actorEl('me'); if (el) hearts(el) };
   let rq = 0; window.FRIENDS.subscribe(() => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderFriends(); if (FR()) { syncMine(); useLink() } if (R) addFriendBtnsFresh() }) });
 }

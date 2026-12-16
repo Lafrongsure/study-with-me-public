@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study with me</title>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f8e4d3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study with me">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png"><!--/pwa-->
 <meta name="claude:search" content="Opens on a character-select screen to pick a plush animal (chick, cat, fox, bunny, bear, panda, penguin, duck), a name, a room and a scene. Friends walk around a cozy low-poly 3D diorama — a library, cafe, classroom, sakura park, under the sea, bedroom, night rooftop, old bookstore, campsite, winter classroom, floating sky island or a countryside train — and sit on chairs to study, wander, nap or wave. A Pomodoro timer, to-do list, ambience sounds and focus stats sit beside the stage. Also called a virtual study room or co-working game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,6 +23,7 @@
 <link rel="stylesheet" href="css/welcome.css">
 <link rel="stylesheet" href="css/lounge.css">
 <link rel="stylesheet" href="css/social.css">
+<link rel="stylesheet" href="css/together.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -57,9 +66,10 @@
         <button class="btn sm" id="musQuick" aria-pressed="false">♪ เปิดเพลง</button>
       </div>
       <div class="card chat">
-        <h2>แชทในห้อง <small id="chatHint">ข้อความจะลอยเหนือหัวด้วย</small></h2>
+        <h2 class="chath"><span>แชทในห้อง <small id="chatHint">ข้อความจะลอยเหนือหัวด้วย</small></span><button type="button" class="btn sm" id="libBtn" aria-pressed="false" title="ห้องเงียบ ทุกคนส่งได้แค่สติกเกอร์">📚 โหมดห้องสมุด</button></h2>
         <div class="clog" id="clog" role="log" aria-live="polite"></div>
         <div class="quick" id="quick"></div>
+        <div class="stk" id="stk" hidden role="group" aria-label="สติกเกอร์"></div>
         <form class="csend" id="csend"><input type="text" id="cin" maxlength="120" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความแชท" autocomplete="off"><button class="btn pri" type="submit">ส่ง</button></form>
       </div>
     </section>
@@ -92,6 +102,13 @@
         </div>
         <label class="opt"><input type="checkbox" id="autoSeat" checked> เริ่มโฟกัสแล้วให้ตัวละครไปนั่งเรียน</label>
       </div>
+      <div class="card rgoal" id="rgCard">
+        <h2>เป้าหมายห้องวันนี้ <small>ทุกคนช่วยกันโฟกัส</small></h2>
+        <div class="rgbar" id="rgBar" role="progressbar" aria-label="ความคืบหน้าเป้าหมายห้อง" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="rgFill"></i></div>
+        <p class="rgtxt" id="rgTxt"></p>
+        <div class="rgset" id="rgSet"></div>
+        <p class="note" id="rgNote"></p>
+      </div>
       <div class="card friends">
         <h2>แก๊งในห้อง <small id="count">1 ตัว</small></h2>
         <div class="flist" id="friends"></div>
@@ -119,6 +136,8 @@
       <label class="row">เสียงเบา <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"> ดัง</label>
       <label class="row"><input type="checkbox" id="chimeOn" checked> เสียงกระดิ่งเมื่อหมดเวลา</label>
       <label class="row"><input type="checkbox" id="autoNext"> เริ่มรอบถัดไปให้อัตโนมัติ</label>
+      <label class="row pwaopt" hidden><input type="checkbox" id="notifOn"> แจ้งเตือนตอนหมดเวลา (เวลาสลับไปแอปอื่น)</label>
+      <button class="btn sm pwaopt" id="installBtn" hidden>📲 ติดตั้งเป็นแอปบนเครื่อง</button>
     </div>
     <div class="card">
       <h2>วันนี้ของฉัน</h2>
@@ -131,7 +150,7 @@
 
 <section class="band" style="padding-top:0" id="ana">
   <div class="wrap card anac">
-    <div class="anah"><div><h2>สถิติการโฟกัส</h2><p class="note">นับจากเวลาที่จับเวลาโฟกัสจริง เก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p></div>
+    <div class="anah"><div><h2>สถิติการโฟกัส <button class="btn sm" id="recapBtn" type="button">📸 สรุปเดือนนี้</button></h2><p class="note">นับจากเวลาที่จับเวลาโฟกัสจริง เก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p></div>
       <div class="anactl"><div class="tabs" id="anaRange" role="group" aria-label="ช่วงเวลา"><button data-r="7">7 วัน</button><button data-r="30">30 วัน</button><button data-r="90">90 วัน</button><button data-r="all">ทั้งหมด</button></div>
       <div class="goal">เป้าหมายต่อวัน <button class="ib2" id="goalDn" aria-label="ลดเป้าหมาย">−</button><b id="goalV">120</b> นาที <button class="ib2" id="goalUp" aria-label="เพิ่มเป้าหมาย">+</button></div></div></div>
     <p class="sample" id="anaSampleNote" hidden>กำลังแสดงข้อมูลตัวอย่าง ไม่ใช่ข้อมูลของคุณ</p>
@@ -203,6 +222,15 @@
     </form>
   </div>
 </section>
+<div class="frdlg" id="rcDlg" hidden role="dialog" aria-modal="true" aria-labelledby="rcT">
+  <div class="frcard rccard">
+    <div class="frhead"><h2 id="rcT">สรุป<span>รายเดือน</span></h2><button class="btn sm ghost" id="rcClose" aria-label="ปิด">✕</button></div>
+    <div class="rcnav"><button class="btn sm" id="rcPrev" aria-label="เดือนก่อน">◀</button><b id="rcMon"></b><button class="btn sm" id="rcNext" aria-label="เดือนถัดไป">▶</button></div>
+    <div class="rcimg"><img id="rcImg" alt=""></div>
+    <div class="fracts rcacts"><button class="btn" id="rcSave">บันทึกรูป</button><button class="btn pri" id="rcShare">แชร์ไปสตอรี่</button></div>
+    <p class="note">รูปขนาดสตอรี่ (1080×1920) ใช้ข้อมูลในเบราว์เซอร์นี้</p>
+  </div>
+</div>
 <div class="frdlg" id="frDlg" hidden role="dialog" aria-modal="true" aria-labelledby="frT">
   <div class="frcard">
     <div class="frhead"><h2 id="frT">เพื่อน<span>ของฉัน</span></h2><button class="btn sm ghost" id="frClose" aria-label="ปิด">✕</button></div>
@@ -247,13 +275,16 @@
 <script src="js/features/tasks.js"></script>
 <script src="js/features/analytics.js"></script>
 <script src="js/features/collection.js"></script>
+<script src="js/features/recap.js"></script>
 <script src="js/features/music.js"></script>
 <script src="js/features/chat.js"></script>
 <script src="js/online/friends.js"></script>
 <script src="js/online/room.js"></script>
+<script src="js/features/together.js"></script>
 <script src="js/online/social.js"></script>
 <script src="js/welcome.js"></script>
 <script src="js/lounge.js"></script>
+<script src="js/pwa.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
