@@ -238,3 +238,38 @@ function libraryExtras(dk) {
   // ป้าย "เงียบหน่อยนะ" บนผนัง
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .5), new THREE.MeshBasicMaterial({ map: textTex('🤫 เงียบหน่อยนะ', 'Quiet please', '#2f5a4a', '#fff6e4') })); sign.position.set(-7.27, 3.05, 2.6); sign.rotation.y = Math.PI / 2; W.add(sign);
 }
+
+/* ---------- ใต้ทะเล: สาหร่ายเคลป์ใบยาวพลิ้ว หญ้าทะเล ดอกไม้ทะเล ปะการังพัด ---------- */
+function oceanPlants(dk) {
+  const mix = (a, b, t) => { const A = new THREE.Color(a), Bc = new THREE.Color(b); return A.lerp(Bc, t).getHex() };
+  const kelp = (x, z, h, base, tip, ph0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.random() * Math.PI; W.add(g);
+    const n = 8, sh = h / n; let p = g;
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Group(); s.position.y = i ? sh : 0; p.add(s); const t = i / (n - 1), c = mix(base, tip, t), w = .2 - t * .1;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(w, sh * 1.04, .025), mat(c)); blade.position.y = sh / 2; s.add(blade); outline(blade); blade.castShadow = true;
+      if (i > 0) { const side = i % 2 ? 1 : -1, lf = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 5), mat(mix(c, tip, .4))); lf.scale.set(1.5, .32, .08); lf.position.set(side * (w / 2 + .2), sh * .55, 0); lf.rotation.z = side * .55; s.add(lf); outline(lf); lf.castShadow = true;
+        if (i % 3 === 1) { const bb = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), mat(0xd8c060)); bb.position.set(side * (w / 2 + .03), sh * .3, 0); s.add(bb) } }
+      p = s; const ph = ph0 + i * .45; anim.push(tt => { s.rotation.z = Math.sin(tt * 1.1 + ph) * (.06 + t * .09); s.rotation.x = Math.cos(tt * .8 + ph) * (.04 + t * .05) });
+    }
+    Ic(.16, 0x6b5a48, x, .05, z, { sy: .5 }); // หินยึดราก
+  };
+  // กอสาหร่ายเคลป์ตามขอบเกาะ (หลายต้นต่อกอ สูงต่ำไม่เท่ากัน)
+  const clumps = [[-6.2, -2], [-5.4, -3], [-6.7, 1], [6, -2.6], [6.6, -1.4], [5.6, 4], [.8, -3.9], [-1.5, -3.7], [3.6, -3.6]];
+  const pal = [[0x2f6f4a, 0x9ccf6a], [0x3a7a3e, 0xc6d86a], [0x2d6a5a, 0x8ad0a0]];
+  clumps.forEach(([x, z], k) => { const [a, b] = pal[k % 3], m = 2 + (k % 2); for (let i = 0; i < m; i++) kelp(x + (Math.random() - .5) * .7, z + (Math.random() - .5) * .5, 2.6 + Math.random() * 2, a, b, Math.random() * 6) });
+  // หญ้าทะเลเป็นกอเล็กๆ บนพื้นทราย (ทั้งกอโยกตามน้ำ)
+  const grass = (x, z, n, c) => { const g = new THREE.Group(); g.position.set(x, .1, z); W.add(g); g.userData.nb = 1;
+    for (let i = 0; i < n; i++) { const b = new THREE.Mesh(new THREE.ConeGeometry(.035, .45 + Math.random() * .35, 3), mat(c)); const a = Math.random() * Math.PI * 2, r = Math.random() * .3; b.position.set(Math.cos(a) * r, .2, Math.sin(a) * r); b.rotation.set((Math.random() - .5) * .5, 0, (Math.random() - .5) * .5); g.add(b) }
+    const ph = Math.random() * 6; anim.push(t => { g.rotation.z = Math.sin(t * 1.4 + ph) * .1; g.rotation.x = Math.cos(t * 1.1 + ph) * .06 }) };
+  [[-5, 2.4], [-3.3, -3.3], [4.3, -2.6], [6.2, 1.2], [-6.3, -.4], [3.1, .6], [-1.4, 4.4], [5, 3.2], [-3.4, .8], [1.6, -1.6]].forEach(([x, z], i) => grass(x, z, 7 + (i % 3) * 2, i % 2 ? 0x5fa86a : 0x7cbf6a));
+  // ดอกไม้ทะเล: หนวดเล็กๆ ไหวไปมา
+  const anem = (x, z, c) => { Cy(.18, .22, .22, mix(c, 0x000000, .25), x, 0, z, 10); const g = new THREE.Group(); g.position.set(x, .22, z); W.add(g);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, tn = new THREE.Mesh(new THREE.CylinderGeometry(.018, .03, .32, 4), mat(c)); tn.position.set(Math.cos(a) * .12, .15, Math.sin(a) * .12); tn.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); g.add(tn); const tip = new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 4), mat(0xfff6e4)); tip.position.set(Math.cos(a) * .2, .3, Math.sin(a) * .2); g.add(tip) }
+    const ph = Math.random() * 6; anim.push(t => { g.rotation.y = Math.sin(t * .7 + ph) * .3; g.scale.y = 1 + Math.sin(t * 1.8 + ph) * .08 }) };
+  anem(-2.9, 3.6, 0xf58bb0); anem(4.9, -.9, 0xffb05c); anem(-4.6, -1.9, 0xb58bd1); anem(2.8, 3.4, 0x7fd0c8);
+  // ปะการังพัดและปะการังสมอง
+  const fan = (x, z, c, ry) => { const m = new THREE.Mesh(new THREE.CircleGeometry(.65, 14, 0, Math.PI), new THREE.MeshToonMaterial({ color: lin(c), gradientMap: grad(), side: THREE.DoubleSide })); m.position.set(x, .08, z); m.rotation.y = ry; m.castShadow = true; W.add(m); outline(m); Cy(.04, .05, .2, mix(c, 0x000000, .3), x, 0, z, 5) };
+  fan(-6, 3, 0xb58bd1, .4); fan(6.3, 2.6, 0xf58b7a, -.6); fan(-.4, -4.2, 0xe57aa8, .1);
+  [[-4.1, 4.3, 0xf2c48a], [4.2, 4.3, 0xe8a0b8]].forEach(([x, z, c]) => { const m = Ic(.34, c, x, .05, z, { sy: .6, det: 1 }); for (let i = 0; i < 4; i++) B(.6, .02, .02, mix(c, 0x000000, .25), x, .22, z - .18 + i * .12, { cs: false, noOL: true, ry: .3 }) });
+}

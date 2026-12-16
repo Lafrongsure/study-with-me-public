@@ -40,8 +40,7 @@ const SCENES={
   build(dk){island(0xdcbf88,0xb89458,8.4,5.4);
    const rock=(x,z,r)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r),mat(0x8e9eab));m.scale.y=.55;m.position.set(x,r*.25,z);add(m,{});seat(x,r*.8,z,1)};
    rock(-3.8,-1.2,.7);rock(-.6,.4,.65);rock(2.6,-1,.7);rock(4.6,1.8,.6);rock(-2.4,2.6,.6);rock(.8,-2.7,.55);rock(1.6,2.4,.5);
-   const weed=(x,z,h,c)=>{const g=new THREE.Group();g.position.set(x,0,z);W.add(g);let p=g;for(let i=0;i<5;i++){const s=new THREE.Group();s.position.y=i?h/5:0;p.add(s);const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,h/5,5),mat(c));m.position.y=h/10;s.add(m);outline(m);p=s;const ph=Math.random()*6;anim.push(t=>{s.rotation.z=Math.sin(t*1.2+ph+i*.5)*.12;s.rotation.x=Math.cos(t+ph)*.06})}};
-   [[-6.2,-2],[-5.6,-2.8],[-6.6,1],[6,-2.6],[6.5,-1.6],[5.6,4],[0.8,-3.8],[-1.4,-3.6]].forEach(([x,z],i)=>weed(x,z,2.4+Math.random()*1.6,i%2?0x4f9c6a:0x3f8a5e));
+   oceanPlants(dk);
    const coral=(x,z,c)=>{Cy(.08,.12,.9,c,x,0,z,5);Cy(.06,.08,.6,c,x+.2,.5,z,5,{rz:-.6});Cy(.06,.08,.5,c,x-.2,.45,z,5,{rz:.6});Ic(.12,c,x,.95,z)};
    coral(-4.6,3.8,0xf58b7a);coral(1.8,3.6,0xf2a65a);coral(5.6,-.4,0xe57aa8);[[0,4.2,0xf6c6d8],[3.4,4,0xfff0d8]].forEach(([x,z,c])=>Ic(.22,c,x,.12,z,{sy:.6}));
    B(1,.55,.65,0x8a5a3c,-5.2,0,.6,{ry:.3});B(1.05,.12,.7,0xd9a640,-5.2,.55,.6,{ry:.3,e:dk?0x5a3a00:0});lampLight(-5.2,1,.6,0xffd27a,dk,1,4);
