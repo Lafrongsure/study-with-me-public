@@ -92,7 +92,7 @@ const EXTRAS = {
     strand([[-5, 1.1, -1.8], [-3.4, 2.25, -1.8], [-1.8, 1.1, -1.8]], [0xffd27a, 0xfff1c4, 0xffb0c0], N, .06);
     strand([[-5.2, 2.6, -3], [-1, 2.3, -3.8], [1.6, 2.6, -3.9]], [0xffd27a, 0xbfe6ff, 0xffb0c0], N, .065);
     // ลำธารเล็กๆ ด้านหน้าซ้าย
-    const riv = new THREE.Mesh(new THREE.CircleGeometry(1, 36), new THREE.MeshToonMaterial({ color: lin(dk ? 0x2f5a7a : 0x7cc8e8), gradientMap: grad(), transparent: true, opacity: .92 })); riv.rotation.x = -Math.PI / 2; riv.scale.set(2.6, .9, 1); riv.position.set(-4.6, .13, 3.4); riv.rotation.z = .25; riv.receiveShadow = true; W.add(riv);
+    const riv = new THREE.Mesh(new THREE.CircleGeometry(1, 36), new THREE.MeshToonMaterial({ color: lin(dk ? 0x2f5a7a : 0x7cc8e8), gradientMap: grad(), transparent: true, opacity: .92 })); riv.rotation.x = -Math.PI / 2; riv.scale.set(2.6, .9, 1); riv.position.set(-4.6, .13, 3.4); riv.rotation.z = .25; riv.receiveShadow = true; W.add(riv); W.userData.riv = riv;
     const shine = glowPatch(-4.6, .14, 3.4, 4.2, 1.2, 0xffffff, N ? .12 : .25, { rz: .25 }); anim.push(t => { shine.material.opacity = (N ? .1 : .22) * (.7 + .3 * Math.sin(t * 1.7)) });
     [[-6.2, 3.0], [-5.4, 3.5], [-3.2, 3.9]].forEach(([x, z]) => Ic(.22, 0x9a9aa0, x, .12, z, { sy: .5 }));
     W.userData.block = (W.userData.block || []).concat([[-7.2, -2, 2.6, 4.2]]);
