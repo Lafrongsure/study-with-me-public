@@ -11,7 +11,15 @@
 <meta name="apple-mobile-web-app-title" content="Study with me">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png"><!--/pwa-->
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="description" content="ห้องอ่านหนังสือออนไลน์กับเพื่อน เป็นตุ๊กตาสัตว์น่ารัก จับเวลาโฟกัส ตั้งเป้าหมายร่วมกัน และดูสถิติ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Study with me — อ่านหนังสือกับเพื่อนเป็นตุ๊กตาสัตว์">
+<meta property="og:description" content="ห้องอ่านหนังสือออนไลน์กับเพื่อน จับเวลาโฟกัส ตั้งเป้าหมายร่วมกัน และดูสถิติ">
+<meta property="og:url" content="https://lafrongsure.github.io/study-with-me-public/">
+<meta property="og:image" content="https://lafrongsure.github.io/study-with-me-public/icons/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><!--/pwa-->
 <meta name="claude:search" content="Opens on a character-select screen to pick a plush animal (chick, cat, fox, bunny, bear, panda, penguin, duck), a name, a room and a scene. Friends walk around a cozy low-poly 3D diorama — a library, cafe, classroom, sakura park, under the sea, bedroom, night rooftop, old bookstore, campsite, winter classroom, floating sky island or a countryside train — and sit on chairs to study, wander, nap or wave. A Pomodoro timer, to-do list, ambience sounds and focus stats sit beside the stage. Also called a virtual study room or co-working game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
@@ -136,6 +144,8 @@
       <label class="row">เสียงเบา <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"> ดัง</label>
       <label class="row"><input type="checkbox" id="chimeOn" checked> เสียงกระดิ่งเมื่อหมดเวลา</label>
       <label class="row"><input type="checkbox" id="autoNext"> เริ่มรอบถัดไปให้อัตโนมัติ</label>
+      <label class="row"><span>คุณภาพภาพ</span><select id="powerSel" aria-describedby="powerNote"><option value="auto">อัตโนมัติ</option><option value="high">สวยสุด (มีเงา)</option><option value="low">ประหยัดแบต</option></select></label>
+      <p class="note" id="powerNote" hidden>ตอนนี้เปิดโหมดประหยัดแบตให้อัตโนมัติอยู่</p>
       <label class="row pwaopt" hidden><input type="checkbox" id="notifOn"> แจ้งเตือนตอนหมดเวลา (เวลาสลับไปแอปอื่น)</label>
       <button class="btn sm pwaopt" id="installBtn" hidden>📲 ติดตั้งเป็นแอปบนเครื่อง</button>
     </div>
@@ -285,6 +295,7 @@
 <script src="js/online/social.js"></script>
 <script src="js/welcome.js"></script>
 <script src="js/lounge.js"></script>
+<script src="js/features/power.js"></script>
 <script src="js/pwa.js"></script>
 <script src="js/main.js"></script>
 </body>

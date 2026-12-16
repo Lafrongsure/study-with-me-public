@@ -1,4 +1,49 @@
-# Study with me: เวอร์ชันเปิดสาธารณะ (ฟรี)
+# Study with me 🐥
+
+**ห้องอ่านหนังสือออนไลน์กับเพื่อน แบบ cozy** เข้าห้องเดียวกันเป็นตุ๊กตาสัตว์ จับเวลาโฟกัสไปด้วยกัน คุยกันผ่านฟองคำพูด และดูสถิติการอ่านของตัวเอง
+
+*A cozy online study room: friends join the same 3D room as plush animals, focus together with a Pomodoro timer, chat in speech bubbles and track their study stats.*
+
+🔗 **ลองใช้เลย:** https://lafrongsure.github.io/study-with-me-public/ (ติดตั้งเป็นแอปบนมือถือได้)
+
+![ห้องสมุดที่มีเพื่อน 3 คนกำลังอ่านหนังสือด้วยกัน](docs/hero.jpg)
+
+## ฟีเจอร์หลัก
+| | |
+|---|---|
+| ⏱️ **จับเวลาโฟกัส** | Pomodoro 25/45/50/90 นาที หรือจับเวลาแบบนับขึ้น ตัวละครจะไปนั่งเรียนให้เองตอนเริ่มโฟกัส |
+| 🧑‍🤝‍🧑 **ห้องออนไลน์** | เข้าห้องด้วยโค้ด สูงสุด 20 คน เห็นเพื่อนเดิน นั่ง ทำท่าทางแบบเรียลไทม์ แชทลอยเหนือหัว |
+| 👥 **ระบบเพื่อน** | รหัสเพื่อน 6 ตัว ลิงก์เพิ่มเพื่อนทันที หรือแอดจากคนในห้อง เห็นว่าเพื่อนออนไลน์/กำลังโฟกัส ชวนเข้าห้อง ส่งกำลังใจ |
+| 🏆 **อันดับและแจ้งเตือน** | อันดับชั่วโมงโฟกัส 7 วันในกลุ่มเพื่อน และแจ้งเตือนเมื่อเพื่อนเริ่มอ่านหนังสือ |
+| 🎯 **เป้าหมายร่วมกัน** | ทั้งห้องช่วยกันโฟกัสให้ครบเป้า ทำสำเร็จได้ของแต่งตัวพิเศษ (มงกุฎ แว่นดาว) |
+| 🤫 **โหมดห้องสมุด** | ห้องเงียบ ทุกคนส่งได้แค่สติกเกอร์ |
+| 📊 **สถิติ** | กราฟรายวัน แผนที่ความร้อนรายชั่วโมง ปฏิทิน และรูปสรุปรายเดือนขนาดสตอรี่ |
+| 🐼 **สะสมสัตว์** | 16 ตัว ปลดล็อกเพิ่มตามชั่วโมงโฟกัส แต่งตัวได้ มีห้องพักให้สัตว์เดินเล่น |
+| 🌸 **12 ฉาก + เทศกาล** | ห้องสมุด คาเฟ่ ใต้ทะเล รถไฟ แคมป์ ฯลฯ แสงเงาเปลี่ยนตามเวลาจริง และแต่งธีมเทศกาลไทยอัตโนมัติ |
+| 📱 **PWA** | ติดตั้งลงหน้าจอโฮม ใช้ได้แม้เน็ตไม่ดี แจ้งเตือนตอนหมดเวลา มีโหมดประหยัดแบต |
+
+![หน้าจอแอปตอนใช้งาน](docs/app.jpg)
+
+<details><summary>ดูทั้ง 12 ฉาก</summary>
+
+![ทั้ง 12 ฉาก](docs/scenes.jpg)
+</details>
+
+![สัตว์ทั้ง 16 ตัว](docs/animals.jpg)
+
+<img src="docs/recap.jpg" width="270" alt="รูปสรุปการโฟกัสรายเดือน">
+
+## เทคโนโลยีที่ใช้
+- **Three.js**: ฉาก 3D แบบ low-poly วาดด้วยโค้ดทั้งหมด (ไม่มีไฟล์โมเดล) เงาแบบ PCF soft shadow ตัวละครเป็นภาพ SVG ที่วาดสดแล้วส่งเงาลงพื้นตามรูปตัว
+- **Firebase Realtime Database**: presence ของห้อง แชท ระบบเพื่อน สถานะออนไลน์ พร้อม **security rules** ที่ตรวจสิทธิ์ทุกการเขียน (เช่น ห้ามปลอมเป็นเพื่อน ส่งกำลังใจได้เฉพาะเพื่อน)
+- **Firebase Auth**: ล็อกอินแบบไม่ระบุตัวตนอัตโนมัติ + Google (ไม่บังคับ) เพื่อซิงก์ข้อมูลข้ามเครื่อง
+- **PWA**: Service Worker, Web App Manifest, Notifications API, Web Share API
+- **HTML/CSS/JavaScript ล้วน** ไม่มี framework ไม่มีขั้นตอน build (มีสคริปต์ Python รวมเป็นไฟล์เดียวสำหรับ claude.ai)
+- ขึ้นเว็บด้วย **GitHub Pages** ใช้ Firebase แพ็กเกจฟรีทั้งหมด
+
+---
+
+# ติดตั้งเอง (สำหรับนักพัฒนา)
 
 เว็บนี้วางไว้บน **GitHub Pages** (ฟรี) ส่วนห้องออนไลน์ ระบบล็อกอิน และระบบซิงก์ข้อมูลใช้ **Firebase** แพ็กเกจ Spark (ฟรี ไม่ต้องผูกบัตร)
 
@@ -6,23 +51,30 @@
 ```
 study-with-me-public/
 ├── index.html              ← โครงหน้าเว็บ (HTML ล้วน ไม่มีโค้ด CSS/JS ข้างใน)
+├── manifest.webmanifest    ← ข้อมูลแอปสำหรับติดตั้งบนมือถือ (PWA)
+├── sw.js                   ← Service Worker: เปิดได้แม้เน็ตหลุด และแจ้งเตือน
+├── icons/                  ← ไอคอนแอป และรูปตัวอย่างเวลาแชร์ลิงก์ (og.jpg)
+├── docs/                   ← รูปที่ใช้ใน README
 ├── css/
 │   ├── base.css            ← สี ฟอนต์ ปุ่ม การ์ด หัวเว็บ โหมดมืด/สว่าง
 │   ├── stage.css           ← ฉาก 3D ป้ายชื่อ ฟองคำพูด แถบท่าทางและฉาก
 │   ├── effects.css         ← ท้องฟ้า แสง ประกาย ของบินผ่าน ธีมช่วงเวลา
 │   ├── panels.css          ← แชท ตัวจับเวลา เพื่อน งาน เสียง หน้าสถิติ
 │   ├── welcome.css         ← หน้าเลือกตัวละครและเข้าห้อง
-│   └── lounge.css          ← ห้องพักของสัตว์ และหน้าต่างฉลองปลดล็อก
+│   ├── lounge.css          ← ห้องพักของสัตว์ และหน้าต่างฉลองปลดล็อก
+│   ├── social.css          ← หน้าต่างเพื่อน อันดับ คำชวน
+│   └── together.css        ← เป้าหมายห้อง โหมดห้องสมุด ของรางวัล สรุปรายเดือน
 ├── js/
 │   ├── core/               ← utils.js (ตัวช่วยทั่วไป), state.js (สถานะหลักของแอป)
-│   ├── characters/         ← wardrobe.js, plush.js, actors.js, actions.js
-│   ├── scene/              ← time-of-day.js, helpers.js, scenes.js, collision.js, engine.js, loop.js
+│   ├── characters/         ← wardrobe.js, plush.js (วาดตุ๊กตา), actors.js (ตัวละครในฉาก + เงา), actions.js
+│   ├── scene/              ← time-of-day.js, helpers.js, scenes.js, extras.js (ของตกแต่งเพิ่ม), collision.js, engine.js (แสง/เงา), loop.js
 │   ├── festivals/          ← calendar.js, menu.js, decorations.js, mascots.js, christmas.js, flyers.js
-│   ├── features/           ← timer.js, tasks.js, analytics.js, collection.js (ปลดล็อกสัตว์), music.js, chat.js
-│   ├── online/             ← friends.js, room.js, room-firebase.js, firebase-config.js
+│   ├── features/           ← timer.js, tasks.js, analytics.js, recap.js (สรุปรายเดือน), collection.js, together.js (เป้าหมายห้อง/ห้องสมุด), power.js (ประหยัดแบต), music.js, chat.js
+│   ├── online/             ← friends.js, room.js, room-firebase.js, social.js (ระบบเพื่อน), firebase-config.js
 │   ├── effects.js          ← เอฟเฟกต์ท้องฟ้า ประกาย หิ่งห้อย ไฟประดับ
 │   ├── welcome.js          ← หน้าแรก: เลือกตัวละคร แต่งตัว ตั้งชื่อ เข้าห้อง
 │   ├── lounge.js           ← ห้องพักของสัตว์ (ฉาก 3D และสัตว์เดินเล่นเอง)
+│   ├── pwa.js              ← ติดตั้งเป็นแอป และแจ้งเตือน
 │   └── main.js             ← จุดเริ่มต้น เริ่มทุกระบบตามลำดับ
 ├── tools/build_single.py   ← รวมทุกไฟล์กลับเป็นไฟล์เดียว (สำหรับ claude.ai)
 └── database.rules.json     ← กฎความปลอดภัยของฐานข้อมูล (ไปวางใน Firebase Console)

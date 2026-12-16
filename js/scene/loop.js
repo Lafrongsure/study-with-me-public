@@ -1,4 +1,5 @@
 /* scene/loop.js — ลูปวาดภาพทุกเฟรม */
+let lastDraw=0,lastFx=0;
 function frame(now){
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;t3+=dt;const sp=3.2;let moved=false;
   const vx=(keys.has('r')?1:0)-(keys.has('l')?1:0),vz=(keys.has('d')?1:0)-(keys.has('u')?1:0);
@@ -15,7 +16,7 @@ function frame(now){
         setActor(p.peer,{say:sayOf(pr.msgs),name:pname(p),fit:festFit(pr.fit),animal:ANIMALS[pr.animal]?pr.animal:'chick',x:clamp(+pr.wx||0,-7,7),z:clamp(+pr.wz||3,-4,5),seat:Number.isInteger(pr.seat)?pr.seat:-1,act:ACTS[pr.act]?pr.act:'idle',face:pr.face<0?-1:1,walking:!!pr.walking,time:pr.running&&isFoc(pr.mode)?(pr.mode==='free'?fmtT(peerClock(pr)):fmt(premain(pr))):''})}
       for(const id of [...A.keys()])if(!keep.has(id))dropActor(id);stepActors(dt,t3);$('#labels').hidden=false}
     else if(loungeOpen){loungeTick(dt,t3);stepActors(dt,t3);$('#labels').hidden=false}
-    for(const f of anim)f(t3,dt);renderer.render(scene3,camera)}
-  if(!$('#app').hidden||loungeOpen)fxTick(dt,t3);
+    const draw=!LOWP||now-lastDraw>=31;if(draw){for(const f of anim)f(t3,(now-lastDraw)/1000>.2?dt:Math.min(.1,(now-lastDraw)/1000));renderer.render(scene3,camera);lastDraw=now;powerSample(now)}}
+  if((!$('#app').hidden||loungeOpen)&&(!LOWP||now-lastFx>=31)){fxTick(LOWP?Math.min(.1,(now-lastFx)/1000):dt,t3);lastFx=now}
   requestAnimationFrame(frame);
 }

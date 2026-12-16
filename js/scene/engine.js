@@ -14,18 +14,19 @@ function lights(S,dk){const sc=W.parent,P=dk?'night':curTod();
 }
 /* ---------- engine ---------- */
 const sunDir=new THREE.Vector3(-.5,.8,.3);
+let LOWP=false; /* โหมดประหยัดแบต: ภาพละเอียดน้อยลง ไม่มีเงา วาด 30 ภาพต่อวินาที */
 let renderer=null,scene3=null,camera=null,host=null,curScene=null,ray=null,floorPl=null,actorG=null,t3=0;
 const v3=()=>new THREE.Vector3();
 function init3(){
   if(!HAS3){$('#nogl').hidden=false;return}
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.NoToneMapping;
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(DPR());
+  renderer.shadowMap.enabled=!LOWP;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.NoToneMapping;
   camera=new THREE.PerspectiveCamera(30,1.6,.1,200);ray=new THREE.Raycaster();floorPl=new THREE.Plane(new THREE.Vector3(0,1,0),0);
   /* ย่อขยายหน้าต่าง: รวมการปรับขนาดเหลือเฟรมละครั้ง ระหว่างลากใช้ความละเอียดต่ำลงชั่วคราว แล้ววาดทันทีไม่ให้จอกะพริบ */
   const ro=new ResizeObserver(scheduleFit);ro.observe($('#cvHost'));ro.observe($('#pvHost'));
 }
 function moveTo(h){if(!renderer)return;host=h;h.appendChild(renderer.domElement);fitCam()}
-let fitRaf=0,fitDone=0,fitBusy=false,lastSz='';const DPR=()=>Math.min(devicePixelRatio||1,2);
+let fitRaf=0,fitDone=0,fitBusy=false,lastSz='';const DPR=()=>Math.min(devicePixelRatio||1,LOWP?1:2);
 function scheduleFit(){if(fitRaf)return;fitRaf=requestAnimationFrame(()=>{fitRaf=0;
   if(lastSz&&!fitBusy){fitBusy=true;renderer&&renderer.setPixelRatio(Math.min(DPR(),1.25))}fitCam();
   clearTimeout(fitDone);fitDone=setTimeout(()=>{fitBusy=false;if(renderer){renderer.setPixelRatio(DPR());lastSz='';fitCam()}},180)})}
