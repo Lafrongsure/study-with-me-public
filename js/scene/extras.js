@@ -141,9 +141,12 @@ const EXTRAS = {
   /* ---------- รถไฟ: แสงแดดลอดหน้าต่างวิ่งผ่านพื้น ห่วงจับโยกตามรถ ป้ายสถานีถัดไป ภูเขาไกล บ้านไร่ กังหันลม ---------- */
   train(dk) {
     const N = isNight(dk);
-    // แถบแสงจากหน้าต่างวิ่งผ่านพื้นและเบาะ (มีเสาไฟตัดผ่านเป็นจังหวะ)
-    const bands = []; for (let i = 0; i < 4; i++) { const m = glowPatch(-5.4 + i * 3.6, .06, -.4, 2.6, 4.2, N ? 0xa8c0ff : isEve() ? 0xffc890 : 0xfff8e4, N ? .14 : .42, { rz: -.35, rect: 1 }); bands.push(m) }
-    anim.push((t) => { const flick = (Math.sin(t * 2.4) > .93) ? .25 : 1; for (const m of bands) m.material.opacity = (N ? .14 : .42) * flick });
+    // หลังคาล่องหน: บังแดดจากด้านบน ให้แสงเข้ามาทางหน้าต่างเท่านั้น → เกิดแถบแสงและเงาของกรอบหน้าต่างบนพื้นจริงๆ
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(14.9, .1, 10.4), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, transparent: true, opacity: 0, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide }));
+    roof.position.set(0, 4.75, .3); roof.castShadow = true; roof.raycast = () => { }; roof.userData.nb = 1; W.add(roof);
+    // เสาไฟนอกรถวิ่งผ่านเป็นระยะ → เงาพาดผ่านพื้นในรถ
+    const pole = new THREE.Mesh(new THREE.BoxGeometry(.35, 9, .35), roof.material); pole.castShadow = true; pole.raycast = () => { }; pole.userData.nb = 1; W.add(pole);
+    anim.push((t) => { const k = (t * 7) % 60; pole.position.set(22 - k, 3, -7.2) });
     // ราวและห่วงจับ
     Cy(.025, .025, 14.4, 0xb8b0a6, 0, 3.2, 1.6, 6, { rz: Math.PI / 2, cs: false });
     const straps = []; for (let x = -6.3; x <= 6.4; x += 1.05) { const g = new THREE.Group(); g.position.set(x, 3.2, 1.6); W.add(g); Cy(.012, .012, .5, 0xfffaf3, 0, -.5, 0, 4, { p: g, cs: false, noOL: true }); const r = new THREE.Mesh(new THREE.TorusGeometry(.09, .022, 6, 14), mat(0xfffaf3)); r.position.y = -.6; g.add(r); g.traverse(o => { o.userData.nb = 1 }); straps.push([g, x]) }

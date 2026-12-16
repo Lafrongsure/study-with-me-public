@@ -3,6 +3,7 @@ function lights(S,dk){const sc=W.parent,P=dk?'night':curTod();
   const L={morning:{h:0xffe2d4,g:0xc9a08a,hi:.72,s:0xffc9a8,si:.8,pos:[-15,7,5]},day:{h:0xfff8ee,g:0xcfae92,hi:.8,s:0xfff1d8,si:.95,pos:[S.out?-4:-10,18,S.out?6:3]},
     evening:{h:0xffc59e,g:0x8a5648,hi:.62,s:0xff9858,si:.85,pos:[15,5.5,4]},night:{h:0x7f8cc0,g:0x2a1c18,hi:.55,s:0x9fb4ff,si:.35,pos:[S.out?-4:-14,14,S.out?6:3]}}[P];
   /* แสงและเงา: ลดแสงรอบทิศลงนิด เพิ่มแสงแดด ให้เงาชัดขึ้นและฉากดูมีมิติ */
+  if(S.sun){L.pos=S.sun[P]||S.sun.day;if(S.hemi)L.hi*=S.hemi}
   if(S.bubble){/* ใต้ทะเล: แสงส่องลงมาจากผิวน้ำ สีฟ้าอมเขียว เงาตกตรงลงใต้ของ */
     const N=P==='night';L.h=N?0x3a6a9a:0x8fd8f0;L.g=N?0x081a2c:0x2f6f86;L.hi=N?.6:.5;L.s=N?0x8fb8ff:0xd8f6ff;L.si=N?.4:.78;L.pos=[-2.5,20,3.5]}
   sc.add(new THREE.HemisphereLight(L.h,L.g,L.hi*.8));

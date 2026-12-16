@@ -116,10 +116,10 @@ const SCENES={
    cloud(-8.5,-1,2,1.2,.2);cloud(8.6,-.6,1,1.4,.15);cloud(-6,3.8,-6,1.3,.1);cloud(6.4,4.4,-6.5,1.1,.12);cloud(0,-2.2,6.5,1.5,.18);
    const balloon=(x,y,z,c,c2)=>{const g=new THREE.Group();W.add(g);Ic(.9,c,0,0,0,{det:1,p:g});B(.5,.08,.5,c2,0,.75,0,{p:g,cs:false});[-1,1].forEach(a=>[-1,1].forEach(b=>Cy(.012,.012,.9,0x55505e,a*.2,-1.45,b*.2,3,{p:g,cs:false,noOL:true})));B(.42,.36,.42,0x8a5a3c,0,-1.9,0,{p:g});const ph=Math.random()*6;anim.push(t=>{g.position.set(x+Math.sin(t*.15+ph)*1.2,y+Math.sin(t*.5+ph)*.35,z)})};
    balloon(-5.6,4.2,-4.4,0xe8736a,0xffd65a);balloon(6.6,5,-1,0x6f9bd1,0xfffaf3);;EXTRAS.skyisland(dk)}},
- train:{name:'รถไฟกลางทุ่ง',sky:['linear-gradient(#bfe6ff 0,#fff3e0 80%)','linear-gradient(#152048 0,#3a2f5a 80%)'],fog:[0xe6f2f8,0x1c2040],look:{gx:'50%',glow:'light-dark(rgba(255,244,214,.55),rgba(255,200,120,.2))',fog:'light-dark(rgba(255,244,230,.3),rgba(25,25,50,.3))',bk:'light-dark(#fff6dc,#ffd27a)'},
+ train:{name:'รถไฟกลางทุ่ง',sun:{morning:[-12,6,-11],day:[-5,9,-12],evening:[10,4.5,-12],night:[-4,10,-12]},hemi:1.3,sky:['linear-gradient(#bfe6ff 0,#fff3e0 80%)','linear-gradient(#152048 0,#3a2f5a 80%)'],fog:[0xe6f2f8,0x1c2040],look:{gx:'50%',glow:'light-dark(rgba(255,244,214,.55),rgba(255,200,120,.2))',fog:'light-dark(rgba(255,244,230,.3),rgba(25,25,50,.3))',bk:'light-dark(#fff6dc,#ffd27a)'},
   build(dk){B(14.6,.7,9.8,0x5a3a2a,0,-.7,.3);B(14.6,.04,9.8,0x8a6a54,0,-.03,.3,{cs:false});B(14.6,.03,2.4,0x9a3a3a,0,0,1.6,{cs:false});B(14.6,.035,2.1,0xc9a46a,0,0,1.6,{cs:false,noOL:true});B(14.6,.04,1.8,0x9a3a3a,0,0,1.6,{cs:false,noOL:true});
    const wc=0x7a4a3a;B(14.6,1.2,.3,wc,0,0,-4.6);B(14.6,1.5,.3,wc,0,3.3,-4.6);[-7.15,-3.6,0,3.6,7.15].forEach(x=>B(.5,2.1,.3,wc,x,1.2,-4.6));B(14.6,.1,.5,0xc9a46a,0,1.2,-4.45);
-   B(.3,4.8,9.8,wc,-7.45,0,.3);B(.06,2.8,1.3,0xa86e45,-7.28,0,1.4);Ic(.06,0xffd65a,-7.24,1.4,1.9,{cs:false,noOL:true});
+   B(.3,4.8,9.8,wc,-7.45,0,.3);B(.3,4.8,9.8,wc,7.45,0,.3);B(.06,2.8,1.3,0xa86e45,-7.28,0,1.4);Ic(.06,0xffd65a,-7.24,1.4,1.9,{cs:false,noOL:true});
    B(14.6,.06,.6,0xc9a46a,0,3.05,-4.15);[[-5,0xe8736a],[-4.3,0x6f9bd1],[.6,0xf4b860],[4.8,0x7fae9a]].forEach(([x,c])=>B(.6,.4,.45,c,x,3.11,-4.15));
    for(const x of [-5.4,-1.8,1.8,5.4]){B(1.3,.08,1.1,0xc9a46a,x,.78,-3.6);Cy(.06,.06,.78,0x55505e,x,0,-3.4,6);
      [-1,1].forEach(a=>{B(.7,.45,1.4,0x9a4a4a,x+a*1.05,0,-3.55);B(.16,1.15,1.4,0x9a4a4a,x+a*1.38,0,-3.55);seat(x+a*.95,.5,-3.35)})}
