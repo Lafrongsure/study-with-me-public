@@ -273,3 +273,42 @@ function oceanPlants(dk) {
   fan(-6, 3, 0xb58bd1, .4); fan(6.3, 2.6, 0xf58b7a, -.6); fan(-.4, -4.2, 0xe57aa8, .1);
   [[-4.1, 4.3, 0xf2c48a], [4.2, 4.3, 0xe8a0b8]].forEach(([x, z, c]) => { const m = Ic(.34, c, x, .05, z, { sy: .6, det: 1 }); for (let i = 0; i < 4; i++) B(.6, .02, .02, mix(c, 0x000000, .25), x, .22, z - .18 + i * .12, { cs: false, noOL: true, ry: .3 }) });
 }
+
+/* ---------- ห้องเรียนฤดูหนาว: เตาผิงก่ออิฐ ไฟอุ่นๆ ---------- */
+let brickT = null;
+function brickTex() { if (brickT) return brickT; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#d9c2a8'; g.fillRect(0, 0, 256, 256); const rows = 8, bh = 256 / rows, bw = 64, cols = ['#b5583e', '#a84e36', '#c2654a', '#9c4a34', '#b8604a', '#a85a40'];
+  for (let r = 0; r < rows; r++) { const off = r % 2 ? bw / 2 : 0; for (let x = -bw; x < 256 + bw; x += bw) { g.fillStyle = cols[(r * 7 + ((x / bw) | 0) * 3 + 99) % cols.length]; g.fillRect(x + off + 3, r * bh + 3, bw - 6, bh - 6); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + off + 3, r * bh + 3, bw - 6, 4); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(x + off + 3, r * bh + bh - 7, bw - 6, 4) } }
+  brickT = new THREE.CanvasTexture(c); brickT.wrapS = brickT.wrapT = THREE.RepeatWrapping; return brickT }
+function brickBox(w, h, d, x, y, z, o = {}) { const t = brickTex().clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, w / 1.1), Math.max(1, h / 1.1));
+  return B(w, h, d, 0, x, y, z, { ...o, m: new THREE.MeshToonMaterial({ map: t, gradientMap: grad() }) }) }
+function winterHearth(dk) {
+  const N = dk || curTod() === 'night' || curTod() === 'evening', X = 4.6, Z = -4.2;
+  // ตัวเตาและปล่องไฟก่ออิฐขึ้นไปถึงเพดาน
+  brickBox(2.9, 2.3, .3, X, 0, Z - .21); [-1, 1].forEach(a => brickBox(.7, 2.3, .44, X + a * 1.1, 0, Z + .15)); brickBox(1.5, 1.2, .44, X, 1.1, Z + .15); brickBox(1.9, 2.7, .56, X, 2.4, Z - .08);
+  brickBox(2.0, .14, .62, X, 2.4, Z - .06, { cs: false });
+  // ช่องเตาโค้ง ด้านในเรืองแสงส้ม
+  B(1.5, 1.0, .04, 0x2a1a14, X, .14, Z - .04, { cs: false, noOL: true }); B(.04, 1.0, .4, 0x3a2418, X - .73, .14, Z + .15, { cs: false, noOL: true }); B(.04, 1.0, .4, 0x3a2418, X + .73, .14, Z + .15, { cs: false, noOL: true }); const arch = new THREE.Mesh(new THREE.CircleGeometry(.75, 18, 0, Math.PI), new THREE.MeshBasicMaterial({ color: lin(0x2a1a14) })); arch.position.set(X, 1.1, Z + .375); W.add(arch);
+  for (let i = 0; i < 9; i++) { const a = i / 8 * Math.PI; B(.26, .14, .08, 0x9c4a34, X + Math.cos(a) * .82, 1.06 + Math.sin(a) * .82, Z + .39, { cs: false, noOL: true, rz: a - Math.PI / 2 }) }
+  const inner = glowPatch(X, .7, Z - .01, 1.6, 1.5, 0xff7a2a, N ? .55 : .35, { vert: true });
+  // ฐานหินหน้าเตา + ท่อนฟืน
+  B(3.4, .12, 1.25, 0xc9bca8, X, 0, Z + .55); B(3.4, .03, 1.25, 0xb0a490, X, .12, Z + .55, { cs: false, noOL: true });
+  [[-.2, .5], [.2, -.5]].forEach(([dx, r]) => Cy(.09, .09, .9, 0x6e4630, X + dx, .23, Z + .14, 7, { rz: Math.PI / 2, ry: r, cs: false }));
+  fire(X, .24, Z + .14, dk, .95);
+  // หิ้งไม้เหนือเตา + ของบนหิ้ง
+  B(3.3, .16, .6, 0x8a5a3c, X, 2.3, Z + .08); [-1, 1].forEach(a => B(.18, .3, .3, 0x6e4630, X + a * 1.3, 2.0, Z + .25, { cs: false }));
+  for (let i = 0; i < 14; i++) { const t = i / 13, x = X - 1.55 + t * 3.1, y = 2.3 - Math.sin(t * Math.PI) * .22; Ic(.11, 0x2f6a4a, x, y, Z + .4, { cs: false, noOL: true }); if (i % 2) Ic(.045, [0xe8505a, 0xffd65a, 0xffffff][i % 3], x, y - .05, Z + .5, { e: [0xe8505a, 0xffd65a, 0xffffff][i % 3] & 0x7f7f7f, cs: false, noOL: true }) }
+  [[-1.1, .28], [1.15, .22]].forEach(([dx, h]) => { Cy(.06, .06, h, 0xfffaf3, X + dx, 2.46, Z + .05, 8, { cs: false }); const f = Ic(.035, 0xffd27a, X + dx, 2.5 + h, Z + .05, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { f.scale.y = 1 + Math.sin(t * 14 + dx) * .25 }); if (N) glowPatch(X + dx, 2.55 + h, Z + .1, .7, .7, 0xffb060, .4, { vert: true }) });
+  B(.42, .5, .06, 0xc9a24a, X - .35, 2.46, Z - .05, { cs: false }); B(.32, .38, .02, 0x9ad4f0, X - .35, 2.52, Z - .01, { cs: false, noOL: true });
+  Cy(.16, .16, .05, 0x6e4630, X + .4, 2.46, Z + .02, 10, { cs: false }); const glb = Ic(.16, 0xe8f6ff, X + .4, 2.66, Z + .02, { det: 1, cs: false }); Ic(.07, 0xfffaf3, X + .4, 2.58, Z + .02, { cs: false, noOL: true });
+  // ไฟเตาผิงส่องห้อง: แสงวูบวาบบนพื้นและผนัง
+  const fl = glowPatch(X, .05, Z + 2.2, 6, 4.4, 0xff9040, N ? .5 : .28), fw = glowPatch(X, 1.6, Z + .45, 5, 3.4, 0xffa050, N ? .22 : .1, { vert: true });
+  const warm = lampLight(X, 1.2, Z + 1.6, 0xffa060, dk, 2.2, 10);
+  anim.push(t => { const k = .82 + .1 * Math.sin(t * 11) + .08 * Math.sin(t * 6.3); fl.material.opacity = (N ? .5 : .28) * k; fw.material.opacity = (N ? .22 : .1) * k; inner.material.opacity = (N ? .55 : .35) * k; warm.intensity = (dk ? 2.2 : .66) * k });
+  particles(16, new THREE.IcosahedronGeometry(.025, 0), 0xffa040, (p, i) => { p.x = X + (Math.random() - .5) * .6; p.z = Z + .14; p.y = i ? .4 + Math.random() * .7 : .4; p.v = .4 + Math.random() * .5; p.ph = Math.random() * 6; return p }, (p, dt, t) => { p.y += p.v * dt; p.x += Math.sin(t * 4 + p.ph) * .004; p.s = Math.max(.1, 1.2 - (p.y - .4) * 1.1); return p.y > 1.3 });
+  // กองฟืน ผ้าห่มลายสก๊อตบนเก้าอี้นวม ตะกร้าไหมพรม แก้วโกโก้
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) Cy(.13, .13, .75, 0x8a5a3c, 6.55, .13 + r * .24, Z + .2 + (i - (3 - r) / 2) * .27 + .1, 8, { rx: Math.PI / 2, cs: r === 0 });
+  B(.9, .04, 1.1, 0xc8503f, 2.6, .99, -2.15, { cs: false, rx: -.12 }); for (let i = 0; i < 4; i++) { B(.9, .045, .05, 0xf3d58a, 2.6, .99, -2.55 + i * .26, { cs: false, noOL: true, rx: -.12 }); B(.05, .045, 1.1, 0x2f6a4a, 2.25 + i * .24, 1.0, -2.15, { cs: false, noOL: true, rx: -.12 }) }
+  Cy(.28, .22, .3, 0xc9a46a, 1.6, 0, -2.6, 10); [[0xe8736a, -.08], [0x6f9bd1, .1], [0xf4d58a, 0]].forEach(([c, dx], i) => Ic(.12, c, 1.6 + dx, .34, -2.6 + (i - 1) * .08, { cs: false }));
+  Cy(.07, .06, .14, 0xe8505a, 5.2, .18, -.7, 10, { cs: false }); Ic(.07, 0xfffaf3, 5.2, .34, -.7, { cs: false, noOL: true, sy: .6 });
+}
