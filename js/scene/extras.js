@@ -179,3 +179,62 @@ const EXTRAS = {
     anim.push((t, dt) => { for (let i = 0; i < 120; i++) { const f = fx[i]; f[0] -= 9 * (dt || .016); if (f[0] < -24) f[0] += 48; dd.position.set(f[0], 1.02, f[1]); dd.updateMatrix(); fl.setMatrixAt(i, dd.matrix) } fl.instanceMatrix.needsUpdate = true });
   },
 };
+
+/* ---------- ห้องสมุด: ชั้นหนังสือแบบละเอียด ---------- */
+function libShelf(x, z, w, h, wood, label, dk) {
+  const N = isNight(dk), light = 0xb07a50, brass = 0xc9a24a;
+  B(w, h, .1, wood, x, 0, z - .27); B(w - .2, h - .3, .03, 0x5a3a28, x, .15, z - .2, { m: mat(0x5a3a28), cs: false, noOL: true });
+  B(w + .24, .16, .76, light, x, h, z + .02); B(w + .12, .08, .7, wood, x, h - .07, z + .02, { cs: false }); B(w + .14, .18, .7, light, x, 0, z + .03);
+  [-1, 1].forEach(a => { B(.12, h - .1, .68, light, x + a * (w / 2 - .02), .05, z + .02, { cs: false }); for (let k = 0; k < 3; k++) B(.13, .03, .69, wood, x + a * (w / 2 - .02), .6 + k * 1.1, z + .02, { cs: false, noOL: true }) });
+  // ป้ายหมวดหมู่บนหัวชั้น
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .4), new THREE.MeshBasicMaterial({ map: textTex(label, '', '#3a2418', '#f3d58a') })); pl.position.set(x, h + .08, z + .405); W.add(pl); B(1.42, .48, .03, brass, x, h - .16, z + .39, { cs: false, noOL: true });
+  const lv = 4, gap = (h - .35) / lv, inner = w - .3, orn = ['globe', 'plant', 'hourglass', 'frame', 'candle', 'cat'];
+  for (let i = 0; i < lv; i++) {
+    const y = .18 + i * gap; B(w - .14, .08, .56, light, x, y, z + .04, { cs: false }); B(w - .14, .03, .02, brass, x, y + .02, z + .33, { cs: false, noOL: true });
+    // ไฟใต้ชั้นแต่ละชั้น
+    if (i < lv - 1 || true) { const ly = y + gap - .03; B(inner, .02, .02, 0xffe2b0, x, ly, z + .22, { e: N ? 0xffc070 : 0x6a4a20, cs: false, noOL: true }); if (N) glowPatch(x, y + gap * .55, z - .22, inner * 1.05, gap * 1.1, 0xffb060, .28, { vert: true }) }
+    let bx = x - inner / 2; const end = x + inner / 2; let seg = 0;
+    while (bx < end - .12) {
+      const r = Math.random(), room = end - bx;
+      if (r < .1 && room > .45 && seg > 2) { // ของประดับ
+        const o = orn[Math.random() * orn.length | 0], cx = bx + .2, cy = y + .05;
+        if (o === 'globe') { Cy(.08, .1, .04, brass, cx, cy, z + .05, 8, { cs: false, noOL: true }); Cy(.015, .015, .12, brass, cx, cy + .04, z + .05, 4, { cs: false, noOL: true }); Ic(.13, 0x6f9bd1, cx, cy + .28, z + .05, { cs: false }); Ic(.05, 0x7fae9a, cx + .06, cy + .32, z + .15, { cs: false, noOL: true }) }
+        else if (o === 'plant') { Cy(.1, .08, .14, 0xd9825b, cx, cy, z + .05, 8, { cs: false }); Ic(.13, 0x6f9a5e, cx, cy + .24, z + .05, { cs: false }); Ic(.08, 0x7fae6a, cx + .1, cy + .3, z + .1, { cs: false, noOL: true }) }
+        else if (o === 'hourglass') { Co(.08, .14, 0xf3ede4, cx, cy + .02, z + .05, 6, { cs: false, rx: Math.PI }); Co(.08, .14, 0xf3ede4, cx, cy + .16, z + .05, 6, { cs: false }); B(.2, .02, .2, brass, cx, cy, z + .05, { cs: false, noOL: true }); B(.2, .02, .2, brass, cx, cy + .3, z + .05, { cs: false, noOL: true }) }
+        else if (o === 'frame') { B(.26, .32, .03, brass, cx, cy, z - .05, { cs: false, rx: -.12 }); B(.2, .24, .01, [0x9ad4f0, 0xf7c6d6, 0xfff1c4][i % 3], cx, cy + .04, z - .03, { cs: false, noOL: true, rx: -.12 }) }
+        else if (o === 'candle') { Cy(.05, .05, .16, 0xfffaf3, cx, cy, z + .1, 8, { cs: false }); const f = Ic(.03, 0xffd27a, cx, cy + .2, z + .1, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { f.scale.y = 1 + Math.sin(t * 14 + cx) * .25 }) }
+        else { Ic(.12, 0xf3a65a, cx, cy + .1, z + .05, { cs: false }); Ic(.09, 0xf3a65a, cx + .1, cy + .22, z + .1, { cs: false }); [-1, 1].forEach(a => Co(.035, .07, 0xf3a65a, cx + .1 + a * .05, cy + .32, z + .1, 3, { cs: false, noOL: true })) }
+        bx += .42; seg = 0; continue;
+      }
+      if (r < .2 && room > .4) { // กองหนังสือวางนอน
+        const n = 2 + (Math.random() * 3 | 0); let sy = y + .05; for (let k = 0; k < n; k++) { const bw = .28 + Math.random() * .1, th = .06 + Math.random() * .03; B(bw, th, .32, BOOKC[Math.random() * BOOKC.length | 0], bx + .18, sy, z + .05, { cs: false, ry: (Math.random() - .5) * .3 }); sy += th } bx += .4; seg = 0; continue;
+      }
+      if (r < .26 && seg > 3) { B(.03, .26, .26, brass, bx + .02, y + .05, z + .05, { cs: false, noOL: true }); B(.14, .02, .26, brass, bx + .07, y + .05, z + .05, { cs: false, noOL: true }); bx += .08; seg = 0; continue } // ที่กั้นหนังสือ
+      const bw = .08 + Math.random() * .1, bh = gap * (.55 + Math.random() * .35), c = BOOKC[Math.random() * BOOKC.length | 0], lean = Math.random() < .05 && room > .3;
+      B(bw, bh, .34, c, bx + bw / 2 + (lean ? .05 : 0), y + .05, z + .05, { cs: false, rz: lean ? -.22 : 0 });
+      if (bw > .12 && Math.random() < .55) { [.18, .8].forEach(f => B(bw + .004, .02, .345, brass, bx + bw / 2, y + .05 + bh * f, z + .05, { cs: false, noOL: true })); }
+      else if (Math.random() < .3) B(bw * .7, bh * .18, .345, 0xfff6e4, bx + bw / 2, y + .05 + bh * .55, z + .05, { cs: false, noOL: true });
+      bx += bw + (lean ? .12 : .008); seg++;
+    }
+  }
+  if (N) lampLight(x, h * .55, z + .8, 0xffc080, dk, .7, 4);
+}
+function libraryExtras(dk) {
+  const brass = 0xc9a24a;
+  // ราวทองเหลืองยาวตลอดแนวชั้น + บันไดเลื่อนพิงชั้นกลาง
+  Cy(.035, .035, 14, brass, .1, 3.62, -3.7, 8, { rz: Math.PI / 2, cs: false });
+  [-5.7].forEach((px, k) => { const g = new THREE.Group(); g.position.set(px, 0, -3.05); g.rotation.x = -.2; W.add(g);
+    [-.3, .3].forEach(a => Cy(.035, .035, 3.8, 0x8a5a3c, a, 0, 0, 6, { p: g }));
+    for (let i = 0; i < 8; i++) Cy(.025, .025, .6, 0xa86e45, 0, .35 + i * .42, 0, 5, { p: g, rz: Math.PI / 2, cs: false });
+    Cy(.06, .06, .05, 0x3b2a20, -.3, .02, .05, 8, { p: g, rx: Math.PI / 2, cs: false, noOL: true }); Cy(.06, .06, .05, 0x3b2a20, .3, .02, .05, 8, { p: g, rx: Math.PI / 2, cs: false, noOL: true });
+    if (k) g.visible = false });
+  // รถเข็นหนังสือคืน + กองหนังสือบนพื้น
+  const cart = new THREE.Group(); cart.position.set(6.2, 0, 1.2); cart.rotation.y = -.5; W.add(cart);
+  B(1.1, .06, .5, 0x8a5a3c, 0, .25, 0, { p: cart }); B(1.1, .06, .5, 0x8a5a3c, 0, .8, 0, { p: cart, rx: -.15 }); [[-.5, -.2], [.5, -.2], [-.5, .2], [.5, .2]].forEach(([dx, dz]) => { Cy(.025, .025, .85, 0x5a3a28, dx, .05, dz, 5, { p: cart, cs: false }); Cy(.06, .06, .04, 0x3b2a20, dx, .05, dz, 8, { p: cart, rx: Math.PI / 2, cs: false, noOL: true }) });
+  for (let i = 0; i < 9; i++) { const bw = .08 + Math.random() * .06; B(bw, .3 + Math.random() * .1, .3, BOOKC[i % BOOKC.length], -.45 + i * .11, .31, 0, { p: cart, cs: false, rz: i === 8 ? -.3 : 0 }) }
+  B(.7, .06, .5, 0xfff6e4, 0, .86, 0, { p: cart, cs: false, rx: -.15 }); 
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(.7, .28), new THREE.MeshBasicMaterial({ map: textTex('คืนหนังสือ', '', '#fff6e4', '#7e5236') })); tag.position.set(0, .55, .27); cart.add(tag);
+  [[-6.6, -3.4], [-6.3, -2.9]].forEach(([sx, sz], j) => { let sy = 0; for (let k = 0; k < 4 - j; k++) { const th = .1 + Math.random() * .05; B(.5 - k * .03, th, .38, BOOKC[(k * 3 + j) % BOOKC.length], sx, sy, sz, { ry: Math.random() * .6 - .3 }); sy += th } });
+  // ป้าย "เงียบหน่อยนะ" บนผนัง
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .5), new THREE.MeshBasicMaterial({ map: textTex('🤫 เงียบหน่อยนะ', 'Quiet please', '#2f5a4a', '#fff6e4') })); sign.position.set(-7.27, 3.05, 2.6); sign.rotation.y = Math.PI / 2; W.add(sign);
+}

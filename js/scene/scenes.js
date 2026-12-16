@@ -3,7 +3,7 @@
 const SCENES={
  library:{name:'ห้องสมุด',sky:['radial-gradient(120% 90% at 20% 0,#fbe8d2,#efcfb2)','radial-gradient(120% 90% at 20% 0,#3a2a33,#1c1418)'],fog:[0xf2dcc6,0x221820],look:{gx:'14%',glow:'light-dark(rgba(255,240,205,.6),rgba(255,200,130,.16))',fog:'light-dark(rgba(255,236,222,.3),rgba(40,22,18,.25))',bk:'light-dark(#fff4d6,#ffe0a8)'},
   build(dk){room({floor:0xc58f62,edge:0x7e5236,wall:0xefdfca,wall2:0xe6d0b6,base:0x9a6a48,plank:0xa8764f});winL(-.6,1.1,3.4,2.6,dk,0xfff3e6);winL(3.2,1.1,1.6,2.6,dk,0xfff3e6);
-   shelf(-4.4,-4.15,3.9,3.9,0x8a5a3c);shelf(.1,-4.15,3.9,3.9,0x8a5a3c);shelf(4.6,-4.15,3.9,3.9,0x8a5a3c);
+   libShelf(-4.4,-4.15,3.9,3.6,0x8a5a3c,'นิยาย & วรรณกรรม',dk);libShelf(.1,-4.15,3.9,3.6,0x8a5a3c,'วิทยาศาสตร์',dk);libShelf(4.6,-4.15,3.9,3.6,0x8a5a3c,'ประวัติศาสตร์ & ศิลปะ',dk);libraryExtras(dk);
    rug(.4,1.1,10,6.2,0x9c4a3e,0xc9785c);
    for(const [tx,tz,lit] of [[-2.4,-1.4,1],[2.8,-1.4,0],[-2.4,2,0],[2.8,2,1]]){table(tx,tz,3.6,1.3,0xa86e45,0x6e4630);[-1.1,0,1.1].forEach(dx=>chair(tx+dx,tz-1.05,0x8f5a3a,0x5a3a28));bankLamp(tx-.9,tz+.1,dk,lit);B(.5,.06,.36,0xf3ead8,tx+.4,.82,tz+.2,{cs:false,ry:.2})}
    plant(6.3,-3.3,1.3);plant(-6.5,4.3,1.1,0xb86a4a);Cy(.06,.06,.9,0x8a5a3c,6.1,0,4,6);Ic(.42,0x5a9ad0,6.1,1.35,4,{det:1});Cy(.28,.34,.05,0xb08a3c,6.1,.9,4,10);
