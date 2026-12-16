@@ -3,7 +3,7 @@ const pendJoin=new Map(); /* เพื่อนที่เพิ่งเข้
 function onPeers(ch){
   peers=ch.peers;const mp=peers.find(p=>p.sameTab);if(mp)myPeer=mp.peer;
   for(const p of [...ch.joined,...ch.updated]){if(p.sameTab)continue;const pr=p.presence||{};
-    if(typeof pr.bgT==='number'&&pr.bgT>bgT&&SCENES[pr.bg]){bgT=pr.bgT;if(pr.bg!==bg){bg=pr.bg;LS.set('bg',bg);me.seat=-1;if(me.act==='study')me.act='idle';renderScene();toast(pname(p)+' เปลี่ยนฉากเป็น '+SCENES[bg].name)}pushPresence()}
+    if(typeof pr.bgT==='number'&&SCENES[pr.bg]&&(pr.bgT>bgT||(pr.bgT===bgT&&pr.bg!==bg&&String(p.peer)<String(myPeer)))){bgT=pr.bgT;if(pr.bg!==bg){bg=pr.bg;LS.set('bg',bg);me.seat=-1;if(me.act==='study')me.act='idle';renderScene();toast(pname(p)+' เปลี่ยนฉากเป็น '+SCENES[bg].name)}pushPresence()}
     const c=pr.cheer;if(!c||typeof c.t!=='number')continue;const prev=seenCheer[p.peer];seenCheer[p.peer]=c.t;
     if(prev!==undefined&&c.t>prev&&c.to===myPeer&&Date.now()-c.t<30000){hearts(actorEl('me'));toast(pname(p)+' ส่งหัวใจให้คุณ')}}
   for(const p of [...ch.joined,...ch.updated])if(!p.sameTab&&p.kind==='viewer')readMsgs(p);

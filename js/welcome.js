@@ -15,7 +15,7 @@ $('#nickIn').oninput=()=>renderStage(false);
 function setRmode(m,code){rmode=m;document.querySelectorAll('#rmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===m));
   const ci=$('#codeIn');$('#randCode').hidden=m!=='new';$('#sceneStep').hidden=m!=='new';
   if(m==='new'){ci.value=code||rand();ci.placeholder='';$('#codeHint').textContent='โค้ดนี้คือห้องของคุณ เข้าไปแล้วกด “ชวนเพื่อน” เพื่อส่งให้เพื่อน'}
-  else{ci.value=code||'';ci.placeholder='ใส่โค้ดที่เพื่อนส่งมา เช่น cozy-desk-123';$('#codeHint').textContent='ฉากจะเป็นฉากเดียวกับห้องของเพื่อน'}}
+  else{ci.value=code||'';ci.placeholder='ใส่โค้ดที่เพื่อนส่งมา เช่น cozy-desk-123';$('#codeHint').textContent='ถ้าในห้องมีเพื่อนอยู่แล้ว จะใช้ฉากเดียวกับห้องเพื่อน ถ้ายังไม่มีใคร จะใช้ฉากที่เลือกด้านล่าง'}}
 $('#rmode').onclick=e=>{const b=e.target.closest('[data-r]');if(b){setRmode(b.dataset.r);if(b.dataset.r==='join')$('#codeIn').focus()}};
 function renderWardrobe(){
   $('#slotTabs').innerHTML=Object.entries(SLOTS).map(([s,n])=>`<button type="button" data-slot="${s}" aria-pressed="${s===slot}">${n}</button>`).join('');
@@ -40,7 +40,8 @@ $('#joinForm').onsubmit=e=>{e.preventDefault();
   nick=$('#nickIn').value.trim().slice(0,24);if(!nick){$('#nickIn').focus();return}
   const code=clean($('#codeIn').value);if(rmode==='join'&&!code){toast('ใส่โค้ดห้องของเพื่อนก่อนนะ');$('#codeIn').focus();return}
   animal=pickA;fit=cleanFit(pickFit);LS.set('nick',nick);LS.set('animal',animal);LS.set('fit',fit);
-  if(rmode==='new'){bg=pickBg;bgT=Date.now();LS.set('bg',bg)}
+  /* สร้างห้องใหม่: ใช้ฉากที่เลือก · เข้าห้องเพื่อน: ใช้ฉากที่เลือกไว้ก่อน แต่ถ้าในห้องมีคนอยู่แล้ว จะเปลี่ยนตามฉากของห้อง (bgT=1 คือสำคัญน้อยสุด) */
+  bg=pickBg;bgT=rmode==='new'?Date.now():1;LS.set('bg',bg)
   if(curScene!==bg)me.seat=-1;
   enterApp();joinRoom(code||rand())};
 $('#randCode').onclick=()=>{$('#codeIn').value=rand()};
