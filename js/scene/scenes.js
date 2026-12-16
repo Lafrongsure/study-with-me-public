@@ -80,7 +80,7 @@ const SCENES={
    armchair(-2.8,1.2,0xa8574a);armchair(.6,1.3,0x7fae9a);Cy(.35,.35,.06,0x6e4630,-1.1,.6,1.1,10);Cy(.06,.06,.6,0x6e4630,-1.1,0,1.1,6);
    Cy(.03,.03,2,0x3b3640,-4.2,0,.6,5);Co(.42,.4,0xf2d06b,-4.2,1.9,.6,10,{rx:Math.PI,cs:false});lampLight(-4.2,1.75,.6,0xffcf80,dk,1.5,6);
    B(3,1,1,0x7e5236,4.8,0,-1.4);B(3.2,.08,1.2,0xc9a46a,4.8,1,-1.4);B(.6,.4,.45,0x55505e,4,1.08,-1.5);
-   if(renderer){const cat=new THREE.Sprite(new THREE.SpriteMaterial({map:plushTex('cat','idle',false,{}),transparent:true,depthWrite:false}));cat.center.set(.5,.03);cat.scale.set(1.3,1.3,1);cat.position.set(5.5,1.08,-1.3);W.add(cat)}
+   if(renderer){const cat=new THREE.Sprite(new THREE.SpriteMaterial({map:plushTex('cat','idle',false,{}),transparent:true,depthWrite:false}));cat.center.set(.5,.03);cat.scale.set(1.3,1.3,1);cat.position.set(5.5,1.08,-1.3);W.add(cat);if(typeof spriteCaster==='function')W.add(spriteCaster(cat.material.map,5.5,1.08,-1.3,1.3*.92,1.3))}
    table(3.4,2.6,1.8,1,0xa86e45,0x6e4630);chair(3,1.8,0x8f5a3a,0x5a3a28);chair(3.8,1.8,0x8f5a3a,0x5a3a28);[[-4.6,2.6,0xb58bd1],[5.4,2.9,0xe8736a]].forEach(([x,z,c])=>{Cy(.42,.42,.16,c,x,0,z,12);seat(x,.18,z,1)});bench(-4.4,-2.6,0x8f5a3a,0x5a3a28);
    [[-5.6,3.6],[5.8,3.8],[-.6,4.2]].forEach(([x,z])=>{let y=0;for(let i=0;i<5;i++){const h=.12+Math.random()*.06;B(.7-Math.random()*.15,h,.5,BOOKC[Math.random()*BOOKC.length|0],x,y,z,{ry:(Math.random()-.5)*.4,cs:i==0});y+=h}});
    plant(6.4,.6,1,0x9a6a48);}},
