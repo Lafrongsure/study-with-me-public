@@ -47,7 +47,7 @@ function applyLook(el,L){el.style.setProperty('--gx',L.gx);el.style.setProperty(
 function bokeh(n){let h='';for(let i=0;i<n;i++){const z=8+Math.random()*34;h+=`<i style="left:${(Math.random()*96).toFixed(1)}%;top:${(Math.random()*90).toFixed(1)}%;width:${z|0}px;height:${z|0}px;--d:${(7+Math.random()*9).toFixed(1)}s;--tx:${(Math.random()*60-30)|0}px;--ty:${(Math.random()*-50)|0}px;--o1:${(.1+Math.random()*.2).toFixed(2)};--o2:${(.35+Math.random()*.4).toFixed(2)};animation-delay:-${(Math.random()*10).toFixed(1)}s"></i>`}return h}
 const thumbs={};
 function makeThumbs(){if(!renderer)return;const keep=host;const c=document.createElement('div');c.style.cssText='position:fixed;left:-9999px;width:320px;height:200px';document.body.appendChild(c);moveTo(c);
-  for(const k of SKEYS){buildScene(k);SCENES[k].cap=seats.length;renderer.render(scene3,camera);try{thumbs[k]=renderer.domElement.toDataURL('image/jpeg',.82)}catch(e){}}
+  for(const k of SKEYS){buildScene(k);SCENES[k].cap=seats.length;renderer.render(scene3,camera);try{thumbs[k]=renderer.domElement.toDataURL('image/png')}catch(e){}}
   c.remove();host=keep;if(keep)moveTo(keep)}
 function project(x,y,z){const v=new THREE.Vector3(x,y,z).project(camera),r=host.getBoundingClientRect();return{x:(v.x+1)/2*r.width,y:(1-v.y)/2*r.height,z:v.z}}
 /* ---------- scene switching ---------- */
