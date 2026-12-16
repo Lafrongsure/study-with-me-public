@@ -58,9 +58,13 @@ $('#rcDlg').addEventListener('click', e => { if (e.target.id === 'rcDlg') $('#rc
 $('#rcDlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('#rcDlg').hidden = true });
 $('#rcPrev').onclick = () => { if (--rcM < 0) { rcM = 11; rcY-- } showRecap() };
 $('#rcNext').onclick = () => { if (++rcM > 11) { rcM = 0; rcY++ } showRecap() };
-$('#rcSave').onclick = () => { if (!rcBlob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(rcBlob); a.download = rcName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) };
+let dlNs = null; if (window.claude && window.claude.use) window.claude.use('downloads').then(n => { dlNs = n }).catch(() => { });
+$('#rcSave').onclick = async () => {
+  if (!rcBlob) return;
+  if (dlNs) { try { await dlNs.save({ filename: rcName(), data: rcBlob }) } catch (e) { if (!e || e.code !== 'declined') toast('บันทึกรูปไม่สำเร็จ ลองใหม่อีกครั้ง') } return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(rcBlob); a.download = rcName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) };
 $('#rcShare').onclick = async () => {
   if (!rcBlob) return; const f = new File([rcBlob], rcName(), { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'สรุปการโฟกัสของฉัน' }) } catch (e) { } }
-  else { $('#rcSave').click(); toast('บันทึกรูปแล้ว เอาไปลงสตอรี่ได้เลย') }
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'สรุปการโฟกัสของฉัน' }) } catch (e) { if (e && e.name !== 'AbortError') $('#rcSave').click() } }
+  else { $('#rcSave').click(); if (!dlNs) toast('บันทึกรูปแล้ว เอาไปลงสตอรี่ได้เลย') }
 };
