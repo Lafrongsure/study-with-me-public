@@ -3,8 +3,10 @@ function lights(S,dk){const sc=W.parent,P=dk?'night':curTod();
   const L={morning:{h:0xffe2d4,g:0xc9a08a,hi:.72,s:0xffc9a8,si:.8,pos:[-15,7,5]},day:{h:0xfff8ee,g:0xcfae92,hi:.8,s:0xfff1d8,si:.95,pos:[S.out?-4:-10,18,S.out?6:3]},
     evening:{h:0xffc59e,g:0x8a5648,hi:.62,s:0xff9858,si:.85,pos:[15,5.5,4]},night:{h:0x7f8cc0,g:0x2a1c18,hi:.55,s:0x9fb4ff,si:.35,pos:[S.out?-4:-14,14,S.out?6:3]}}[P];
   /* แสงและเงา: ลดแสงรอบทิศลงนิด เพิ่มแสงแดด ให้เงาชัดขึ้นและฉากดูมีมิติ */
+  if(S.bubble){/* ใต้ทะเล: แสงส่องลงมาจากผิวน้ำ สีฟ้าอมเขียว เงาตกตรงลงใต้ของ */
+    const N=P==='night';L.h=N?0x3a6a9a:0x8fd8f0;L.g=N?0x081a2c:0x2f6f86;L.hi=N?.6:.5;L.s=N?0x8fb8ff:0xd8f6ff;L.si=N?.4:.78;L.pos=[-2.5,20,3.5]}
   sc.add(new THREE.HemisphereLight(L.h,L.g,L.hi*.8));
-  const sun=new THREE.DirectionalLight(S.bubble&&P!=='evening'?(dk?0x6fa8ff:0xe8fbff):L.s,L.si*1.3);sun.position.set(...L.pos);sun.castShadow=true;const big=Math.min(innerWidth,innerHeight)>700;sun.shadow.mapSize.set(big?2048:1024,big?2048:1024);
+  const sun=new THREE.DirectionalLight(L.s,L.si*1.3);sun.position.set(...L.pos);sun.castShadow=true;const big=Math.min(innerWidth,innerHeight)>700;sun.shadow.mapSize.set(big?2048:1024,big?2048:1024);
   sunDir.set(...L.pos).normalize();
   const c=sun.shadow.camera;c.left=-12;c.right=12;c.top=10;c.bottom=-10;c.near=1;c.far=45;sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;sun.shadow.radius=4;sc.add(sun);sc.add(sun.target);
   {const fc=new THREE.Color(S.fog[dk?1:0]);if(P==='morning')fc.lerp(new THREE.Color(0xffd8cc),.45);if(P==='evening')fc.lerp(new THREE.Color(0xf6a879),.5);sc.fog=new THREE.Fog(lin(fc.getHex()),30,62)}

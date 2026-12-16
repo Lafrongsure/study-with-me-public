@@ -37,7 +37,7 @@ const SCENES={
    Cy(.25,.32,.5,0xb8b0a6,6,0,.8,6);B(.5,.4,.5,0xd8d0c6,6,.5,.8,{e:dk?0x7a5a20:0});Co(.5,.35,0xb8b0a6,6,.9,.8,4);lampLight(6,.75,.8,0xffc77a,dk,1.4,5);
    particles(80,new THREE.PlaneGeometry(.12,.08),0xf7b6cc,(p,init)=>{p.x=-8+Math.random()*16;p.z=-4+Math.random()*9;p.y=init?Math.random()*6:6;p.vx=-.3-Math.random()*.3;p.vy=-.4-Math.random()*.3;p.r=Math.random()*6;return p},(p,dt,t)=>{p.x+=p.vx*dt+Math.sin(t+p.r)*.004;p.y+=p.vy*dt;p.r+=dt*2;return p.y<0||p.x<-8.5})}},
  ocean:{name:'ใต้ทะเล',out:true,bubble:true,sky:['linear-gradient(#8fdcef 0,#3a92c0 100%)','linear-gradient(#14507a 0,#061a33 100%)'],fog:[0x6cc0dc,0x0c2c4c],look:{gx:'30%',glow:'light-dark(rgba(225,252,255,.6),rgba(120,200,255,.22))',fog:'light-dark(rgba(200,240,255,.3),rgba(5,30,60,.3))',bk:'light-dark(#e8fbff,#b9ecff)'},
-  build(dk){island(0xf0d9a6,0xc9a46a,8.4,5.4);
+  build(dk){island(0xdcbf88,0xb89458,8.4,5.4);
    const rock=(x,z,r)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(r),mat(0x8e9eab));m.scale.y=.55;m.position.set(x,r*.25,z);add(m,{});seat(x,r*.8,z,1)};
    rock(-3.8,-1.2,.7);rock(-.6,.4,.65);rock(2.6,-1,.7);rock(4.6,1.8,.6);rock(-2.4,2.6,.6);rock(.8,-2.7,.55);rock(1.6,2.4,.5);
    const weed=(x,z,h,c)=>{const g=new THREE.Group();g.position.set(x,0,z);W.add(g);let p=g;for(let i=0;i<5;i++){const s=new THREE.Group();s.position.y=i?h/5:0;p.add(s);const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,h/5,5),mat(c));m.position.y=h/10;s.add(m);outline(m);p=s;const ph=Math.random()*6;anim.push(t=>{s.rotation.z=Math.sin(t*1.2+ph+i*.5)*.12;s.rotation.x=Math.cos(t+ph)*.06})}};
@@ -47,7 +47,8 @@ const SCENES={
    B(1,.55,.65,0x8a5a3c,-5.2,0,.6,{ry:.3});B(1.05,.12,.7,0xd9a640,-5.2,.55,.6,{ry:.3,e:dk?0x5a3a00:0});lampLight(-5.2,1,.6,0xffd27a,dk,1,4);
    const fish=(r,y,sp,c,ph)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,0),mat(c));b.scale.set(1.4,1,.7);g.add(b);outline(b);const tl=new THREE.Mesh(new THREE.ConeGeometry(.16,.3,4),mat(c));tl.rotation.z=Math.PI/2;tl.position.x=-.38;g.add(tl);W.add(g);anim.push(t=>{const a=t*sp+ph;g.position.set(Math.cos(a)*r,y+Math.sin(a*2)*.2,Math.sin(a)*r*.55);g.rotation.y=-a-Math.PI/2*Math.sign(sp)})};
    fish(5.5,3,.35,0xffb05c,0);fish(4.2,3.6,-.28,0xf4a3c0,2);fish(6.5,2.4,.22,0xffe07a,4);fish(3,4.2,.4,0x9ad4f0,1);
-   particles(50,new THREE.IcosahedronGeometry(.07,1),0xffffff,(p,init)=>{p.x=-7+Math.random()*14;p.z=-4+Math.random()*9;p.y=init?Math.random()*7:0;p.v=.6+Math.random()*.8;p.s=.6+Math.random()*1.4;return p},(p,dt,t)=>{p.y+=p.v*dt;p.x+=Math.sin(t*2+p.z)*.003;return p.y>7})}},
+   particles(50,new THREE.IcosahedronGeometry(.07,1),0xffffff,(p,init)=>{p.x=-7+Math.random()*14;p.z=-4+Math.random()*9;p.y=init?Math.random()*7:0;p.v=.6+Math.random()*.8;p.s=.6+Math.random()*1.4;return p},(p,dt,t)=>{p.y+=p.v*dt;p.x+=Math.sin(t*2+p.z)*.003;return p.y>7});
+   oceanLight(dk)}},
  bedroom:{name:'ห้องนอน',sky:['radial-gradient(120% 90% at 10% 0,#fbe3ea,#efc9d4)','radial-gradient(120% 90% at 10% 0,#3a2440,#1a1220)'],fog:[0xf4d8e0,0x22162a],look:{gx:'12%',glow:'light-dark(rgba(255,236,242,.55),rgba(255,190,140,.2))',fog:'light-dark(rgba(255,232,238,.3),rgba(40,22,40,.3))',bk:'light-dark(#ffe6ef,#ffd8a0)'},
   build(dk){room({floor:0xd6a67e,edge:0x7e5236,wall:0xf3dde3,wall2:0xeccfd8,base:0xb07a86,plank:0xb98b62});winL(0,1.3,3.2,2.4,dk,0xfff3e6);
    particles(40,new THREE.PlaneGeometry(.018,.26),0xcfe6ff,(p,i)=>{p.x=-7.12;p.z=-1.5+Math.random()*3;p.y=i?1.3+Math.random()*2.4:3.7;p.v=3+Math.random()*2;return p},(p,dt)=>{p.y-=p.v*dt;return p.y<1.3});

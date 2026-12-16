@@ -58,3 +58,23 @@ function bench(x,z,c=0xc98a5e,leg=0x6e4630){B(2.2,.1,.6,c,x,.48,z);B(2.2,.5,.08,
 function fire(x,y,z,dk,s=1){const g=new THREE.Group();g.position.set(x,y,z);W.add(g);
   [[0xff7a2a,.32,.95],[0xffa23a,.24,.75],[0xffd86a,.13,.5]].forEach(([c,r,h],i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r*s,h*s,6),new THREE.MeshBasicMaterial({color:lin(c)}));m.position.y=h*s/2;g.add(m);const ph=i*1.7;anim.push(t=>{m.scale.set(1+Math.sin(t*9+ph)*.08,1+Math.sin(t*13+ph)*.2,1+Math.cos(t*8+ph)*.08)})});
   const base=dk?2.4:1.1,l=new THREE.PointLight(0xff9a4a,base,8*s+2,2);l.position.set(x,y+.8*s,z);W.add(l);anim.push(t=>{l.intensity=base*(1+Math.sin(t*17)*.08+Math.sin(t*7)*.06)})}
+
+/* ---------- ใต้ทะเล: ลายแสงระยิบบนพื้นทราย (caustics) และลำแสงจากผิวน้ำ ---------- */
+let causticT=null,rayT=null;
+function causticTex(){if(causticT)return causticT;const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');
+  // ลายเส้นแสงแบบเซลล์ (voronoi) ต่อขอบกันได้
+  const P=[];for(let i=0;i<22;i++)P.push([Math.random()*n,Math.random()*n]);const img=g.createImageData(n,n);
+  for(let y0=0;y0<n;y0++)for(let x0=0;x0<n;x0++){const x=x0+Math.sin(y0/n*Math.PI*4)*6,y=y0+Math.sin(x0/n*Math.PI*6)*5;let d1=1e9,d2=1e9;for(const [px,py] of P)for(let ox=-n;ox<=n;ox+=n)for(let oy=-n;oy<=n;oy+=n){const dx=x-px-ox,dy=y-py-oy,d=dx*dx+dy*dy;if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}
+    const e=Math.sqrt(d2)-Math.sqrt(d1),v=Math.max(0,1-e/4.5),a=Math.pow(v,2.6)*255,k=(y0*n+x0)*4;img.data[k]=230;img.data[k+1]=255;img.data[k+2]=255;img.data[k+3]=a}
+  g.putImageData(img,0,0);causticT=new THREE.CanvasTexture(c);causticT.wrapS=causticT.wrapT=THREE.RepeatWrapping;return causticT}
+function rayTex(){if(rayT)return rayT;const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
+  const v=g.createLinearGradient(0,0,0,256);v.addColorStop(0,'rgba(255,255,255,.9)');v.addColorStop(.6,'rgba(255,255,255,.35)');v.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=v;g.fillRect(0,0,64,256);
+  g.globalCompositeOperation='destination-in';const h=g.createLinearGradient(0,0,64,0);h.addColorStop(0,'rgba(0,0,0,0)');h.addColorStop(.5,'rgba(0,0,0,1)');h.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=h;g.fillRect(0,0,64,256);
+  rayT=new THREE.CanvasTexture(c);return rayT}
+function oceanLight(dk){const [rx,rz]=(W.userData.isl||[8.4,5.4]);const night=dk||curTod()==='night';
+  const mk=(rep,op,sp)=>{const t=causticTex().clone();t.needsUpdate=true;t.repeat.set(rep,rep*rz/rx);const m=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,color:night?0x6fa8ff:0xffffff}));
+    m.rotation.x=-Math.PI/2;m.scale.set(rx*.98,rz*.98,1);m.position.y=.13;m.renderOrder=1;m.raycast=()=>{};m.userData.nb=1;W.add(m);anim.push(tt=>{t.offset.set(tt*sp[0]%1,tt*sp[1]%1)})};
+  mk(3.2,night?.14:.24,[.018,.011]);mk(4.6,night?.08:.16,[-.013,.016]);
+  for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:rayTex(),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,color:night?0x7fb0ff:0xeaffff}));
+    const w=1.2+Math.random()*1.6,h=8+Math.random()*3,x=-6+i*2+Math.random()*.8,z=-3.5+Math.random()*3;m.scale.set(w,h,1);m.position.set(x,h/2+.2,z);m.rotation.set(0,0,-.22+Math.random()*.08);m.raycast=()=>{};m.userData.nb=1;W.add(m);
+    const ph=Math.random()*6,base=(night?.09:.22)*(.6+Math.random()*.6);anim.push(tt=>{m.material.opacity=base*(.55+.45*Math.sin(tt*.5+ph));if(camera)m.rotation.y=Math.atan2(camera.position.x-m.position.x,camera.position.z-m.position.z)})}}
