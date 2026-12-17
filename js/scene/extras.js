@@ -297,10 +297,10 @@ function winterHearth(dk) {
   fire(X, .24, Z + .14, dk, .95);
   // หิ้งไม้เหนือเตา + ของบนหิ้ง
   B(3.3, .16, .6, 0x8a5a3c, X, 2.3, Z + .08); [-1, 1].forEach(a => B(.18, .3, .3, 0x6e4630, X + a * 1.3, 2.0, Z + .25, { cs: false }));
-  for (let i = 0; i < 14; i++) { const t = i / 13, x = X - 1.55 + t * 3.1, y = 2.3 - Math.sin(t * Math.PI) * .22; Ic(.11, 0x2f6a4a, x, y, Z + .4, { cs: false, noOL: true }); if (i % 2) Ic(.045, [0xe8505a, 0xffd65a, 0xffffff][i % 3], x, y - .05, Z + .5, { e: [0xe8505a, 0xffd65a, 0xffffff][i % 3] & 0x7f7f7f, cs: false, noOL: true }) }
-  [[-1.1, .28], [1.15, .22]].forEach(([dx, h]) => { Cy(.06, .06, h, 0xfffaf3, X + dx, 2.46, Z + .05, 8, { cs: false }); const f = Ic(.035, 0xffd27a, X + dx, 2.5 + h, Z + .05, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { f.scale.y = 1 + Math.sin(t * 14 + dx) * .25 }); if (N) glowPatch(X + dx, 2.55 + h, Z + .1, .7, .7, 0xffb060, .4, { vert: true }) });
-  B(.42, .5, .06, 0xc9a24a, X - .35, 2.46, Z - .05, { cs: false }); B(.32, .38, .02, 0x9ad4f0, X - .35, 2.52, Z - .01, { cs: false, noOL: true });
-  Cy(.16, .16, .05, 0x6e4630, X + .4, 2.46, Z + .02, 10, { cs: false }); const glb = Ic(.16, 0xe8f6ff, X + .4, 2.66, Z + .02, { det: 1, cs: false }); Ic(.07, 0xfffaf3, X + .4, 2.58, Z + .02, { cs: false, noOL: true });
+  mantelDecor(X, Z, typeof curFest === 'function' ? curFest() : null, N);
+  [[-1.1, .28], [1.15, .22]].forEach(([dx, h]) => { Cy(.06, .06, h, 0xfffaf3, X + dx, 2.46, Z + .29, 8, { cs: false }); const f = Ic(.035, 0xffd27a, X + dx, 2.5 + h, Z + .29, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { f.scale.y = 1 + Math.sin(t * 14 + dx) * .25 }); if (N) glowPatch(X + dx, 2.55 + h, Z + .33, .7, .7, 0xffb060, .4, { vert: true }) });
+  B(.42, .5, .06, 0xc9a24a, X - .35, 2.46, Z + .24, { cs: false, rx: -.1 }); B(.32, .38, .02, 0x9ad4f0, X - .35, 2.52, Z + .28, { cs: false, noOL: true, rx: -.1 });
+
   // ไฟเตาผิงส่องห้อง: แสงวูบวาบบนพื้นและผนัง
   const fl = glowPatch(X, .05, Z + 2.2, 6, 4.4, 0xff9040, N ? .5 : .28), fw = glowPatch(X, 1.6, Z + .45, 5, 3.4, 0xffa050, N ? .22 : .1, { vert: true });
   const warm = lampLight(X, 1.2, Z + 1.6, 0xffa060, dk, 2.2, 10);
@@ -311,4 +311,39 @@ function winterHearth(dk) {
   B(.9, .04, 1.1, 0xc8503f, 2.6, .99, -2.15, { cs: false, rx: -.12 }); for (let i = 0; i < 4; i++) { B(.9, .045, .05, 0xf3d58a, 2.6, .99, -2.55 + i * .26, { cs: false, noOL: true, rx: -.12 }); B(.05, .045, 1.1, 0x2f6a4a, 2.25 + i * .24, 1.0, -2.15, { cs: false, noOL: true, rx: -.12 }) }
   Cy(.28, .22, .3, 0xc9a46a, 1.6, 0, -2.6, 10); [[0xe8736a, -.08], [0x6f9bd1, .1], [0xf4d58a, 0]].forEach(([c, dx], i) => Ic(.12, c, 1.6 + dx, .34, -2.6 + (i - 1) * .08, { cs: false }));
   Cy(.07, .06, .14, 0xe8505a, 5.2, .18, -.7, 10, { cs: false }); Ic(.07, 0xfffaf3, 5.2, .34, -.7, { cs: false, noOL: true, sy: .6 });
+}
+
+/* ของตกแต่งบนหิ้งเตาผิง เปลี่ยนตามเทศกาล */
+function heartGeo(r) { const sh = new THREE.Shape(); sh.moveTo(0, -r); sh.bezierCurveTo(r * 1.2, -r * .1, r * .9, r * .9, 0, r * .45); sh.bezierCurveTo(-r * .9, r * .9, -r * 1.2, -r * .1, 0, -r); return new THREE.ExtrudeGeometry(sh, { depth: r * .4, bevelEnabled: false }) }
+function mantelDecor(X, Z, f, N) {
+  const y0 = 2.46, zf = Z + .4, L = X - 1.55, R = X + 1.55;
+  const swag = (n, fn) => { for (let i = 0; i < n; i++) { const t = i / (n - 1), x = L + t * 3.1, y = 2.3 - Math.sin(t * Math.PI) * .22; fn(x, y, i, t) } };
+  const bunting = cols => swag(12, (x, y, i) => { const m = new THREE.Mesh(new THREE.ConeGeometry(.1, .22, 3), mat(cols[i % cols.length])); m.rotation.x = Math.PI; m.position.set(x, y - .1, zf + .02); add(m, { cs: false, noOL: true }) });
+  const stocking = (x, c) => { B(.32, .5, .1, c, x, 1.75, Z + .52); B(.42, .16, .1, 0xfffaf3, x, 2.1, Z + .52); B(.22, .16, .1, c, x + .12, 1.75, Z + .52) };
+  const lantern = (x, c) => { Cy(.008, .008, .3, 0x2a1a14, x, 1.92, zf + .04, 3, { cs: false, noOL: true }); const m = Ic(.17, c, x, 1.72, zf + .04, { e: N ? c & 0x7f3f3f : 0, cs: false }); m.scale.set(1, .85, 1); Cy(.08, .08, .05, 0xd9a640, x, 1.84, zf + .04, 8, { cs: false, noOL: true }); Cy(.08, .08, .05, 0xd9a640, x, 1.55, zf + .04, 8, { cs: false, noOL: true }); Cy(.015, .015, .22, 0xe8505a, x, 1.32, zf + .04, 4, { cs: false, noOL: true }); const ph = x; anim.push(t => { m.rotation.z = Math.sin(t * 1.2 + ph) * .06 }) };
+  const pumpkin = (x, z, s) => { const m = Ic(.16 * s, 0xf08a2a, x, y0, z, { e: N ? 0x6a2a00 : 0, det: 1 }); m.scale.y = .75; Cy(.02 * s, .025 * s, .08 * s, 0x5a7a3a, x, y0 + .2 * s, z, 5, { cs: false, noOL: true }); [-1, 1].forEach(a => Co(.03 * s, .05 * s, 0x2a1a14, x + a * .055 * s, y0 + .14 * s, z + .14 * s, 3, { rx: Math.PI / 2, cs: false, noOL: true })) };
+  const vase = (x, cols) => { Cy(.08, .1, .26, 0xdfe6f2, x, y0, Z + .29, 10, { cs: false }); cols.forEach((c, i) => { const a = i * 2.1; Cy(.008, .008, .3, 0x4f8a5e, x + Math.cos(a) * .05, y0 + .26, Z + .29 + Math.sin(a) * .05, 3, { cs: false, noOL: true }); Ic(.06, c, x + Math.cos(a) * .07, y0 + .56, Z + .29 + Math.sin(a) * .07, { cs: false, noOL: true }) }) };
+  const balloon = (x, c, h) => { Cy(.005, .005, h, 0xfffaf3, x, y0, Z + .3, 3, { cs: false, noOL: true }); const b = Ic(.14, c, x, y0 + h + .12, Z + .3, { det: 1, cs: false }); b.scale.y = 1.15; const ph = x * 3; anim.push(t => { b.position.y = y0 + h + .12 + Math.sin(t * 1.3 + ph) * .03 }) };
+  const jasmine = () => swag(16, (x, y, i) => { Ic(.05, i % 5 === 0 ? 0xe8505a : 0xfffaf3, x, y, zf, { cs: false, noOL: true }) });
+  const lotus = (x) => { for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, m = new THREE.Mesh(new THREE.SphereGeometry(.07, 6, 4), mat(0xf6a9c4)); m.scale.set(.6, 1.3, .4); m.position.set(x + Math.cos(a) * .06, y0 + .08, Z + .29 + Math.sin(a) * .06); m.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); add(m, { cs: false, noOL: true }) } Ic(.05, 0xffd65a, x, y0 + .1, Z + .29, { cs: false, noOL: true }) };
+  const books = () => [[0xe8736a, .09], [0x6f9bd1, .08], [0x7fae9a, .1]].forEach(([c, w], i) => B(w, .34 - i * .03, .26, c, X + .25 + i * .11, y0, Z + .27, { cs: false }));
+  const lights = cols => swag(12, (x, y, i) => Ic(.04, cols[i % cols.length], x, y - .02, zf + .05, { e: cols[i % cols.length], cs: false, noOL: true }));
+  const sign = (t1, t2, bg, fg) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .5), new THREE.MeshBasicMaterial({ map: textTex(t1, t2 || '', bg, fg) })); m.position.set(X, 3.15, Z + .21); W.add(m) };
+  switch (f) {
+    case 'christmas': swag(14, (x, y, i) => { Ic(.11, 0x2f6a4a, x, y, zf, { cs: false, noOL: true }); if (i % 2) Ic(.045, [0xe8505a, 0xffd65a, 0xffffff][i % 3], x, y - .05, zf + .1, { e: [0xe8505a, 0xffd65a, 0xffffff][i % 3] & 0x7f7f7f, cs: false, noOL: true }) }); stocking(X - .7, 0xe8736a); stocking(X + .7, 0x7fae9a);
+      Cy(.16, .16, .05, 0x6e4630, X + .4, y0, Z + .27, 10, { cs: false }); Ic(.16, 0xe8f6ff, X + .4, y0 + .2, Z + .27, { det: 1, cs: false }); Ic(.07, 0xfffaf3, X + .4, y0 + .12, Z + .27, { cs: false, noOL: true }); break;
+    case 'newyear': { const yr = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0); bunting([0xffd65a, 0xe8736a, 0x6f9bd1, 0xb58bd1, 0x7fae9a]); sign('สวัสดีปีใหม่', String(yr), '#2b2440', '#ffd65a'); balloon(X + .35, 0xffd65a, .45); balloon(X + .55, 0xe8736a, .6); balloon(X + .8, 0x6f9bd1, .5); break }
+    case 'cny': lantern(X - .9, 0xd8302a); lantern(X + .9, 0xd8302a); [-1, 1].forEach(a => { B(.32, 1.4, .02, 0xc8282a, X + a * 1.7, .5, Z + .38, { cs: false, noOL: true }); for (let k = 0; k < 4; k++) B(.14, .14, .01, 0xffd65a, X + a * 1.7, .72 + k * .3, Z + .395, { cs: false, noOL: true, rz: Math.PI / 4 }) });
+      Cy(.22, .14, .1, 0xc8282a, X + .35, y0, Z + .29, 12, { cs: false }); for (let i = 0; i < 5; i++) Ic(.075, 0xf08a2a, X + .35 + Math.cos(i * 1.3) * .1, y0 + .14 + (i > 3 ? .08 : 0), Z + .29 + Math.sin(i * 1.3) * .08, { cs: false }); break;
+    case 'valentine': swag(10, (x, y, i) => { const m = new THREE.Mesh(heartGeo(.08), mat(i % 2 ? 0xe8505a : 0xf6a9c4)); m.position.set(x, y - .06, zf); add(m, { cs: false, noOL: true }) }); vase(X + .4, [0xe8505a, 0xe8505a, 0xf6a9c4]); balloon(X + .8, 0xe8505a, .5); break;
+    case 'songkran': case 'mother': jasmine(); Cy(.2, .13, .1, 0xd8dde6, X + .4, y0, Z + .29, 14, { cs: false }); Cy(.17, .17, .02, f === 'mother' ? 0x6f9bd1 : 0x9ad4f0, X + .4, y0 + .09, Z + .29, 14, { cs: false, noOL: true }); for (let i = 0; i < 4; i++) Ic(.04, i % 2 ? 0xf6a9c4 : 0xfffaf3, X + .4 + Math.cos(i * 1.6) * .08, y0 + .11, Z + .29 + Math.sin(i * 1.6) * .06, { cs: false, noOL: true }); break;
+    case 'loykrathong': for (const dx of [.35, .85]) { Cy(.17, .12, .08, 0x5f9a4e, X + dx, y0, Z + .29, 10, { cs: false }); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; Co(.04, .1, 0x7fbf6a, X + dx + Math.cos(a) * .12, y0 + .1, Z + .29 + Math.sin(a) * .12, 3, { cs: false, noOL: true }) } Ic(.06, 0xffd65a, X + dx, y0 + .12, Z + .29, { cs: false, noOL: true }); Cy(.015, .015, .16, 0xfffaf3, X + dx, y0 + .12, Z + .32, 4, { cs: false, noOL: true }); const fl = Ic(.025, 0xffd27a, X + dx, y0 + .3, Z + .32, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { fl.scale.y = 1 + Math.sin(t * 13 + dx * 9) * .3 }) } lights([0xffd27a, 0xfff1c4]); break;
+    case 'halloween': bunting([0xf08a2a, 0x2a1c2e, 0x8a5ab0]); pumpkin(X + .4, Z + .29, 1); pumpkin(X + .78, Z + .3, .7); pumpkin(X - 1.3, Z + .5, 1.3); break;
+    case 'father': swag(12, (x, y, i) => Ic(.06, i % 2 ? 0xffd65a : 0xf4c430, x, y, zf, { cs: false, noOL: true })); vase(X + .4, [0xffd65a, 0xf4c430, 0xffd65a]); break;
+    case 'children': bunting([0xe8736a, 0xffd65a, 0x6f9bd1, 0x7fae9a]); balloon(X + .4, 0x6f9bd1, .45); balloon(X + .6, 0xffd65a, .6); balloon(X + .85, 0xe8736a, .5); break;
+    case 'teacher': books(); vase(X + .8, [0xb58bd1, 0xffd65a, 0xfffaf3]); swag(12, (x, y, i) => Ic(.05, i % 2 ? 0xb58bd1 : 0xfffaf3, x, y, zf, { cs: false, noOL: true })); break;
+    case 'makha': case 'visakha': case 'asalha': case 'okphansa': jasmine(); lotus(X + .4); lotus(X + .8); break;
+    case 'moon': lantern(X - .9, 0xf08a2a); lantern(X + .9, 0xffd65a); for (let i = 0; i < 3; i++) { Cy(.1, .1, .06, 0xd9a050, X + .3 + i * .22, y0, Z + .29, 12, { cs: false }); Cy(.07, .07, .01, 0xe8b868, X + .3 + i * .22, y0 + .06, Z + .29, 12, { cs: false, noOL: true }) } break;
+    default: books(); vase(X + .85, [0xf6a9c4, 0xffd65a, 0xfffaf3]); lights([0xffe2b0]);
+  }
 }

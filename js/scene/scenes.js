@@ -99,10 +99,10 @@ const SCENES={
    particles(50,new THREE.IcosahedronGeometry(.045,0),0xffffff,(p,i)=>{const w=Math.random()<.5;p.x=-7.1;p.z=(w?-1.8:2.2)-1.25+Math.random()*2.5;p.y=i?1.2+Math.random()*2.4:3.6;p.v=.4+Math.random()*.4;p.ph=Math.random()*6;return p},(p,dt,t)=>{p.y-=p.v*dt;p.z+=Math.sin(t+p.ph)*.003;return p.y<1.2});
    board(-1.4,1.5,-4.42,4.6,2,'ฤดูหนาวก็ขยัน','อุ่นๆ ไปด้วยกันนะ',0x8a5a3c);
    winterHearth(dk);
-   [[3.9,0xe8736a],[5.3,0x7fae9a]].forEach(([x,c])=>{B(.32,.5,.1,c,x,1.75,-3.68);B(.42,.16,.1,0xfffaf3,x,2.1,-3.68)});
+   
    armchair(2.6,-2,0xb5654a);rug(3.6,-1.2,4.2,2.6,0xb5654a,0xf0d6b4);[[4.2,-.5,0xe8736a],[5.4,-.7,0x7fae9a]].forEach(([x,z,c])=>{Cy(.42,.42,.16,c,x,0,z,12);seat(x,.18,z,1)});
    for(const z of [-.2,2.6])for(const x of [-3.6,-.4]){table(x,z,1.5,.9,0xe0a36f,0x8e5a38,.76);chair(x,z-.78,0xc98a5e,0x8e5a38,{h:.48});Cy(.11,.1,.2,0xfffaf3,x+.4,.76,z+.1,8,{cs:false});Cy(.09,.09,.02,0x7a4f3a,x+.4,.96,z+.1,8,{cs:false,noOL:true})}
-   pine(-6.1,-3.3,1,0x3f7a54);[[-6.4,.9,-3.2,0xe8736a],[-5.8,1.4,-3.1,0xffd65a],[-6.2,1.9,-3.4,0x6f9bd1],[-5.9,.7,-3,0xb58bd1]].forEach(([x,y,z,c])=>Ic(.1,c,x,y,z,{e:c,cs:false,noOL:true}));Ic(.16,0xffd65a,-6.1,3.05,-3.3,{e:0xffc040,cs:false});
+   pine(-6.1,-3.3,1,0x3f7a54);if(typeof curFest==='function'&&curFest()==='christmas'){[[-6.4,.9,-3.2,0xe8736a],[-5.8,1.4,-3.1,0xffd65a],[-6.2,1.9,-3.4,0x6f9bd1],[-5.9,.7,-3,0xb58bd1]].forEach(([x,y,z,c])=>Ic(.1,c,x,y,z,{e:c,cs:false,noOL:true}));Ic(.16,0xffd65a,-6.1,3.05,-3.3,{e:0xffc040,cs:false})}
    plant(6.4,4.2,1);}},
  skyisland:{name:'เกาะลอยฟ้า',out:true,sky:['linear-gradient(#9fd8f5 0,#e8f6ff 80%)','linear-gradient(#1a2a5a 0,#3a3a7a 80%)'],fog:[0xcfeaf8,0x22305a],look:{gx:'70%',glow:'light-dark(rgba(255,250,230,.6),rgba(180,200,255,.2))',fog:'light-dark(rgba(235,248,255,.35),rgba(30,40,80,.3))',bk:'light-dark(#ffffff,#dfe8ff)'},
   build(dk){island(0x9cd07d,0x9a7a5a,8.4,5.4);[[-4,-.5],[0,-1],[3.6,0],[-1.8,1.6],[2,1.8],[5.4,-.6]].forEach(([x,z],i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.9+i%3*.3,2.4+i%2,6),mat(0x9a7a5a));m.rotation.x=Math.PI;m.position.set(x,-2.6-i%2,z);W.add(m);outline(m)});
