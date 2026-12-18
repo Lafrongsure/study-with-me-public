@@ -17,14 +17,14 @@ const SCENES={
    [1.6,3,4.4].forEach(x=>stool(x,-2.55,0x7fae9a,0x3b3b3b));
    for(const [tx,tz] of [[-4.6,-.6],[-1.6,-.4],[-4.6,2.6],[-1.4,2.8],[2.6,2.4]]){rtable(tx,tz,.72,0xf3ede4,0x3b3b3b);chair(tx,tz-.95,0xd98a6a,0x3b3b3b)}
    pendant(-3.1,-.5,dk);pendant(-3,2.7,dk);pendant(2.6,2.4,dk,0x7fae9a);
-   plant(6.4,1,1.2,0x7fae9a);plant(-6.6,4.4,1);plant(6.4,4.2,.9);B(1.2,.04,.8,0x7fae9a,6,0,3.2,{cs:false});}},
+   plant(6.4,1,1.2,0x7fae9a);plant(-6.6,4.4,1);plant(6.4,4.2,.9);B(1.2,.04,.8,0x7fae9a,6,0,3.2,{cs:false});cafeExtras(dk)}},
  classroom:{name:'ห้องเรียน',sky:['radial-gradient(120% 90% at 10% 0,#fff0dc,#f0d6bb)','radial-gradient(120% 90% at 10% 0,#2c2a40,#17141c)'],fog:[0xf4e0c8,0x1a1820],look:{gx:'10%',glow:'light-dark(rgba(255,244,214,.65),rgba(150,170,255,.18))',fog:'light-dark(rgba(255,240,226,.3),rgba(30,24,40,.25))',bk:'light-dark(#fff6dc,#ffe6b0)'},
   build(dk){room({floor:0xd9a77c,edge:0x7e5236,wall:0xf4e6d2,wall2:0xeedcc4,base:0x8f6446,plank:0xb98b62});winL(-1.6,1.2,2.6,2.4,dk,0xfff3e6);winL(2.4,1.2,2.6,2.4,dk,0xfff3e6);
    board(-.4,1.4,-4.42,5.6,2.2,'อ่านหนังสือกันเถอะ','ทีละนิด ไปด้วยกันนะ',0x8a5a3c);B(5.6,.08,.18,0x8a5a3c,-.4,1.22,-4.35,{cs:false});clockOn(4.2,3.6,-4.42);
    B(2.2,1.6,.05,0xd9b48a,5.2,1.6,-4.42,{cs:false});[[4.6,2.7,0xf4a3c0],[5.3,2.6,0xf2d06b],[5.8,2.75,0x9ac0e8],[4.8,2.1,0xb6d89a],[5.6,2.0,0xffffff]].forEach(([x,y,c])=>B(.45,.45,.02,c,x,y-.3,-4.38,{cs:false,rz:(Math.random()-.5)*.3}));
    table(-4.6,-3.1,2,1,0x9a6a48,0x6e4630,.9);chair(-4.6,-3.85,0x8f5a3a,0x5a3a28);B(.3,.3,.3,0xd9825b,-4.1,.9,-3.1);Ic(.22,0xe25a4a,-4.6,1.05,-3,{});
    for(const z of [-.6,2.4])for(const x of [-3.6,0,3.6]){table(x,z,1.5,.9,0xe0a36f,0x8e5a38,.76);chair(x,z-.78,0xc98a5e,0x8e5a38,{h:.48});B(.4,.04,.3,[0xf3ead8,0xbfe0f5,0xf6c6b0][Math.random()*3|0],x+.2,.76,z+.1,{cs:false,ry:Math.random()-.5})}
-   plant(6.4,-3.5,1.2);plant(6.4,4.4,1,0xb86a4a);B(.9,1.3,.6,0x7fae9a,-6.7,0,3.8);}},
+   plant(6.4,-3.5,1.2);plant(6.4,4.4,1,0xb86a4a);B(.9,1.3,.6,0x7fae9a,-6.7,0,3.8);classExtras(dk)}},
  sakura:{name:'สวนซากุระ',out:true,sky:['linear-gradient(#ffd3e0 0,#fff0e8 70%)','linear-gradient(#2a2244 0,#5a3a5a 80%)'],fog:[0xffe2ea,0x3a2a48],look:{gx:'78%',glow:'light-dark(rgba(255,236,242,.7),rgba(255,180,210,.2))',fog:'light-dark(rgba(255,228,238,.35),rgba(60,30,55,.3))',bk:'light-dark(#ffe6ef,#ffc2da)'},
   build(dk){island(0x9cc77d,0x8a6a4a,8.4,5.4);
    for(let i=0;i<9;i++){const t=i/8,x=-5+t*10,z=4.2-Math.sin(t*Math.PI)*2.2;Cy(.36,.4,.05,0xd9cfc2,x,0,z,7,{cs:false})}
@@ -74,7 +74,7 @@ const SCENES={
    Cy(.04,.04,1.1,0x3b3640,-5.2,0,3.4,5,{rz:.3});Cy(.04,.04,1.1,0x3b3640,-4.8,0,3.4,5,{rz:-.3});Cy(.14,.1,1,0xfffaf3,-5,1.1,3.4,10,{rz:.9});EXTRAS.rooftop(dk)}},
  bookstore:{name:'ร้านหนังสือเก่า',sky:['radial-gradient(120% 90% at 10% 0,#f6e2c4,#dcbf98)','radial-gradient(120% 90% at 10% 0,#33241a,#160f0a)'],fog:[0xe6d0b0,0x1a120c],look:{gx:'12%',glow:'light-dark(rgba(255,230,180,.55),rgba(255,190,110,.2))',fog:'light-dark(rgba(250,228,200,.3),rgba(30,18,10,.3))',bk:'light-dark(#ffe9c0,#ffcf88)'},
   build(dk){room({floor:0x9a6a48,edge:0x5a3a28,wall:0xe9d6bc,wall2:0xe0c9aa,base:0x5a3a28,plank:0x7e5236});winL(.4,1.4,2.6,2.6,dk,0xe9d6bc);
-   shelf(-5.1,-4.15,3.1,4.5,0x6e4630);shelf(-1.8,-4.15,3.1,4.5,0x6e4630);shelf(1.5,-4.15,3.1,4.5,0x6e4630);shelf(4.8,-4.15,3.1,4.5,0x6e4630);
+   libShelf(-5.1,-4.15,3.1,4.2,0x6e4630,'วรรณกรรม',dk);libShelf(-1.8,-4.15,3.1,4.2,0x6e4630,'นิยายแปล',dk);libShelf(1.5,-4.15,3.1,4.2,0x6e4630,'หนังสือเก่าหายาก',dk);libShelf(4.8,-4.15,3.1,4.2,0x6e4630,'บทกวี & ภาพ',dk);
    const lad=new THREE.Group();lad.position.set(-.2,0,-3.4);lad.rotation.x=-.28;W.add(lad);[-.35,.35].forEach(dx=>B(.08,4.2,.08,0xa86e45,dx,0,0,{p:lad}));for(let i=0;i<8;i++)B(.7,.06,.06,0xa86e45,0,.35+i*.5,0,{p:lad});
    rug(-1,1.6,6.4,3.8,0x7a3a3a,0xa8574a);
    armchair(-2.8,1.2,0xa8574a);armchair(.6,1.3,0x7fae9a);Cy(.35,.35,.06,0x6e4630,-1.1,.6,1.1,10);Cy(.06,.06,.6,0x6e4630,-1.1,0,1.1,6);
@@ -83,7 +83,7 @@ const SCENES={
    if(renderer){const cat=new THREE.Sprite(new THREE.SpriteMaterial({map:plushTex('cat','idle',false,{}),transparent:true,depthWrite:false}));cat.center.set(.5,.03);cat.scale.set(1.3,1.3,1);cat.position.set(5.5,1.08,-1.3);W.add(cat);if(typeof spriteCaster==='function')W.add(spriteCaster(cat.material.map,5.5,1.08,-1.3,1.3*.92,1.3))}
    table(3.4,2.6,1.8,1,0xa86e45,0x6e4630);chair(3,1.8,0x8f5a3a,0x5a3a28);chair(3.8,1.8,0x8f5a3a,0x5a3a28);[[-4.6,2.6,0xb58bd1],[5.4,2.9,0xe8736a]].forEach(([x,z,c])=>{Cy(.42,.42,.16,c,x,0,z,12);seat(x,.18,z,1)});bench(-4.4,-2.6,0x8f5a3a,0x5a3a28);
    [[-5.6,3.6],[5.8,3.8],[-.6,4.2]].forEach(([x,z])=>{let y=0;for(let i=0;i<5;i++){const h=.12+Math.random()*.06;B(.7-Math.random()*.15,h,.5,BOOKC[Math.random()*BOOKC.length|0],x,y,z,{ry:(Math.random()-.5)*.4,cs:i==0});y+=h}});
-   plant(6.4,.6,1,0x9a6a48);}},
+   plant(6.4,.6,1,0x9a6a48);bookstoreExtras(dk)}},
  camping:{name:'ลานแคมป์ปิ้ง',out:true,sky:['linear-gradient(#f4b08f 0,#c99ab8 60%,#8a7ab8)','radial-gradient(1.5px 1.5px at 18% 14%,#fff,transparent),radial-gradient(1px 1px at 44% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 8%,#fff,transparent),linear-gradient(#0e1430,#2a2a55)'],fog:[0xc8a0b0,0x161a38],look:{gx:'55%',glow:'light-dark(rgba(255,200,150,.5),rgba(255,160,80,.22))',fog:'light-dark(rgba(255,220,200,.3),rgba(15,15,40,.3))',bk:'light-dark(#ffe0a8,#ffd27a)'},
   build(dk){island(0x6f9a5e,0x6a4a34,8.4,5.4);
    [[-6.2,-1.6,1.2],[-5.2,-3,1.5],[-3,-3.8,1.3],[1.6,-3.9,1.6],[4,-3.4,1.2],[6,-2,1.4],[6.6,1.4,1],[-6.8,2,1]].forEach(([x,z,s])=>pine(x,z,s));

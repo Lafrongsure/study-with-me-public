@@ -35,7 +35,7 @@ function openJoin(){
   if(hc&&hc!==roomCode)setRmode('join',hc);else if(roomCode)setRmode('join',roomCode);else setRmode('new');
   $('#backBtn').hidden=!roomCode;$('#app').hidden=true;$('#welcome').hidden=false;scrollTo(0,0);
 }
-function enterApp(){$('#welcome').hidden=true;$('#app').hidden=false;festGreet();setTimeout(renderAna,50);if(LS.get('music',false)&&!mOn)musicOn(true);scrollTo(0,0);if(renderer){moveTo($('#cvHost'));if(curScene!==bg)buildScene(bg)}renderScene();renderList()}
+function enterApp(){$('#welcome').hidden=true;$('#app').hidden=false;festGreet();setTimeout(renderAna,50);if(LS.get('music',false)&&!mOn)musicOn(true);if(LS.get('ambOn',false)&&!aOn)ambOn(true);scrollTo(0,0);if(renderer){moveTo($('#cvHost'));if(curScene!==bg)buildScene(bg)}renderScene();renderList()}
 $('#joinForm').onsubmit=e=>{e.preventDefault();
   nick=$('#nickIn').value.trim().slice(0,24);if(!nick){$('#nickIn').focus();return}
   const code=clean($('#codeIn').value);if(rmode==='join'&&!code){toast('ใส่โค้ดห้องของเพื่อนก่อนนะ');$('#codeIn').focus();return}

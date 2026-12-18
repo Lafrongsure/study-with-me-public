@@ -38,7 +38,7 @@ function rtable(x,z,r,c,leg){Cy(r,r,.08,c,x,.76,z,14);Cy(.07,.07,.76,leg,x,0,z,6
 function chair(x,z,c,leg,o={}){const sh=o.h||.5;B(.62,.1,.6,c,x,sh-.1,z);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>B(.08,sh-.1,.08,leg,x+a*.24,0,z+b*.22));if(!o.noBack)B(.62,.6,.08,c,x,sh,z-.29);if(o.seat!==false)seat(x,sh,z+.02)}
 function stool(x,z,c,leg){Cy(.28,.28,.08,c,x,.78,z,12);Cy(.05,.05,.78,leg,x,0,z,6);Cy(.22,.22,.03,leg,x,.3,z,10);seat(x,.86,z,1)}
 const BOOKC=[0xc25b4a,0x4f7fa8,0xe0a642,0x6f9a6a,0x9a6aa8,0xd98a6a,0x3f5f7a,0xf0d7a8];
-function shelf(x,z,w,h,wood){B(w,h,.55,wood,x,0,z);B(w-.16,h-.2,.06,0x000000,x,.1,z-.22,{m:mat(0x5a3a28),cs:false});
+function shelf(x,z,w,h,wood){/* ชั้นแบบมีช่องจริง (ไม่ใช่กล่องทึบ) หนังสือจะได้มองเห็น */B(w,h,.1,wood,x,0,z-.23);B(w-.16,h-.2,.03,0,x,.1,z-.17,{m:mat(0x5a3a28),cs:false,noOL:true});[-1,1].forEach(a=>B(.08,h,.55,wood,x+a*(w/2-.04),0,z));B(w,.1,.58,wood,x,h-.1,z);B(w,.12,.58,wood,x,0,z);
   const lv=4,gap=(h-.3)/lv;for(let i=0;i<lv;i++){const y=.12+i*gap;B(w-.1,.07,.5,wood,x,y,z+.03,{cs:false});let bx=x-w/2+.16;while(bx<x+w/2-.25){const bw=.1+Math.random()*.12,bh=gap*(.6+Math.random()*.3);if(Math.random()<.08){bx+=bw+.05;continue}B(bw,bh,.36,BOOKC[Math.random()*BOOKC.length|0],bx+bw/2,y+.07,z+.05,{cs:false,rz:Math.random()<.07?.18:0});bx+=bw+.012}}}
 function plant(x,z,s=1,pot=0xd9825b){Cy(.32*s,.24*s,.55*s,pot,x,0,z,8);[[0,.95,0,.42],[.22,.8,.12,.32],[-.2,.82,-.1,.34],[.05,1.18,-.05,.3],[-.1,.7,.2,.28]].forEach(([dx,dy,dz,r])=>Ic(r*s,0x6f9a5e,x+dx*s,dy*s,z+dz*s,{}))}
 function lampLight(x,y,z,col,dark,int=1.2,dist=6){const l=new THREE.PointLight(col,dark?int:int*.3,dist,2);l.position.set(x,y,z);W.add(l);return l}
