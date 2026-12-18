@@ -48,7 +48,7 @@
     <div><h1>Study <span>with me</span></h1><p id="sub">ห้องเรียน · แตะพื้นเพื่อเดิน</p></div>
     <div class="roombar">
       <span class="chip" title="สถานะการเชื่อมต่อ"><span class="dot" id="dot"></span><span id="conn">ยังไม่ได้เข้าห้อง</span></span>
-      <span class="chip">ห้อง <b id="roomCode" class="hand">–</b></span>
+      <button type="button" class="chip rnchip" id="rnChip" title="ตั้งชื่อห้อง (ทุกคนในห้องเห็นเหมือนกัน)">🏠 <b class="rn" id="rnTxt">ห้อง</b> <span class="rcode">#<span id="roomCode" class="hand">–</span></span> ✏️</button>
       <label class="chip festc todc" id="todChip"><span id="todIc" aria-hidden="true">☀️</span> <select id="todSel" aria-label="ช่วงเวลาในฉาก"></select></label><button type="button" class="chip festc fxbtn" id="fxBtn" aria-pressed="true" title="เอฟเฟกต์ท้องฟ้าและแสง">✨ เอฟเฟกต์</button><label class="chip festc" id="festChip">ธีม <select id="festSel" aria-label="ธีมเทศกาล"></select></label>
       <span class="chip cap" id="capChip" title="คนในห้อง / ที่นั่งในฉากนี้"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.4.1 4 1.7 4.5 4.3"/></svg><span id="capTxt">1/–</span></span>
       <button class="btn" id="lgBtn" title="ห้องพักของสัตว์ที่สะสมไว้">🏡 ห้องพัก</button>
@@ -119,6 +119,7 @@
       </div>
       <div class="card friends">
         <h2>แก๊งในห้อง <small id="count">1 ตัว</small></h2>
+        <div class="roomname" id="rnLine" hidden title="แตะเพื่อเปลี่ยนชื่อห้อง">🏠 <b id="rnLineTxt"></b> ✏️</div>
         <div class="flist" id="friends"></div>
       </div>
     </aside>
@@ -293,6 +294,7 @@
 <script src="js/online/friends.js"></script>
 <script src="js/online/room.js"></script>
 <script src="js/features/together.js"></script>
+<script src="js/features/roomname.js"></script>
 <script src="js/online/social.js"></script>
 <script src="js/welcome.js"></script>
 <script src="js/lounge.js"></script>

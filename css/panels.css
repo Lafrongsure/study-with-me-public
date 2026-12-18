@@ -110,3 +110,44 @@
 .stp.ok{background:light-dark(#e3f3e4,#22382a);color:light-dark(#2f7a3c,#9fdcaa)}.stp.ok b{background:light-dark(#4f9e5c,#5fb36c)}
 .stp.st{background:light-dark(#fbeedd,#3d2e1e);color:light-dark(#9a5f1a,#f2c27a)}.stp.st b{background:light-dark(#d9902e,#c98a3a)}
 .stp.fr{background:light-dark(#e6eef9,#22304a);color:light-dark(#3b5f9a,#a8c4f0)}.stp.fr b{background:light-dark(#5f86c4,#6f93d1)}
+/* ---------- avatar ดุ๊กดิ๊ก ---------- */
+.av{overflow:visible;position:relative;cursor:pointer}
+.av .wig{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;overflow:hidden;transform-origin:50% 92%;animation:wSway 2.6s ease-in-out infinite}
+.av .wig svg{transform-origin:50% 90%}
+.av .wig.m-dance{animation:wDance .9s ease-in-out infinite}
+.av .wig.m-focus{animation:wNod 2.2s ease-in-out infinite}
+.av .wig.m-sleep{animation:wBreath 3.6s ease-in-out infinite}
+.av .wig.m-munch{animation:wMunch 1.1s ease-in-out infinite}
+.av .wig.m-stretch{animation:wStretch 2.4s ease-in-out infinite}
+.av .wig.m-think{animation:wThink 3.2s ease-in-out infinite}
+.av .wig.m-wave{animation:wWave 1.2s ease-in-out infinite}
+.av:hover .wig svg{animation:wHop .55s ease-out}
+.av.boing .wig svg{animation:wBoing .6s cubic-bezier(.3,1.6,.5,1)}
+.av .zz{position:absolute;right:-4px;top:-6px;font:700 11px Mali,cursive;color:#87665a;pointer-events:none;animation:wZ 2.4s ease-in-out infinite}
+.av .zz:nth-child(3){animation-delay:-1.2s;right:-10px;font-size:9px}
+@keyframes wSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.02,.98)}}
+@keyframes wDance{0%,100%{transform:rotate(-8deg) translateY(0)}25%{transform:translateY(-4px) scale(.96,1.05)}50%{transform:rotate(8deg) translateY(0) scale(1.04,.95)}75%{transform:translateY(-4px) scale(.96,1.05)}}
+@keyframes wNod{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(3deg) translateY(1px)}90%{transform:rotate(-1deg)}}
+@keyframes wBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95) translateY(1px)}}
+@keyframes wMunch{0%,100%{transform:translateY(0)}20%{transform:translateY(-2px) scale(1,1.03)}40%{transform:translateY(0) scale(1.03,.97)}60%{transform:translateY(-2px)}}
+@keyframes wStretch{0%,100%{transform:scale(1,1)}45%{transform:scale(.93,1.1) translateY(-2px)}60%{transform:scale(1.05,.95)}}
+@keyframes wThink{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-9deg)}}
+@keyframes wWave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+@keyframes wHop{0%{transform:translateY(0)}40%{transform:translateY(-7px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+@keyframes wBoing{0%{transform:scale(1.25,.7)}35%{transform:translateY(-10px) scale(.85,1.2)}65%{transform:scale(1.1,.9)}100%{transform:none}}
+@keyframes wZ{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+#meIcon svg{transform-origin:50% 90%;animation:wSway 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.av .wig,.av .wig svg,#meIcon svg,.av .zz{animation:none!important}}
+/* ---------- ชื่อห้อง ---------- */
+.rnchip{cursor:pointer;border:0;font:inherit;color:inherit;max-width:min(340px,60vw)}
+.rnchip b.rn{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Mali,cursive}
+.rnchip .rcode{font-size:12px;color:#87665a;font-weight:500}
+.rnchip:hover{background:var(--card)}
+.rnpop{position:fixed;z-index:60;background:#fff8f1;border-radius:18px;padding:14px;box-shadow:0 12px 34px rgba(60,25,10,.22);width:min(320px,92vw);display:grid;gap:10px}
+.rnpop h3{margin:0;font:700 17px Mali,cursive}
+.rnpop input{min-height:44px;border-radius:12px;border:2px solid var(--soft);padding:0 12px;font:inherit;background:#fff}
+.rnpop .row{display:flex;gap:8px;flex-wrap:wrap}.rnpop .row .btn{flex:1}
+.rnpop .sug{display:flex;gap:6px;flex-wrap:wrap}.rnpop .sug button{border:0;background:var(--soft);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.rnpop small{color:#87665a}
+.roomname{margin:2px 0 12px;font:600 15px Mali,cursive;color:#87665a;display:flex;gap:6px;align-items:center;cursor:pointer}
+.roomname b{color:#3b241e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
