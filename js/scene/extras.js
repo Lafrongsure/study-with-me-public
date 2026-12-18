@@ -352,3 +352,44 @@ function mantelItems(X, Z, f, N) {
     default: books(); vase(X + .85, [0xf6a9c4, 0xffd65a, 0xfffaf3]); lights([0xffe2b0]);
   }
 }
+
+/* ---------- สวนซากุระ: ผีเสื้อบินเล่น กระพือปีก แวะเกาะดอกไม้ ---------- */
+const wingTexC = {};
+function wingTex(c1, c2) { const k = c1 + '|' + c2; if (wingTexC[k]) return wingTexC[k]; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
+  const shape = () => { g.beginPath(); g.moveTo(4, 64); g.bezierCurveTo(20, 4, 120, -6, 118, 40); g.bezierCurveTo(116, 62, 70, 64, 62, 66); g.bezierCurveTo(100, 76, 110, 118, 72, 124); g.bezierCurveTo(40, 128, 14, 96, 4, 64); g.closePath() };
+  shape(); const gr = g.createRadialGradient(10, 64, 6, 10, 64, 120); gr.addColorStop(0, c2); gr.addColorStop(.55, c1); gr.addColorStop(1, c1); g.fillStyle = gr; g.fill();
+  g.save(); shape(); g.clip(); g.fillStyle = 'rgba(255,255,255,.85)'; [[92, 30, 9], [104, 46, 5], [80, 104, 7]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() }); g.strokeStyle = 'rgba(74,51,40,.35)'; g.lineWidth = 2; [[8, 64, 110, 30], [8, 64, 96, 62], [8, 64, 80, 112]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke() }); g.restore();
+  shape(); g.lineWidth = 5; g.strokeStyle = '#4a3328'; g.stroke();
+  const t = new THREE.CanvasTexture(cv); wingTexC[k] = t; return t }
+function butterflies(dk, n) {
+  const N = isNight(dk), isl = W.userData.isl || [8, 5, .4], P = N ? [['#7fd8ff', '#e8fbff']] : [['#ee6fa0', '#ffd6e6'], ['#ffbf2e', '#fff1b8'], ['#4f9fe6', '#d8ecff'], ['#ffffff', '#ffe8c8'], ['#f5822e', '#ffd8b0'], ['#9466d1', '#e6d8ff']];
+  const perches = []; W.traverse(o => { if (o.isMesh && o.material && o.material.color && o.position.y > .1 && o.position.y < 2.2 && o.geometry && o.geometry.type === 'IcosahedronGeometry' && !o.userData.nb) perches.push(o) });
+  const rnd = () => { for (let i = 0; i < 20; i++) { const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * .85, x = Math.cos(a) * r * isl[0], z = Math.sin(a) * r * isl[1]; return new THREE.Vector3(x, .6 + Math.random() * 1.9, z) } };
+  const list = [];
+  for (let i = 0; i < (n || (N ? 4 : 9)); i++) {
+    const [c1, c2] = P[i % P.length], s = .36 + Math.random() * .12, g = new THREE.Group(); g.userData.nb = 1; W.add(g);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.028, .02, .2, 6), new THREE.MeshBasicMaterial({ color: lin(0x4a3328) })); body.rotation.x = Math.PI / 2; g.add(body);
+    const wm = new THREE.MeshBasicMaterial({ map: wingTex(c1, c2), transparent: true, alphaTest: .4, side: THREE.DoubleSide, depthWrite: true });
+    const wings = [-1, 1].map(side => { const h = new THREE.Group(); g.add(h); const w = new THREE.Mesh(new THREE.PlaneGeometry(s, s), wm); w.rotation.x = -Math.PI / 2; w.position.x = side * s / 2; if (side < 0) w.scale.x = -1; h.add(w); h.userData.side = side; return h });
+    [-1, 1].forEach(a => { const an = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .12, 3), body.material); an.position.set(a * .025, .03, .1); an.rotation.set(.9, 0, -a * .4); g.add(an) });
+    if (N) { const gl = glowPatch(0, 0, 0, .9, .9, 0x7fd8ff, .45, { vert: true, p: g }); gl.userData.billboard = 1 }
+    const pos = rnd(); g.position.copy(pos); list.push({ g, wings, pos, tgt: rnd(), v: new THREE.Vector3(), rest: 0, ph: Math.random() * 6, sp: .7 + Math.random() * .5, perch: null });
+  }
+  const tmp = new THREE.Vector3();
+  anim.push((t, dt) => {
+    dt = Math.min(dt || .016, .05);
+    for (const b of list) {
+      let flap;
+      if (b.rest > 0) { b.rest -= dt; flap = Math.sin(t * 2.5 + b.ph) * .35 + .9; if (b.rest <= 0) b.tgt = rnd() }
+      else {
+        tmp.copy(b.tgt).sub(b.pos); const d = tmp.length();
+        if (d < .25) { if (b.perch) { b.rest = 2 + Math.random() * 4; b.perch = null } else if (perches.length && Math.random() < .35) { b.perch = perches[Math.random() * perches.length | 0]; b.perch.getWorldPosition(b.tgt); b.tgt.y += .22 } else b.tgt = rnd() }
+        tmp.normalize().multiplyScalar(b.sp); tmp.x += Math.sin(t * 2.1 + b.ph) * .5; tmp.y += Math.sin(t * 3.3 + b.ph) * .6; tmp.z += Math.cos(t * 1.7 + b.ph) * .5;
+        b.v.lerp(tmp, Math.min(1, dt * 2.5)); b.pos.addScaledVector(b.v, dt);
+        const rx = b.pos.x / isl[0], rz = b.pos.z / isl[1]; if (rx * rx + rz * rz > 1.05) b.tgt = rnd(); b.pos.y = Math.max(.25, Math.min(3, b.pos.y));
+        b.g.rotation.y = Math.atan2(b.v.x, b.v.z); flap = Math.abs(Math.sin(t * 16 + b.ph)) * 1.25 + .1;
+      }
+      b.g.position.copy(b.pos); for (const w of b.wings) w.rotation.z = w.userData.side * flap;
+    }
+  });
+}
