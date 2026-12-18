@@ -55,7 +55,7 @@ const SCENES={
    table(-4.4,-2.9,2,1,0xf3ede4,0xa86e45,.8);chair(-4.4,-3.7,0xf7c6d6,0xa86e45);B(.7,.05,.5,0x55505e,-4.2,.8,-2.9,{cs:false});B(.7,.45,.04,0x55505e,-4.2,.85,-3.12,{rx:-.25});bankLamp(-5.1,-2.8,dk,true);
    for(let i=0;i<15;i++){const t=i/14,x=-6.6+t*13.2,y=3.9-Math.sin(t*Math.PI*3)*.25-.2;Ic(.08,[0xffd27a,0xffb0c0,0xbfe6ff][i%3],x,y,-4.38,{e:[0xffd27a,0xffb0c0,0xbfe6ff][i%3],cs:false,noOL:true})}lampLight(0,3.4,-3.8,0xffc890,dk,1,9);
    B(.9,1.2,.05,0xfffaf3,-1.6,2.2,-4.42,{cs:false});B(.7,1,.03,0x9ad4f0,-1.6,2.3,-4.39,{cs:false,noOL:true});B(.9,.9,.05,0xfffaf3,-.3,2.4,-4.42,{cs:false});B(.7,.7,.03,0xf4b860,-.3,2.5,-4.39,{cs:false,noOL:true});
-   const rg=Cy(2.4,2.4,.03,0xf7c6d6,.6,0,1.8,24,{cs:false});rg.scale.z=.7;
+   
    beanbag(-1.6,1.3,0xe8736a);beanbag(-3.4,2.8,0x7fae9a);Cy(.7,.7,.06,0xc98a5e,1.2,.38,1.9,14);Cy(.1,.1,.38,0xa86e45,1.2,0,1.9,6);
    [[0,2.9],[2.4,2.6]].forEach(([x,z])=>{Cy(.45,.45,.16,0xb58bd1,x,0,z,12);seat(x,.18,z,1)});
    shelf(-1.2,-4.15,2.2,1.8,0xc98a5e);plant(6.4,1.2,1.1);plant(-6.6,4.4,.9,0xb07a86);;EXTRAS.bedroom(dk)}},

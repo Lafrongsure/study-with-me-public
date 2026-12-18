@@ -44,7 +44,7 @@ const EXTRAS = {
     B(1.3, 2.6, .7, 0xe6c3a0, -6.35, 0, -4.05); B(.02, 2.4, .02, 0xa86e45, -6.35, .1, -3.69, { cs: false, noOL: true }); [-1, 1].forEach(a => Ic(.045, 0xb08a3c, -6.35 + a * .12, 1.3, -3.68, { cs: false, noOL: true }));
     [[2.2, -1.6], [2.55, -1.5]].forEach(([x, z]) => { const m = B(.2, .07, .42, 0xf7c6d6, x, 0, z, { cs: false }); m.rotation.y = .2 });
     [[0xe8736a, .0], [0x6f9bd1, .08], [0xf4b860, .16]].forEach(([c, y], i) => B(.5 - i * .05, .08, .36, c, -2.6, y, 2.0, { cs: false, ry: i * .3 }));
-    plant(6.5, -1.3, .8, 0xf3dde3);
+    bedroomCozy(dk);
     // กลางคืน: ไฟฉายดาวบนผนัง
     if (N) { const st = []; for (let i = 0; i < 46; i++) { const back = i < 30, x = back ? -6.6 + Math.random() * 13.2 : -7.2, y = 1.8 + Math.random() * 2.1, z = back ? -4.38 : -4 + Math.random() * 8; const m = Ic(.035 + Math.random() * .03, 0xfff3c8, back ? x : -7.18, y, z, { e: 0xfff3c8, cs: false, noOL: true }); m.userData.nb = 1; st.push([m, Math.random() * 6]) } anim.push(t => { for (const [m, p] of st) m.scale.setScalar(.6 + .5 * Math.abs(Math.sin(t * .9 + p))) }) }
   },
@@ -392,4 +392,72 @@ function butterflies(dk, n) {
       b.g.position.copy(b.pos); for (const w of b.wings) w.rotation.z = w.userData.side * flap;
     }
   });
+}
+
+/* ---------- ห้องนอน: วอลเปเปอร์ แผงผนัง เตียงฟูนุ่ม ม่านโปร่ง ชั้นลอย บอร์ดรูป ที่นั่งริมหน้าต่าง โต๊ะเตี้ยมีขนม ---------- */
+function paperTex(bg, dot, heart) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128);
+  g.fillStyle = dot; [[16, 16], [80, 16], [48, 48], [112, 48], [16, 80], [80, 80], [48, 112], [112, 112]].forEach(([x, y], i) => { if (heart && i % 3 === 1) { g.beginPath(); g.moveTo(x, y + 5); g.bezierCurveTo(x - 9, y - 2, x - 4, y - 9, x, y - 3); g.bezierCurveTo(x + 4, y - 9, x + 9, y - 2, x, y + 5); g.fill() } else { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill() } });
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t }
+function wallPlane(w, h, x, y, z, ry, mapT, rep) { const t = mapT.clone(); t.needsUpdate = true; t.repeat.set(w / rep, h / rep); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshToonMaterial({ map: t, gradientMap: grad() })); m.position.set(x, y + h / 2, z); m.rotation.y = ry; m.receiveShadow = true; m.userData.nb = 1; m.raycast = () => { }; W.add(m); return m }
+function bedroomCozy(dk) {
+  const N = isNight(dk), pink = 0xf7c6d6, rose = 0xe8a0b8, cream = 0xfffaf3, wood = 0xc98a5e;
+  // วอลเปเปอร์ลายจุด/หัวใจ ด้านบน + แผงไม้บัวด้านล่าง (ผนังหลังและผนังซ้าย)
+  const wp = paperTex('#f6dfe6', '#fbeff3', true), lowT = paperTex('#e9c3cf', '#e9c3cf', false);
+  wallPlane(14.6, 3.5, 0, 1.3, -4.448, 0, wp, .9); wallPlane(9.8, 3.5, -7.298, 1.3, .3, Math.PI / 2, wp, .9);
+  B(14.6, 1.0, .03, 0xe9c3cf, 0, .3, -4.44, { cs: false, noOL: true }); B(.03, 1.0, 9.8, 0xe9c3cf, -7.285, .3, .3, { cs: false, noOL: true });
+  B(14.6, .07, .07, cream, 0, 1.27, -4.42, { cs: false }); B(.07, .07, 9.8, cream, -7.26, 1.27, .3, { cs: false });
+  for (let x = -6.6; x <= 6.6; x += 1.2) B(.9, .6, .02, 0xf0d0da, x, .5, -4.42, { cs: false, noOL: true });
+  // เตียง: หัวเตียงบุนวมโค้ง ผ้านวมฟูมีลายควิลท์ ผ้าห่มลายทางปลายเตียง หมอนหัวใจ
+  const hb = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, .25, 24, 1, false, -Math.PI / 2, Math.PI), mat(0xe8a0b8)); hb.rotation.x = Math.PI / 2; hb.scale.set(1, 1, 1); hb.position.set(3.6, 1.45, -4.28); add(hb, {});
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const a = Math.PI * (i + .5) / 6; Ic(.045, 0xd0849e, 3.6 + Math.cos(a) * (.7 + r * .55), 1.45 + Math.sin(a) * (.7 + r * .55) * .95, -4.14, { cs: false, noOL: true }) }
+  const duv = B(3.16, .26, 1.6, 0xf4bcd0, 3.6, .7, -2.7); for (let i = 1; i < 5; i++) B(.03, .265, 1.61, 0xe39ab4, 3.6 - 1.58 + i * .63, .7, -2.7, { cs: false, noOL: true }); for (let i = 1; i < 3; i++) B(3.17, .265, .03, 0xe39ab4, 3.6, .7, -2.7 - .8 + i * .53, { cs: false, noOL: true });
+  B(3.2, .1, .55, 0xb58bd1, 3.6, .9, -2.15, { cs: false }); for (let i = 0; i < 6; i++) B(3.21, .105, .04, cream, 3.6, .9, -2.38 + i * .09, { cs: false, noOL: true });
+  const hp = new THREE.Mesh(heartGeo(.24), mat(0xe8505a)); hp.position.set(3.6, 1.12, -3.65); hp.rotation.x = -.25; add(hp, { cs: false });
+  [[2.25, -3.6, 0xfff1c4], [4.95, -3.6, 0xc8e6f5]].forEach(([x, z, c]) => B(.5, .4, .14, c, x, .96, z, { cs: false, rx: -.35 }));
+  // ม่านโปร่งจากมงกุฎเหนือเตียง + ไฟประดับบนม่าน
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(.4, .5, .18, 16, 1, false, 0, Math.PI), mat(cream)); crown.position.set(3.6, 3.75, -4.38); crown.rotation.y = Math.PI; add(crown, {});
+  const drapeM = new THREE.MeshToonMaterial({ color: lin(0xfff0f5), gradientMap: grad(), transparent: true, opacity: .72, side: THREE.DoubleSide });
+  [-1, 1].forEach(a => { const g = new THREE.Mesh(new THREE.PlaneGeometry(1, 3.1, 1, 8), drapeM); const p = g.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), t = (1.55 - y) / 3.1; p.setX(i, p.getX(i) * (.25 + t * .9) + a * t * t * 1.2) } g.geometry.computeVertexNormals(); g.position.set(3.6 + a * .45, 2.2, -4.2); g.userData.nb = 1; g.raycast = () => { }; W.add(g);
+    for (let i = 0; i < 7; i++) { const t = (i + .5) / 7, y = 3.75 - t * 3.1, x = 3.6 + a * (.45 + .25 * (.25 + t * .9) + t * t * 1.2 * .9); Ic(.035, 0xffe2a0, x, y, -4.1, { e: 0xffd27a, cs: false, noOL: true }); if (N) glowPatch(x, y, -4.05, .35, .35, 0xffd27a, .5, { vert: true }) } });
+  // ชั้นลอยบนผนังเหนือตู้ลิ้นชัก: ตุ๊กตา ต้นไม้จิ๋ว หนังสือ
+  [2.55, 3.25].forEach((y, k) => { B(2.1, .06, .32, wood, -1.2, y, -4.28); [-1, 1].forEach(a => B(.05, .18, .25, 0xa86e45, -1.2 + a * .9, y - .18, -4.3, { cs: false })) });
+  [[0xe8736a, .09], [0x6f9bd1, .1], [0xffd65a, .08], [0x7fae9a, .09]].forEach(([c, w], i) => B(w, .34 - (i % 2) * .06, .24, c, -2.05 + i * .11, 2.61, -4.28, { cs: false }));
+  Cy(.1, .08, .14, 0xfffaf3, -.75, 2.61, -4.28, 8, { cs: false }); Ic(.13, 0x7fae6a, -.75, 2.85, -4.28, { cs: false });
+  const bun = (x, y, c) => { Ic(.13, c, x, y + .1, -4.26, { cs: false }); Ic(.11, c, x, y + .3, -4.24, {}); [-1, 1].forEach(a => Cy(.03, .035, .16, c, x + a * .05, y + .38, -4.24, 5, { cs: false })) };
+  bun(-1.55, 3.31, cream); Ic(.15, 0xc48c62, -.95, 3.45, -4.26, {}); [-1, 1].forEach(a => Ic(.06, 0xc48c62, -.95 + a * .12, 3.58, -4.26, { cs: false, noOL: true })); Ic(.09, 0xffd65a, -.4, 3.4, -4.25, { cs: false });
+  // บอร์ดไม้ก๊อกเหนือโต๊ะทำงาน: โน้ตกับรูป
+  B(1.8, 1.1, .05, 0xc8935a, -4.4, 1.75, -4.42, { cs: false }); B(1.9, 1.2, .03, 0x8a5a3c, -4.4, 1.7, -4.44, { cs: false, noOL: true });
+  [[0xfff1a8, -.55, .2], [0x9ad4f0, -.1, .5], [0xf7c6d6, .4, .25], [0xd8f0c8, .1, .05], [0xfffaf3, .6, .6]].forEach(([c, dx, dy], i) => { B(.34, .3, .01, c, -4.4 + dx, 1.85 + dy, -4.39, { cs: false, noOL: true, rz: (i % 2 - .5) * .15 }); Ic(.025, [0xe8505a, 0x6f9bd1][i % 2], -4.4 + dx, 2.12 + dy, -4.38, { cs: false, noOL: true }) });
+  // โต๊ะทำงาน: แผ่นรองเมาส์ แก้ว ต้นไม้ ที่ใส่ปากกา
+  B(1.1, .01, .55, 0xb58bd1, -4.3, .8, -2.85, { cs: false, noOL: true }); Cy(.07, .06, .14, 0xe8736a, -3.65, .8, -2.7, 8, { cs: false }); Cy(.07, .07, .16, 0x7fae9a, -5.0, .8, -3.15, 8, { cs: false }); [0xe8505a, 0x6f9bd1, 0xffd65a].forEach((c, i) => Cy(.012, .012, .22, c, -5.02 + i * .02, .9, -3.15, 4, { cs: false, noOL: true, rz: (i - 1) * .15 }));
+  // ที่นั่งริมหน้าต่าง: เบาะ หมอน ผ้าห่ม
+  B(.9, .5, 2.7, wood, -6.8, 0, 0); B(.86, .16, 2.66, 0xfbe4ec, -6.8, .5, 0, {}); [[-.9, 0xb58bd1], [.85, 0xfff1c4]].forEach(([z, c]) => B(.18, .5, .6, c, -7.08, .62, z, { rz: .15 }));
+  B(.6, .06, .9, 0x9ad4f0, -6.7, .66, .2, { cs: false, rz: .05 }); for (let i = 0; i < 4; i++) B(.61, .065, .03, cream, -6.7, .66, -.2 + i * .25, { cs: false, noOL: true });
+  // พรมกลมลายวงแหวน + ขอบพู่
+  [[2.25, 0xf6d6e0], [1.75, 0xe8a8bf], [1.15, 0xf6d6e0], [.6, 0xd98aa8]].forEach(([r, c], i) => { const m = Cy(r, r, .012, c, .6, .032 + i * .002, 1.8, 28, { cs: false, noOL: true }); m.scale.z = .7 });
+  for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; Cy(.025, .025, .015, cream, .6 + Math.cos(a) * 2.45, .03, 1.8 + Math.sin(a) * 2.45 * .7, 4, { cs: false, noOL: true }) }
+  // ของบนโต๊ะเตี้ย: ชุดน้ำชา คุกกี้ เทียน
+  Cy(.12, .1, .14, cream, 1.0, .44, 1.75, 10, { cs: false }); Cy(.03, .03, .08, cream, 1.13, .52, 1.75, 4, { cs: false, noOL: true, rz: -1.1 }); [[1.45, 1.6], [1.3, 2.2]].forEach(([x, z]) => Cy(.06, .05, .08, 0xf7c6d6, x, .44, z, 8, { cs: false }));
+  Cy(.18, .18, .02, cream, .95, .44, 2.15, 14, { cs: false }); for (let i = 0; i < 5; i++) Cy(.05, .05, .02, 0xd9a050, .95 + Math.cos(i * 1.3) * .09, .46, 2.15 + Math.sin(i * 1.3) * .09, 8, { cs: false, noOL: true });
+  Cy(.05, .05, .1, 0xfff1c4, 1.55, .44, 1.95, 8, { cs: false }); const cf = Ic(.022, 0xffd27a, 1.55, .58, 1.95, { e: 0xffb040, cs: false, noOL: true }); anim.push(t => { cf.scale.y = 1 + Math.sin(t * 13) * .25 }); if (N) glowPatch(1.2, .46, 1.9, 1.6, 1.2, 0xffb060, .35);
+  // กระจกตั้งพื้น + ตะกร้าผ้า + กีตาร์ (มุมขวา)
+  B(.75, 1.9, .08, 0xe8c9a8, 6.75, 0, 3.0, { ry: -1.2 }); B(.6, 1.7, .02, 0xdff0fa, 6.71, .1, 3.04, { ry: -1.2, cs: false, noOL: true, m: glass(0xdff0fa) });
+  Cy(.3, .25, .5, 0xd9b98a, 6.4, 0, -.2, 10); B(.4, .12, .3, 0xb58bd1, 6.4, .48, -.2, { cs: false, rz: .2 });
+  const gu = new THREE.Group(); gu.position.set(6.95, .05, 1.9); gu.rotation.set(0, -Math.PI / 2, .18); W.add(gu); Ic(.3, 0xd9a640, 0, .3, 0, { p: gu }).scale.z = .3; Ic(.23, 0xd9a640, 0, .66, 0, { p: gu }).scale.z = .3; B(.07, .85, .04, 0x7a4f3a, 0, .75, 0, { p: gu, cs: false }); Cy(.07, .07, .02, 0x3b2a20, 0, .36, .09, 10, { p: gu, rx: Math.PI / 2, cs: false, noOL: true });
+  // เต็นท์กระโจมเล็กมุมหน้าขวา: ผ้าชมพู ธงราว ไฟข้างใน หมอนอิง
+  const tp = new THREE.Group(); tp.position.set(4.9, 0, 3.2); tp.rotation.y = -.5; W.add(tp);
+  [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => { const p = Cy(.025, .025, 2.4, 0xa86e45, a * .5, 0, b * .5, 5, { p: tp, cs: true }); p.rotation.set(-b * .22, 0, a * .22) });
+  const cloth = new THREE.Mesh(new THREE.ConeGeometry(.95, 1.9, 4, 1, true, Math.PI / 4 + .5, Math.PI * 2 - 1), new THREE.MeshToonMaterial({ color: lin(0xf7c6d6), gradientMap: grad(), side: THREE.DoubleSide })); cloth.position.y = .95; tp.add(cloth); outline(cloth); cloth.castShadow = true;
+  for (let i = 0; i < 7; i++) { const a = -1.2 + i * .4, f = new THREE.Mesh(new THREE.ConeGeometry(.06, .14, 3), mat([0xffd65a, 0x9ad4f0, 0xe8736a, 0x7fae9a][i % 4])); f.rotation.x = Math.PI; f.position.set(Math.sin(a) * .62, 1.25, Math.cos(a) * .62); tp.add(f) }
+  B(.7, .08, .6, 0xfff1c4, 0, 0, .05, { p: tp, cs: false }); B(.35, .3, .12, 0xb58bd1, -.1, .08, -.2, { p: tp, cs: false, rx: -.2 }); B(.3, .26, .12, 0x9ad4f0, .2, .08, -.15, { p: tp, cs: false, rx: -.2 });
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; Ic(.03, 0xffe2a0, Math.cos(a) * .45, 1.0 + Math.sin(i) * .05, Math.sin(a) * .45, { p: tp, e: 0xffd27a, cs: false, noOL: true }) }
+  if (N) { lampLight(4.9, .8, 3.2, 0xffc890, dk, .9, 3); glowPatch(4.9, .05, 3.2, 2.2, 2.2, 0xffc080, .4) }
+  // ตุ๊กตาหมีตัวใหญ่นั่งมุมหน้าซ้าย + ลังหนังสือ
+  const bx = -5.9, bz = 2.7; Ic(.55, 0xc48c62, bx, .45, bz, {}); Ic(.42, 0xc48c62, bx, 1.2, bz + .05, {}); [-1, 1].forEach(a => { Ic(.15, 0xc48c62, bx + a * .32, 1.55, bz, {}); Ic(.08, 0xe8b89a, bx + a * .32, 1.55, bz + .1, { cs: false, noOL: true }); Ic(.18, 0xc48c62, bx + a * .5, .55, bz + .25, {}); Ic(.2, 0xc48c62, bx + a * .3, .18, bz + .45, {}) });
+  Ic(.16, 0xf3e2c8, bx, 1.12, bz + .38, { cs: false }); Ic(.05, 0x3b2a20, bx, 1.18, bz + .52, { cs: false, noOL: true }); [-1, 1].forEach(a => Ic(.045, 0x3b2a20, bx + a * .15, 1.3, bz + .4, { cs: false, noOL: true })); B(.36, .12, .1, 0xe8505a, bx, .82, bz + .38, { cs: false });
+  B(.8, .45, .5, 0xd9b98a, -4.7, 0, 4.4); [[0xe8736a, .1], [0x6f9bd1, .09], [0x7fae9a, .1], [0xffd65a, .08], [0xb58bd1, .1]].forEach(([c, w], i) => B(w, .3, .3, c, -5.0 + i * .12, .45, 4.4, { cs: false }));
+  // โคมไฟตั้งพื้นแบบโค้ง ข้างบีนแบ็ก
+  Cy(.22, .24, .05, 0x55505e, -2.6, 0, .2, 12); Cy(.025, .025, 2.1, 0x55505e, -2.6, .05, .2, 5, { cs: false }); Cy(.02, .02, .9, 0x55505e, -2.3, 2.05, .2, 5, { rz: -1.1, cs: false }); Co(.24, .25, 0xfff1c4, -1.95, 1.8, .2, 12, { e: N ? 0xffc070 : 0x553a20 }); if (N) { lampLight(-1.95, 1.6, .2, 0xffc890, dk, 1, 4); glowPatch(-1.95, .05, .2, 2, 2, 0xffc080, .35) }
+  // โคมไฟรูปเมฆบนผนังขวาของหัวเตียง
+  const cloud = new THREE.Group(); cloud.position.set(6.2, 2.9, -4.38); W.add(cloud); [[0, 0, .3], [-.32, -.05, .22], [.32, -.05, .24], [.12, .15, .22]].forEach(([x, y, r]) => { const m = Ic(r, 0xfffaf3, x, y, 0, { p: cloud, e: N ? 0xfff0c0 : 0x332a20, cs: false }); m.scale.z = .35 }); if (N) { glowPatch(6.2, 2.95, -4.3, 2.2, 1.6, 0xfff0c0, .45, { vert: true }); lampLight(6.2, 2.8, -3.6, 0xfff0d0, dk, .8, 4) }
 }
