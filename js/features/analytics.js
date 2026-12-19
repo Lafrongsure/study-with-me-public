@@ -37,7 +37,7 @@ function tip(e,html){if(!tipEl){tipEl=document.createElement('div');tipEl.classN
 function hoverTips(el){el.onpointermove=e=>{const t=e.target.closest('[data-tip]');tip(e,t?t.dataset.tip:'')};el.onpointerleave=()=>tip(null,'')}
 const RAMP=['var(--h0)','var(--h1)','var(--h2)','var(--h3)','var(--h4)','var(--h5)'];
 function renderAna(){const box=$('#ana');if(!box||$('#app').hidden)return;const D=anaData();
-  $('#anaSampleNote').hidden=!anaSample;$('#anaSample').textContent=anaSample?'กลับไปดูข้อมูลของฉัน':'ลองดูด้วยข้อมูลตัวอย่าง';
+  $('#anaSampleNote').hidden=!anaSample;$('#anaSample').textContent=anaSample?'กลับไปดูข้อมูลจริง':'ลองดูด้วยข้อมูลตัวอย่าง';
   document.querySelectorAll('#anaRange button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r)===String(anaRange)));$('#goalV').textContent=goal;
   const avg=D.total/D.days,delta=anaRange==='all'||!D.prev?null:Math.round((D.total-D.prev)/D.prev*100);
   $('#kpis').innerHTML=[

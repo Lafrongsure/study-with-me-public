@@ -37,7 +37,7 @@ function renderFriends() {
     const rk = [me, ...ok].sort((a, b) => ((b.st || {}).wk || 0) - ((a.st || {}).wk || 0)).slice(0, 10), top = Math.max(1, ...rk.map(f => (f.st || {}).wk || 0));
     h += `<h3>🏆 อันดับโฟกัส 7 วันล่าสุด</h3><ol class="frrank">` + rk.map((f, i) => { const w = (f.st || {}).wk || 0; return `<li class="${f.me ? 'me' : ''}"><span class="rkn">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${av(f)}<span class="rkb"><b>${nm(f)}${f.me ? ' <em>คุณ</em>' : ''}</b><span class="rkbar"><i style="width:${(w / top * 100).toFixed(1)}%"></i></span></span><span class="rkv">${hrsTxt(w)}</span></li>` }).join('') + `</ol>`;
   }
-  h += `<h3>เพื่อนของฉัน <span class="pill">${ok.length}</span></h3>`;
+  h += `<h3>แก๊งเพื่อน <span class="pill">${ok.length}</span></h3>`;
   if (!ok.length) h += `<p class="note">ยังไม่มีเพื่อน ส่งรหัสหรือลิงก์ด้านบนให้เพื่อน หรือกด “+ แอดเพื่อน” ที่ชื่อคนในห้อง</p>`;
   const sorted = ok.map(f => ({ f, s: friendStatus(f) })).sort((a, b) => (b.s.on - a.s.on) || ((b.f.st || {}).wk || 0) - ((a.f.st || {}).wk || 0));
   h += sorted.map(({ f, s }) => `<div class="frrow${s.on ? ' on' : ''}">${av(f)}<div class="frtx"><b>${nm(f)} <i class="dot" aria-hidden="true"></i></b><small>${esc(s.txt)}</small><small class="wk">โฟกัส 7 วัน: ${hrsTxt((f.st || {}).wk || 0)}</small></div>

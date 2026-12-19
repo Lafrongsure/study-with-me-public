@@ -65,6 +65,6 @@ $('#rcSave').onclick = async () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(rcBlob); a.download = rcName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) };
 $('#rcShare').onclick = async () => {
   if (!rcBlob) return; const f = new File([rcBlob], rcName(), { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'สรุปการโฟกัสของฉัน' }) } catch (e) { if (e && e.name !== 'AbortError') $('#rcSave').click() } }
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'สรุปการโฟกัสเดือนนี้' }) } catch (e) { if (e && e.name !== 'AbortError') $('#rcSave').click() } }
   else { $('#rcSave').click(); if (!dlNs) toast('บันทึกรูปแล้ว เอาไปลงสตอรี่ได้เลย') }
 };
