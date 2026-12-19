@@ -151,3 +151,4 @@
 .rnpop small{color:#87665a}
 .roomname{margin:2px 0 12px;font:600 15px Mali,cursive;color:#87665a;display:flex;gap:6px;align-items:center;cursor:pointer}
 .roomname b{color:#3b241e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roomname[hidden]{display:none}

@@ -1,0 +1,59 @@
+/* forest.css — ธีมป่าอบอุ่น: กระดาษจุด หลังคาผ้าใบเต็นท์ การ์ดติดเทปวาชิ หัวข้อมีต้นกล้า
+   วางทับ base/panels โดยเปลี่ยนตัวแปรสีเป็นหลัก ลบไฟล์นี้ออกก็กลับเป็นโทนพีชเดิม */
+:root{--bg:light-dark(#ebe4cf,#182016);--card:light-dark(#fbf7ea,#222d20);--ink:light-dark(#35301f,#ece6d1);--mute:light-dark(#736650,#aab59c);
+  --rose:light-dark(#567446,#a5c98b);--honey:#dfa63a;--line:light-dark(#ded3b6,#35432f);--soft:light-dark(#efe7cf,#2c3a29);
+  --moss:light-dark(#3f5637,#2a3a27);--wood:#9a6b43;--woodd:#6c4a2d;--onacc:light-dark(#fffaf0,#14200f);--serif:"Noto Serif Thai","Mali",serif}
+body{background-color:var(--bg);background-image:radial-gradient(light-dark(rgba(110,90,50,.13),rgba(200,220,170,.06)) 1.2px,transparent 1.4px);background-size:22px 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:700}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:var(--onacc);box-shadow:0 3px 0 light-dark(#3a5030,#5f7f4b)}
+.btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 light-dark(#3a5030,#5f7f4b)}
+.btn[aria-pressed=true]{background:light-dark(#e3ecd3,#33442c);border-color:var(--rose);color:light-dark(#3f5637,#cfe5bd)}
+.btn:hover{border-color:var(--rose)}
+
+/* ---------- หัวเว็บ: หลังคาผ้าใบเต็นท์ลายทาง ขอบหยัก ---------- */
+header.band{position:relative;background:var(--moss);color:#f6f0dc;padding-bottom:30px!important;margin-bottom:34px}
+header.band::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,light-dark(#fbf3dc,#4d5c43) 0 22px,light-dark(#86a26b,#2f402b) 22px 44px);
+  -webkit-mask:radial-gradient(circle at 11px 0,#000 10.5px,transparent 11px) 0 0/22px 22px repeat-x;mask:radial-gradient(circle at 11px 0,#000 10.5px,transparent 11px) 0 0/22px 22px repeat-x;filter:drop-shadow(0 2px 0 rgba(60,45,20,.28))}
+header.band::before{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,light-dark(#fbf3dc,#4d5c43) 0 22px,light-dark(#86a26b,#2f402b) 22px 44px)}
+.top h1{color:#fff7e4;display:flex;align-items:center;gap:10px}.top h1 span{color:#f3cf7a}
+.top h1::before{content:"";width:34px;height:34px;flex:none;background:#f3cf7a;-webkit-mask:var(--sprout) center/contain no-repeat;mask:var(--sprout) center/contain no-repeat}
+.top p{color:#d7dfc4}
+.roombar .chip{background:rgba(255,248,230,.13);color:#f6f0dc;border:1.5px solid rgba(255,248,230,.18)}
+.roombar .chip select{color:#f6f0dc}.roombar .chip select option{color:#35301f}
+.roombar .rnchip .rcode{color:#c9d4b3}.roombar .rnchip:hover{background:rgba(255,248,230,.22)}
+.roombar .festc.on{background:rgba(243,207,122,.22);color:#ffe3a1}
+.roombar .btn{background:#f8f1de;border-color:transparent;color:#35301f}
+.roombar .btn.pri{background:#f3cf7a;color:#3b2c12;box-shadow:0 3px 0 #b8902f}
+.roombar .dot{background:#c9b79a}.roombar .dot.on{background:#a9e08a}
+
+/* ---------- ต้นกล้า (ไอคอนหัวข้อ) ---------- */
+:root{--sprout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 22v-8.5C11 9 8 6.5 3 6.5c0 4.6 3 7 7.2 7.2M13 22v-6c0-4.5 3-7.5 8-7.5 0 4.8-3 7.6-7.4 7.7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 6.5c5 0 8 2.5 8 7C6.8 13.4 3 11 3 6.5zM21 8.5c-5 0-8 3-8 7.5 4.4-.1 8-2.9 8-7.5z'/%3E%3C/svg%3E")}
+.card>h2:not(.chath),.card h2.chath>span{position:relative;padding-left:30px}
+.card>h2:not(.chath)::before,.card h2.chath>span::before{content:"";position:absolute;left:0;top:.12em;width:22px;height:22px;background:var(--rose);-webkit-mask:var(--sprout) center/contain no-repeat;mask:var(--sprout) center/contain no-repeat}
+.card>h2 small,.card h2 small{font-family:Anuphan,sans-serif;font-weight:500}
+
+/* ---------- การ์ด: กระดาษ ขอบเย็บ เทปวาชิ ---------- */
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 4px 0 light-dark(rgba(110,85,45,.10),rgba(0,0,0,.25))}
+.card::after{content:"";position:absolute;inset:6px;border:1.5px dashed light-dark(rgba(120,100,60,.16),rgba(200,220,170,.10));border-radius:15px;pointer-events:none}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(-2deg);border-radius:3px;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(45deg,light-dark(rgba(170,200,140,.75),rgba(110,140,90,.6)) 0 6px,light-dark(rgba(200,222,170,.75),rgba(130,160,105,.6)) 6px 12px);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card:nth-of-type(2n)::before{transform:translateX(-30%) rotate(3deg);background:repeating-linear-gradient(-45deg,light-dark(rgba(232,190,120,.75),rgba(150,120,70,.6)) 0 6px,light-dark(rgba(242,212,160,.75),rgba(170,140,90,.6)) 6px 12px)}
+.card:nth-of-type(3n)::before{transform:translateX(-70%) rotate(-4deg);background:light-dark(rgba(214,196,226,.8),rgba(120,105,135,.6))}
+
+/* ---------- ฉาก: กรอบหน้าต่างไม้ ---------- */
+.stage{outline:7px solid var(--wood);outline-offset:0}
+.bar2 .btn[aria-pressed=true],.grp .btn[aria-pressed=true]{background:light-dark(#e3ecd3,#33442c)}
+.ring circle{stroke-width:13}
+.ring .num{font-family:var(--serif)}
+.tabs button[aria-pressed=true]{color:light-dark(#3f5637,#d9ecc8)}
+.f{background:var(--soft)}
+.f.on .av,.f.on .av .wig{background:radial-gradient(circle,#fbe6a6 0,#efc96b 70%)}
+.empty{border-color:light-dark(#d9cfae,#3b4934)}
+.capb{background:rgba(251,247,234,.92);color:#35301f}
+.chat .clog{background:light-dark(rgba(239,231,207,.45),rgba(0,0,0,.15));border-radius:14px}
+@media(max-width:640px){header.band{padding-bottom:28px!important}.card::before{width:64px}}
+/* ---------- หน้าเลือกตุ๊กตา ---------- */
+.welcome{background:radial-gradient(70% 60% at 30% 35%,light-dark(#d9e3c2,#26331f),transparent 70%),var(--bg);background-image:radial-gradient(70% 60% at 30% 35%,light-dark(#d9e3c2,#26331f),transparent 70%),radial-gradient(light-dark(rgba(110,90,50,.13),rgba(200,220,170,.06)) 1.2px,transparent 1.4px);background-size:auto,22px 22px}
+.pick button[aria-checked=true],.items button[aria-pressed=true]{background:light-dark(#e3ecd3,#33442c)}
