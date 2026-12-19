@@ -57,3 +57,36 @@ header.band::before{content:"";position:absolute;left:0;right:0;bottom:0;height:
 /* ---------- หน้าเลือกตุ๊กตา ---------- */
 .welcome{background:radial-gradient(70% 60% at 30% 35%,light-dark(#d9e3c2,#26331f),transparent 70%),var(--bg);background-image:radial-gradient(70% 60% at 30% 35%,light-dark(#d9e3c2,#26331f),transparent 70%),radial-gradient(light-dark(rgba(110,90,50,.13),rgba(200,220,170,.06)) 1.2px,transparent 1.4px);background-size:auto,22px 22px}
 .pick button[aria-checked=true],.items button[aria-pressed=true]{background:light-dark(#e3ecd3,#33442c)}
+/* ---------- แถบเมนูบนหัวเว็บ ---------- */
+.topnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.topnav a,.topnav .tn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(255,248,230,.16);background:rgba(255,248,230,.10);color:#f1ead6;font:500 15px Anuphan,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.topnav a:hover,.topnav .tn:hover{background:rgba(255,248,230,.2);color:#fff}
+.topnav a.on{background:#f8f1de;color:#3f5637;font-weight:600;border-color:transparent}
+.topnav #meBtn{padding-left:6px}.topnav #meIcon svg{width:30px;height:30px}
+.topnav .tn[hidden]{display:none}
+@media(max-width:640px){.topnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding:0 4px 4px}.topnav>*{flex:none}}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---------- ปฏิทินเดือนนี้ ---------- */
+.card .week{display:none}
+.mcal{margin-top:12px}
+.mcal .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font:600 15px var(--serif)}
+.mcal .mh small{font:500 13px Anuphan,sans-serif;color:var(--mute)}
+.mcal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12.5px}
+.mcal .g b{font-weight:500;color:var(--mute);font-size:12px}
+.mcal .g span{display:grid;place-items:center;aspect-ratio:1.15;border-radius:8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mcal .g .l1{background:light-dark(#e3ebd2,#2f4029)}.mcal .g .l2{background:light-dark(#c7d8aa,#3f5735)}.mcal .g .l3{background:light-dark(#9fbd80,#5a7a48)}.mcal .g .l4{background:light-dark(#6f8f57,#86ad6b);color:light-dark(#fff,#13200e)}
+.mcal .g .td{outline:2px solid var(--moss);outline-offset:-1px;font-weight:700}
+.mcal .g .fu{opacity:.45}
+.mcal .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.mcal .lg{display:flex;align-items:center;gap:3px}.mcal .lg i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--soft)}
+/* ---------- ทัวร์ ---------- */
+.tour{position:fixed;inset:0;z-index:80}
+.tspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(18,28,14,.58);outline:3px dashed #f3cf7a;outline-offset:3px;transition:all .35s cubic-bezier(.3,1.2,.5,1);pointer-events:none}
+.tbub{position:fixed;width:min(380px,calc(100vw - 20px));display:flex;gap:12px;align-items:flex-start;background:#fbf7ea;color:#35301f;border:1.5px solid #ded3b6;border-radius:20px;padding:14px 16px 14px 10px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:left .35s,top .35s}
+.tguide{flex:none;width:76px}.tguide svg{width:76px;height:auto;animation:wSway 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.tbody{flex:1;min-width:0}.tstep{font-size:12px;color:#736650;font-weight:600}
+.tbub h3{margin:2px 0 4px;font:700 19px var(--serif);color:#3f5637}.tbub p{margin:0 0 12px;font-size:14.5px;line-height:1.55}
+.trow{display:flex;gap:6px;align-items:center}.trow .btn{min-height:40px}.trow .btn:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){.tspot,.tbub{transition:none}}
+.bkpop .btn{justify-content:center}

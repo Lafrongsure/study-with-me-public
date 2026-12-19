@@ -40,7 +40,7 @@ function fitCam(){if(!renderer||!host)return;const w=host.clientWidth,h=host.cli
 function buildScene(id){
   if(!renderer)return;curScene=id;const S=SCENES[id],dk=sceneDk();
   scene3=new THREE.Scene();W=new THREE.Group();scene3.add(W);anim=[];seats=[];lights(S,dk);S.build(dk);
-  S.cap=seats.length;computeObstacles();if(typeof festDeco==='function'){festDeco(S,dk);computeObstacles()}if(typeof fairyLights==='function'){fairyLights(S,dk?'night':curTod());computeObstacles()}actorG=new THREE.Group();scene3.add(actorG);for(const a of A.values())actorG.add(a.g);
+  S.cap=seats.length;computeObstacles();if(typeof festDeco==='function'){festDeco(S,dk);computeObstacles()}if(typeof fairyLights==='function'){fairyLights(S,dk?'night':curTod());computeObstacles()}if(typeof critters==='function')critters(id,dk);actorG=new THREE.Group();scene3.add(actorG);for(const a of A.values())actorG.add(a.g);
   $('#stage').style.setProperty('--sky',skyOf(S));document.querySelector('.stagep').style.setProperty('--sky',skyOf(S));document.querySelectorAll('#stage,.stagep').forEach(e=>e.dataset.tod=curTod());
   applyLook($('#stage'),S.look);applyLook(document.querySelector('.stagep'),S.look);{const fi=curFest();if(fi)$('#stage').style.setProperty('--bk',FEST[fi].bk)}
   for(const a of A.values())a.key='';
