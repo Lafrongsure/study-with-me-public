@@ -36,4 +36,4 @@ function stepActors(dt,t){if(!renderer||!host)return;const S=2.0*(SCENES[curScen
     a.sp.material.rotation=lie?(Math.PI/2-.12)*(d.face<0?-1:1):walk?Math.sin(t*11+a.cur.x)*.12:d.act==='sleep'?.3*(d.face<0?-1:1):d.act==='dance'?Math.sin(t*6)*.2:d.act==='music'?Math.sin(t*2.4)*.08:0;
     a.hl.visible=FOCUS_ACTS.has(d.act)&&!walk;a.sh.visible=a.cur.y<.1;
     {const c=a.cast,sx=S*(d.face<0?-1:1);c.position.set(a.cur.x,a.cur.y+bob-.06*S,a.cur.z);c.scale.set(sx*.92,S*1.015,1);c.rotation.set(-Math.asin(Math.min(1,sunDir.y))*.62,Math.atan2(sunDir.x,sunDir.z),0,'YXZ');c.visible=!!a.sp.material.map&&!lie;if(c.parent!==actorG&&actorG)actorG.add(c)}
-    const p=lie?project(a.g.position.x,a.g.position.y+S*.72,a.g.position.z):project(a.cur.x,a.cur.y+S*1.02+bob,a.cur.z);a.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-100%)`;a.el.style.zIndex=1000-Math.round(p.z*1000)}}
+    const gp=a.g.position,p=project(gp.x,gp.y+(lie?S*.72:S*1.02+bob),gp.z);a.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-100%)`;a.el.style.zIndex=1000-Math.round(p.z*1000)}}

@@ -53,13 +53,13 @@ function santa(S){const g=new THREE.Group();g.userData.nb=true;W.add(g);
   const armL=new THREE.Group();armL.position.set(-.42,.88,0);body.add(armL);Cy(.08,.1,.42,0xd94a45,0,-.42,0,8,{p:armL});Ic(.09,0x2a1c18,0,-.46,0,{p:armL,noOL:true});armL.rotation.z=-.25;
   const armR=new THREE.Group();armR.position.set(.42,.88,0);body.add(armR);Cy(.08,.1,.42,0xd94a45,0,0,0,8,{p:armR});Ic(.09,0x2a1c18,0,.46,0,{p:armR,noOL:true});
   g.scale.setScalar(.95);
-  let [x,z]=seenSpot(0,2.5,6);g.position.set(x,0,z);let tx=null,tz=null,wait=1.5,say=0,sayT=4,face=0;
+  let [x,z]=seenSpot(0,2.5,6);g.position.set(x,0,z);let seeT=1,tx=null,tz=null,wait=1.5,say=0,sayT=4,face=0;
   if(santaLbl)santaLbl.remove();santaLbl=document.createElement('div');santaLbl.className='lbl santa-lbl';santaLbl.innerHTML='<b>ซานต้า</b><u></u>';$('#labels').appendChild(santaLbl);const el=santaLbl,uu=el.querySelector('u');
   const LINES=['โฮ่ โฮ่ โฮ่! 🎅','Merry Christmas!','ตั้งใจอ่านหนังสือนะ 🎁','เด็กดีได้ของขวัญ!','สู้ๆ นะ ⭐','ใกล้ได้พักแล้ว ☕'];
   const clear=(ax,az,bx,bz)=>{for(let i=1;i<=8;i++){const t=i/8;if(blocked(ax+(bx-ax)*t,az+(bz-az)*t))return false}return true};
   anim.push((t,dt)=>{/* ป้ายชื่อแสดงเฉพาะซานต้าในฉากที่เปิดอยู่ (ฉากที่สร้างไว้ทำรูปตัวอย่างไม่ต้องมีป้าย) */
     if(g.parent!==W){if(el.isConnected)el.remove();if(santaLbl===el)santaLbl=null;return}if(!el.isConnected){$('#labels').appendChild(el);santaLbl=el}
-    if(tx==null){wait-=dt;armR.rotation.z=Math.sin(t*6)*.5+.4;body.position.y=0;if(wait<=0){for(let k=0;k<40;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)&&canSee(nx,nz)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
+    if(tx==null){wait-=dt;seeT-=dt;if(seeT<=0){seeT=1;if(!canSee(x,z))wait=Math.min(wait,0)}armR.rotation.z=Math.sin(t*6)*.5+.4;body.position.y=0;if(wait<=0){for(let k=0;k<40;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)&&canSee(nx,nz)&&canSee((x+nx)/2,(z+nz)/2)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
     else{armR.rotation.z=Math.PI-.2+Math.sin(t*8)*.2;armR.rotation.z=.35+Math.sin(t*8)*.35;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,1.1*dt);if(d>1e-6){x+=ux/d*st;z+=uz/d*st}body.position.y=Math.abs(Math.sin(t*9))*.07;face=Math.atan2(ux,uz);if(d<.05||d<=st){x=tx;z=tz;tx=null;wait=3+Math.random()*4;face=0}}
     if(!isFinite(x)||!isFinite(z)){[x,z]=freeNear(0,1.5);tx=null;wait=1}g.rotation.y+=(face-g.rotation.y)*Math.min(1,dt*6);g.position.set(x,0,z);
     sayT-=dt;if(sayT<=0){if(say){say=0;uu.textContent='';sayT=6+Math.random()*8}else{say=1;uu.textContent=LINES[Math.random()*LINES.length|0];sayT=4}}
