@@ -54,3 +54,6 @@
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .fish{animation:swim 22s linear infinite}
 @keyframes swim{from{transform:translateX(-120px)}to{transform:translateX(1120px)}}
+.lbl.zzz::after{content:"z z z";font:700 13px Mali,cursive;color:#6b5aa8;letter-spacing:2px;text-shadow:0 1px 0 #fff;order:-1;animation:zzF 2.6s ease-in-out infinite}
+@keyframes zzF{0%,100%{transform:translate(6px,2px);opacity:.55}50%{transform:translate(14px,-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.lbl.zzz::after{animation:none}}

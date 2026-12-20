@@ -15,7 +15,7 @@ function B(w,h,d,c,x,y,z,o={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,
 function Cy(rt,rb,h,c,x,y,z,seg=10,o={}){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),o.m||mat(c,o.e));m.position.set(x,y+h/2,z);return add(m,o)}
 function Ic(r,c,x,y,z,o={}){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,o.det||0),o.m||mat(c,o.e));m.position.set(x,y,z);if(o.sy)m.scale.y=o.sy;return add(m,o)}
 function Co(r,h,c,x,y,z,seg=6,o={}){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,seg),o.m||mat(c,o.e));m.position.set(x,y+h/2,z);return add(m,o)}
-function seat(x,y,z,top){seats.push([x,y,z,!!top])}
+function seat(x,y,z,top,kind){seats.push([x,y,z,!!top,kind||''])}
 function room(o){
   B(14.6,.7,9.8,o.edge,0,-.7,.3);B(14.6,.04,9.8,o.floor,0,-.03,.3,{cs:false});
   if(o.plank)for(let z=-4.3;z<5.2;z+=.85)B(14.6,.01,.035,o.plank,0,.012,z,{cs:false});
