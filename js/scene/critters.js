@@ -77,7 +77,7 @@ function critters(id,dk){
   try{
     if(id==='camping'&&!N)walkers('squirrel',2,{spd:1.5,hopH:.2,hopT:.28,range:2.6});
     if(id==='sakura'&&!N)walkers('bird',3,{s:1.15,spd:.9,hopH:.09,hopT:.18,range:1.4,rest:3});
-    if(id==='rooftop'&&!N)walkers('bird',3,{c:0x9aa3ad,s:1.5,spd:.7,hopH:.03,hopT:.22,range:1.6});
+    if(id==='rooftop'&&!N)walkers('bird',3,{c:0x9aa3ad,s:1.1,spd:.7,hopH:.03,hopT:.22,range:1.6});
     if(id==='skyisland'&&!N)walkers('bird',2,{c:0xf2e6d0,s:1.2,spd:.9,hopH:.09,hopT:.18,range:1.6});
     if(id==='ocean'){walkers('crab',2,{spd:.55,range:1.6,rest:3});swimmer(2)}
     if(id==='library'||id==='bookstore'){if(sleepyCat({s:1.6}))computeObstacles()}
