@@ -1,5 +1,8 @@
 /* scene/collision.js — ระบบชนสิ่งของและหาทางเดิน */
 function floorAt(cx,cy){const r=host.getBoundingClientRect(),n=new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(n,camera);const p=v3();return ray.ray.intersectPlane(floorPl,p)?p:null}
+/* แตะบนที่นั่งที่อยู่สูง (เตียง ชั้นลอย): ยิงเส้นไปที่ระนาบความสูงของที่นั่งนั้น แทนพื้น */
+function topSeatAt(cx,cy,tk){const r=host.getBoundingClientRect(),n=new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(n,camera);let best=-1,bd=1e9;const pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),p=v3();
+  seats.forEach((s,i)=>{if(!s[3]||(tk&&tk.has(i)))return;pl.constant=-s[1];if(!ray.ray.intersectPlane(pl,p))return;const bed=s[4]==='bed',cz=bed?s[2]-.55:s[2],d=Math.hypot((p.x-s[0])*(bed?1.4:1),p.z-cz),lim=bed?1.05:.6;if(d<lim&&d<bd){bd=d;best=i}});return best}
 const BND={minX:-6.7,maxX:6.7,minZ:-3.7,maxZ:4.7};
 let OBS=[];
 function computeObstacles(){OBS=(W.userData.block||[]).map(b=>b.slice());W.updateMatrixWorld(true);const bx=new THREE.Box3(),sz=new THREE.Vector3();
