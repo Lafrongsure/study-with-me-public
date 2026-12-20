@@ -60,8 +60,8 @@ function santa(S){const g=new THREE.Group();g.userData.nb=true;W.add(g);
   anim.push((t,dt)=>{/* ป้ายชื่อแสดงเฉพาะซานต้าในฉากที่เปิดอยู่ (ฉากที่สร้างไว้ทำรูปตัวอย่างไม่ต้องมีป้าย) */
     if(g.parent!==W){if(el.isConnected)el.remove();if(santaLbl===el)santaLbl=null;return}if(!el.isConnected){$('#labels').appendChild(el);santaLbl=el}
     if(tx==null){wait-=dt;armR.rotation.z=Math.sin(t*6)*.5+.4;body.position.y=0;if(wait<=0){for(let k=0;k<40;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)&&canSee(nx,nz)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
-    else{armR.rotation.z=Math.PI-.2+Math.sin(t*8)*.2;armR.rotation.z=.35+Math.sin(t*8)*.35;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,1.1*dt);x+=ux/d*st;z+=uz/d*st;body.position.y=Math.abs(Math.sin(t*9))*.07;face=Math.atan2(ux,uz);if(d<.05){tx=null;wait=3+Math.random()*4;face=0}}
-    g.rotation.y+=(face-g.rotation.y)*Math.min(1,dt*6);g.position.set(x,0,z);
+    else{armR.rotation.z=Math.PI-.2+Math.sin(t*8)*.2;armR.rotation.z=.35+Math.sin(t*8)*.35;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,1.1*dt);if(d>1e-6){x+=ux/d*st;z+=uz/d*st}body.position.y=Math.abs(Math.sin(t*9))*.07;face=Math.atan2(ux,uz);if(d<.05||d<=st){x=tx;z=tz;tx=null;wait=3+Math.random()*4;face=0}}
+    if(!isFinite(x)||!isFinite(z)){[x,z]=freeNear(0,1.5);tx=null;wait=1}g.rotation.y+=(face-g.rotation.y)*Math.min(1,dt*6);g.position.set(x,0,z);
     sayT-=dt;if(sayT<=0){if(say){say=0;uu.textContent='';sayT=6+Math.random()*8}else{say=1;uu.textContent=LINES[Math.random()*LINES.length|0];sayT=4}}
     if(el.isConnected&&host){const p=project(x,2.15,z);el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-100%)`;el.style.zIndex=1000-Math.round(p.z*1000)}});
   return g}

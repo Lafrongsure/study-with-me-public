@@ -86,7 +86,7 @@ function mascot(o){const g=new THREE.Group();g.userData.nb=true;W.add(g);const b
   const clear=(ax,az,bx,bz)=>{for(let i=1;i<=8;i++){const t=i/8;if(blocked(ax+(bx-ax)*t,az+(bz-az)*t))return false}return true};
   anim.push((t,dt)=>{if(!g.parent)return;let moving=false;
     if(tx==null){wait-=dt;if(parts.arm)parts.arm.rotation.z=Math.sin(t*6)*.5+.4;if(wait<=0){for(let k=0;k<40;k++){const [nx,nz]=freeNear(...inB(-6+Math.random()*12,-2.5+Math.random()*7));if(Math.hypot(nx-x,nz-z)>1.5&&clear(x,z,nx,nz)&&canSee(nx,nz)){tx=nx;tz=nz;break}}if(tx==null)wait=1}}
-    else{moving=true;if(parts.arm)parts.arm.rotation.z=.3+Math.sin(t*8)*.3;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,(o.hop?1.3:1)*dt);x+=ux/d*st;z+=uz/d*st;face=Math.atan2(ux,uz);if(d<.05){tx=null;wait=3+Math.random()*4;face=0}}
+    else{moving=true;if(parts.arm)parts.arm.rotation.z=.3+Math.sin(t*8)*.3;const ux=tx-x,uz=tz-z,d=Math.hypot(ux,uz),st=Math.min(d,(o.hop?1.3:1)*dt);if(d>1e-6){x+=ux/d*st;z+=uz/d*st}face=Math.atan2(ux,uz);if(d<.05||d<=st){x=tx;z=tz;tx=null;wait=3+Math.random()*4;face=0}}
     body.position.y=o.float?.35+Math.sin(t*2)*.12:moving?(o.hop?Math.abs(Math.sin(t*7))*.28:Math.abs(Math.sin(t*9))*.06):0;
     if(o.shake){body.rotation.z=Math.sin(t*(moving?10:4))*.12;if(parts.tail)parts.tail.rotation.y=Math.sin(t*5)*.25}
     if(parts.trunk)parts.trunk.rotation.x=-.9+Math.sin(t*(spray&&!moving?2.5:1.5))*.25;
